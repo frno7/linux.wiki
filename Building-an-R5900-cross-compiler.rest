@@ -50,7 +50,7 @@ Download the source for Gnu glibc 2.13 and go to its directory. To build the new
 
 **FIXME:** Apply the patch ``glibc-2.13-cross_hacks-3.patch``.
 
-Do ``cd /usr/local/ps2/lib/gcc/mipsr5900el-unknown-linux-gnu/9.2.0`` followed by ``ln -s libgcc.a libgcc_eh.a`` and then ``cd -`` to go back to the glibc 2.13 source directory. Now do ``mkdir build && cdbuild`` and then ``echo "libc_cv_forced_unwind=yes" > config.cache`` followed by ``echo "libc_cv_c_cleanup=yes" >> config.cache`` and finally ::
+Do ``cd /usr/local/ps2/lib/gcc/mipsr5900el-unknown-linux-gnu/9.2.0`` followed by ``ln -s libgcc.a libgcc_eh.a`` and then ``cd -`` to go back to the glibc 2.13 source directory. Now do ``mkdir build && cd build`` and then ``echo "libc_cv_forced_unwind=yes" > config.cache`` followed by ``echo "libc_cv_c_cleanup=yes" >> config.cache`` and finally ::
 
  ../configure mipsel-linux --prefix=/usr/local/ps2/mipsr5900el-unknown-linux-gnu --host=mipsr5900el-unknown-linux-gnu --enable-shared --with-headers=/usr/local/ps2/mipsr5900el-unknown-linux-gnu/include --enable-add-ons --with-tls --with-__thread --without-fp --cache-file=config.cache
 
