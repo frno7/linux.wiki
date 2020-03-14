@@ -1,1 +1,0 @@
-**FIXME:** The Gentoo [sys-devel/crossdev](https://packages.gentoo.org/packages/sys-devel/crossdev) package

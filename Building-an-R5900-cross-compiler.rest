@@ -1,0 +1,38 @@
+**FIXME:** As an alternative, the Gentoo `sys-devel/crossdev <https://packages.gentoo.org/packages/sys-devel/crossdev>`_ package can be used.
+
+Prerequisites
+=============
+
+- You will need the following libraries installed on your host system: gmp, mpfr, mpc and openssl.
+- Choose a directory where you put your sources.
+- Choose another directory where you install your builds. In this guide, it is ``/usr/local/ps2``. To reflect this, update the ``PATH`` environment variable for your shell with ``PATH=/usr/local/ps2/bin:"$PATH"`` followed by ``export PATH``.
+
+
+Install the R5900 Linux kernel headers
+======================================
+
+In your chosen source directory, clone the PlayStation 2 kernel sources with ::
+
+ git clone https://github.com/frno7/linux.git
+
+then ``cd linux`` and check out version 5.4 with ``git checkout -b ps2-v5.4 origin/ps2-v5.4``. Create the cross compiler installation directory with ::
+
+ mkdir -p /usr/local/ps2/mipsr5900el-unknown-linux-gnu
+
+Now do ::
+
+ make ARCH=mips headers_install INSTALL_HDR_PATH=/usr/local/ps2/mipsr5900el-unknown-linux-gnu
+
+Build and install R5900 Gnu Binutils
+====================================
+
+Download the source for Gnu Binutils version 2.34 and do ``mkdir build`` and then ``cd build`` in its source directory. Now do ::
+
+ ../configure --prefix=/usr/local/ps2 --target=mipsr5900el-unknown-linux-gnu --enable-shared --enable-plugins --disable-werror
+
+followed by ``make && make install``.
+
+
+R5900 GCC stage 1 compiler
+==========================
+
