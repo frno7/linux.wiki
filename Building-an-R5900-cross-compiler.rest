@@ -35,8 +35,23 @@ followed by ``make && make install``.
 Build and install an R5900 GCC stage 1 compiler
 ===============================================
 
-Download the source for GCC 9.2 and go to its source directory. Edit the file ``libsanitizer/asan/asan_linux.cc`` and add the line ``#include <linux/limits.h>``. This is needed for compatibility with glibc. Do ``mkdir build && cd build`` and then ::
+Download the source for GCC 9.2 and go to its directory. Edit the file ``libsanitizer/asan/asan_linux.cc`` and add the line ``#include <linux/limits.h>``. This is needed for compatibility with glibc. Do ``mkdir build && cd build`` and then ::
 
- ../configure --prefix=/usr/local/ps2 --target=mipsr5900el-unknown-linux-gnu --enable-languages=c --includedir=/usr/local/ps2/mipsr5900el-unknown-linux-gnu/include --disable-nls --disable-shared --disable-libssp --disable-libmudflap --disable-threads --disable-libgomp --disable-libquadmath --disable-target-libiberty --disable-target-zlib --without-ppl --without-cloog --with-headers=no --disable-libada --disable-libatomic --with-llsc=no --with-float=soft --disable-multilib
+ ../configure --prefix=/usr/local/ps2 --target=mipsr5900el-unknown-linux-gnu --enable-languages=c --includedir=/usr/local/ps2/mipsr5900el-unknown-linux-gnu/include --disable-nls --disable-shared --disable-libssp --disable-libmudflap --disable-threads --disable-libgomp --disable-libquadmath --disable-target-libiberty --disable-target-zlib --without-ppl --without-cloog --with-headers=no --disable-libatomic --with-llsc=no --with-float=soft --disable-multilib
+
+followed by ``make && make install``.
 
 Note that, at this time, the FPU is emulated in software. See issue `#3 <https://github.com/frno7/linux/issues/3>`_ for details.
+
+Build a provisional Gnu glibc 2.13
+==================================
+
+Download the source for Gnu glibc 2.13 and go to its directory. To build the newest glibc, version 2.13 is needed to obtain a provisional R5900 compiler with libatomic and libstdc++.
+
+**FIXME:** Apply the patch ``glibc-2.13-cross_hacks-3.patch``.
+
+Do ``cd /usr/local/ps2/lib/gcc/mipsr5900el-unknown-linux-gnu/9.2.0`` followed by ``ln -s libgcc.a libgcc_eh.a`` and then ``cd -`` to go back to the glibc 2.13 source directory. Now do ``mkdir build && cdbuild`` and then ``echo "libc_cv_forced_unwind=yes" > config.cache`` followed by ``echo "libc_cv_c_cleanup=yes" >> config.cache`` and finally ::
+
+ ../configure mipsel-linux --prefix=/usr/local/ps2/mipsr5900el-unknown-linux-gnu --host=mipsr5900el-unknown-linux-gnu --enable-shared --with-headers=/usr/local/ps2/mipsr5900el-unknown-linux-gnu/include --enable-add-ons --with-tls --with-__thread --without-fp --cache-file=config.cache
+
+followed by ``make && make install``.
