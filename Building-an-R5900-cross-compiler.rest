@@ -87,3 +87,23 @@ and then ::
 Finally, install glibc version 2.30 with ::
 
  cp -rdf glibc_installed/usr/local/ps2/mipsr5900el-unknown-linux-gnu/* /usr/local/ps2/mipsr5900el-unknown-linux-gnu/
+
+Build and install an R5900 GCC stage 3 compiler
+===============================================
+
+Begin by removing the stage 2 compiler with ::
+
+ rm -rf /usr/local/ps2/bin/mipsr5900el-unknown-linux-gnu-{c++,cpp,g++,gcc,gcc-9.2.0,gcc-ar,gcc-nm,gcc-ranlib,gcov,gcov-dump,gcov-tool}
+ rm -rf /usr/local/ps2/lib/{gcc,libcc1*}
+ rm -rf /usr/local/ps2/libexec/gcc
+ rm -rf /usr/local/ps2/share/gcc-9.2.0
+ rm -rf /usr/local/ps2/mipsr5900el-unknown-linux-gnu/include/c++
+ rm -rf /usr/local/ps2/mipsr5900el-unknown-linux-gnu/lib/{libasan*,libatomic*,libgcc_s.*,libgomp*,libsanitizer.spec,libssp*,libstdc*,libsupc*,libubsan*}
+
+Go back to the GCC 9.2 ``build`` directory and do ``make distclean`` followed by ``cd .. && rm -rf build && mkdir build && cd build``. Do ::
+
+ ../configure --prefix=/usr/local/ps2 --target=mipsr5900el-unknown-linux-gnu --enable-languages=c,c++ --includedir=/usr/local/ps2/mipsr5900el-unknown-linux-gnu/include --enable-libatomic --with-llsc=yes --with-float=soft --disable-multilib
+
+followed by ``make && make install``.
+
+Now your R5900 cross compiler called ``mipsr5900el-unknown-linux-gnu`` is ready!
