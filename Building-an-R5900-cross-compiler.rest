@@ -3,7 +3,7 @@
 Prerequisites
 =============
 
-- You will need the following libraries installed on your host system: gmp, mpfr, mpc and openssl.
+- You will need the following libraries installed on your build system: gmp, mpfr, mpc and openssl.
 - Choose a directory where you put your sources.
 - Choose another directory where you install your builds. In this guide, it is ``/usr/local/ps2``. To reflect this, update the ``PATH`` environment variable for your shell with ``PATH=/usr/local/ps2/bin:"$PATH"`` followed by ``export PATH``.
 
