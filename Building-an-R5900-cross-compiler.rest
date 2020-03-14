@@ -88,8 +88,8 @@ Finally, install glibc version 2.30 with ::
 
  cp -rdf glibc_installed/usr/local/ps2/mipsr5900el-unknown-linux-gnu/* /usr/local/ps2/mipsr5900el-unknown-linux-gnu/
 
-Build and install an R5900 GCC stage 3 compiler
-===============================================
+Build and install the final R5900 GCC stage 3 compiler
+======================================================
 
 Begin by removing the stage 2 compiler with ::
 
