@@ -43,8 +43,8 @@ followed by ``make && make install``.
 
 Note that, at this time, the FPU is emulated in software. See issue `#3 <https://github.com/frno7/linux/issues/3>`_ for details.
 
-Build a provisional Gnu glibc 2.13
-==================================
+Build and install a provisional Gnu glibc 2.13
+==============================================
 
 Download the source for Gnu glibc 2.13 and go to its directory. To build the newest glibc, version 2.13 is needed to obtain a provisional R5900 compiler with libatomic and libstdc++.
 
@@ -55,3 +55,17 @@ Do ``cd /usr/local/ps2/lib/gcc/mipsr5900el-unknown-linux-gnu/9.2.0`` followed by
  ../configure mipsel-linux --prefix=/usr/local/ps2/mipsr5900el-unknown-linux-gnu --host=mipsr5900el-unknown-linux-gnu --enable-shared --with-headers=/usr/local/ps2/mipsr5900el-unknown-linux-gnu/include --enable-add-ons --with-tls --with-__thread --without-fp --cache-file=config.cache
 
 followed by ``make && make install``.
+
+Build and install an R5900 GCC stage 2 compiler
+===============================================
+
+Go back to the GCC 9.2 ``build`` directory and do ``make distclean`` followed by ``cd .. && rm -rf build && mkdir build && cd build``. Do ::
+
+ ../configure --prefix=/usr/local/ps2 --target=mipsr5900el-unknown-linux-gnu --enable-languages=c,c++ --includedir=/usr/local/ps2/mipsr5900el-unknown-linux-gnu/include --enable-libatomic --with-llsc=yes --with-float=soft --disable-multilib
+
+followed by ``make && make install``.
+
+Build and install Gnu glibc 2.30
+================================
+
+Download the source for Gnu glibc 2.30 and go to its directory.
