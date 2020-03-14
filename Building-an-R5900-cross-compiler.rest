@@ -26,13 +26,17 @@ Now do ::
 Build and install R5900 Gnu Binutils
 ====================================
 
-Download the source for Gnu Binutils version 2.34 and do ``mkdir build`` and then ``cd build`` in its source directory. Now do ::
+Download the source for Gnu Binutils version 2.34 and do ``mkdir build && cd build`` in its source directory. Now do ::
 
  ../configure --prefix=/usr/local/ps2 --target=mipsr5900el-unknown-linux-gnu --enable-shared --enable-plugins --disable-werror
 
 followed by ``make && make install``.
 
+Build and install an R5900 GCC stage 1 compiler
+===============================================
 
-R5900 GCC stage 1 compiler
-==========================
+Download the source for GCC 9.2 and go to its source directory. Edit the file ``libsanitizer/asan/asan_linux.cc`` and add the line ``#include <linux/limits.h>``. This is needed for compatibility with glibc. Do ``mkdir build && cd build`` and then ::
 
+ ../configure --prefix=/usr/local/ps2 --target=mipsr5900el-unknown-linux-gnu --enable-languages=c --includedir=/usr/local/ps2/mipsr5900el-unknown-linux-gnu/include --disable-nls --disable-shared --disable-libssp --disable-libmudflap --disable-threads --disable-libgomp --disable-libquadmath --disable-target-libiberty --disable-target-zlib --without-ppl --without-cloog --with-headers=no --disable-libada --disable-libatomic --with-llsc=no --with-float=soft --disable-multilib
+
+Note that, at this time, the FPU is emulated in software. See issue `#3 <https://github.com/frno7/linux/issues/3>`_ for details.
