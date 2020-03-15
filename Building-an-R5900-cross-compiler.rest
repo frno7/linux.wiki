@@ -1,4 +1,6 @@
-**FIXME:** As an alternative, the Gentoo `sys-devel/crossdev <https://packages.gentoo.org/packages/sys-devel/crossdev>`_ package can be used.
+*This is a general guide to building an R5900 cross compiler from sources. There is also a specific guide to* `building an R5900 cross compiler using Gentoo <https://github.com/frno7/linux/wiki/Building-an-R5900-cross-compiler-using-Gentoo-Linux>`_.
+
+.. contents::
 
 Prerequisites
 =============
