@@ -6,13 +6,16 @@ PlayStation 2 Linux runs R5900 executables and, under certain restrictions descr
 Building
 --------
 
-* [[Building an R5900 cross compiler]].
-* [[Building PlayStation 2 IOP modules]].
-* [[Building an R5900 Busybox]].
-* [[Building a PlayStation 2 Linux INITRAMFS root filesystem]].
-* [[Building a PlayStation 2 Linux kernel|Building-a-PlayStation-2-Linux-kernel]].
-* Building programs for PlayStation 2 Linux.
-* Building [[Gentoo Linux for the PlayStation 2]].
+There are several steps to building Linux for the PlayStation 2:
+
+#. [[building an R5900 cross compiler]];
+#. [[building PlayStation 2 IOP modules]];
+#. [[building an R5900 Busybox]];
+#. [[building a PlayStation 2 Linux INITRAMFS root filesystem]];
+#. [[building a PlayStation 2 Linux kernel|Building-a-PlayStation-2-Linux-kernel]];
+#. [[building programs for PlayStation 2 Linux]].
+
+In addition, [[Gentoo Linux for the PlayStation 2]] can be built for a complete operating system.
 
 FAQ
 ---
