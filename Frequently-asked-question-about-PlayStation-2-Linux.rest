@@ -8,12 +8,12 @@ What is PlayStation 2 Linux?
 Does Linux work on any PlayStation 2 model?
 -------------------------------------------
 
-No, PlayStation 2 Linux is restricted to models that are compatible with uLaunchELF. Review [[hardware model compatibility for PlayStation 2 Linux]] for details.
+No, PlayStation 2 Linux is restricted to models that are compatible with uLaunchELF. Review [[hardware model compatibility for PlayStation 2 Linux|PlayStation 2 Linux hardware model compatibility]] for details.
 
 Does the PlayStation 2 hardware need to be modified to run Linux?
 -----------------------------------------------------------------
 
-No, PlayStation 2 models that are [[compatible with PlayStation 2 Linux|hardware model compatibility for PlayStation 2 Linux]] work unmodified.
+No, PlayStation 2 models that are [[compatible with PlayStation 2 Linux|PlayStation 2 Linux hardware model compatibility]] work unmodified.
 
 What is the R5900?
 ------------------
