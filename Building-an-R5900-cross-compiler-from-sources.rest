@@ -1,4 +1,4 @@
-*The [[R5900|https://en.wikipedia.org/wiki/PlayStation_2_technical_specifications#Central_processing_unit]] is the main processor of the [[PlayStation 2|https://en.wikipedia.org/wiki/PlayStation_2]] and this is a general guide to building an R5900 cross compiler from sources. There is also a specific guide to [[building an R5900 cross compiler using Gentoo|https://github.com/frno7/linux/wiki/Building-an-R5900-cross-compiler-using-Gentoo-Linux]].*
+*The [[R5900|https://en.wikipedia.org/wiki/PlayStation_2_technical_specifications#Central_processing_unit]] is the main processor of the [[PlayStation 2|https://en.wikipedia.org/wiki/PlayStation_2]] and this is a general guide to building an R5900 cross compiler from sources. There is also a specific guide to [[building an R5900 cross compiler using Gentoo Linux]].*
 
 An R5900 cross compiler can used to compile a [[Linux kernel|Building-a-PlayStation-2-Linux-kernel]], [[IOP modules|Building-PlayStation-2-IOP-modules]], programs and libraries for the PlayStation 2.
 
