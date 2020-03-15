@@ -1,4 +1,6 @@
-Begin by [[building an R5900 cross compiler using Gentoo Linux]]. An R5900 Gentoo Linux base system can then be built with ::
+Make sure that you have a working R5900 cross compiler, or begin by [[building an R5900 cross compiler using Gentoo Linux]].
+
+Build an R5900 Gentoo Linux base system with ::
 
  mipsr5900el-unknown-linux-gnu-emerge -uva --keep-going @system
 
