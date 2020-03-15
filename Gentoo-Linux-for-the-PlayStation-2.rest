@@ -1,4 +1,4 @@
-Make sure that you have a working R5900 cross compiler, or begin by [[building an R5900 cross compiler using Gentoo Linux]].
+Make sure that you have a working R5900 crossdev compiler, or begin by [[building an R5900 cross compiler using Gentoo Linux]].
 
 Build an R5900 Gentoo Linux base system with ::
 
