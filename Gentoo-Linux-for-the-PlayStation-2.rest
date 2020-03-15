@@ -1,0 +1,5 @@
+An R5900 Gentoo Linux base system can then be built with ::
+
+ mipsr5900el-unknown-linux-gnu-emerge -uva --keep-going @system
+
+The root filesystem in ``/usr/mipsr5900el-unknown-linux-gnu`` can now be used with [[R5900 QEMU|https://github.com/frno7/qemu]] user mode emulation, or directly to have Gentoo Linux on the PlayStation 2.
