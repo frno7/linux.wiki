@@ -10,4 +10,4 @@ then do ``cd iopmod`` followed by ::
 
  make CROSS_COMPILE=mipsr5900el-unknown-linux-gnu-
 
-to obtain the IOP modules as IRX files in the ``modules`` directory. These IRX files are to be installed as firmware in the ``lib/firmware/ps2`` directory of the root filesystem for the Linux kernel.
+to obtain the IOP modules as IRX files in the ``modules`` directory. These IRX files are to be installed as firmware in the ``lib/firmware/ps2`` directory of the root filesystem for the R5900 Linux kernel.
