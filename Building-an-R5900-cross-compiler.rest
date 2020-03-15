@@ -10,8 +10,8 @@ Prerequisites
 - Choose another directory where you install your builds. In this guide, it is ``/usr/local/ps2``. To reflect this, update the ``PATH`` environment variable for your shell with ``PATH=/usr/local/ps2/bin:"$PATH"`` followed by ``export PATH``.
 
 
-Install the R5900 Linux v5.4 kernel headers
-===========================================
+Install the R5900 Linux 5.4 kernel headers
+==========================================
 
 In your chosen source directory, clone the PlayStation 2 kernel sources with ::
 
