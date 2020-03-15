@@ -7,4 +7,4 @@ Install the Gentoo Linux package `sys-devel/crossdev <https://packages.gentoo.or
 
  crossdev -s4 -t mipsr5900el-unknown-linux-gnu
 
-to obtain a ``mipsr5900el-unknown-linux-gnu`` compiler that can be used to compile an R5900 Linux kernel, programs and libraries.
+to obtain a ``mipsr5900el-unknown-linux-gnu`` cross compiler.
