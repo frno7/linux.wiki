@@ -15,6 +15,7 @@ Building
 * [[Building a PlayStation 2 Linux INITRAMFS root file system|Building-a-PlayStation-2-Linux-INITRAMFS-root-file-system]].
 * [[Building a PlayStation 2 Linux kernel|Building-a-PlayStation-2-Linux-kernel]].
 * Building programs for PlayStation 2 Linux.
+* Building [[Gentoo Linux for the PlayStation 2]].
 
 Limitations
 -----------
