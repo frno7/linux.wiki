@@ -2,5 +2,5 @@
 
 There are two alternative guides to building an R5900 cross compiler:
 
-- [[Building an R5900 cross compiler from sources]].
-- [[Building an R5900 cross compiler using Gentoo Linux]].
+- [[building an R5900 cross compiler from sources]];
+- [[building an R5900 cross compiler using Gentoo Linux]].
