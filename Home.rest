@@ -1,11 +1,11 @@
 Linux for the PlayStation 2
 ===========================
 
-PlayStation 2 Linux runs R5900 executables and, under certain restrictions described by the [[R5900 processor specific ABI (psABI)]], also generic MIPS I, MIPS II and MIPS III executables.
-
+- [[Frequently asked question about PlayStation 2 Linux]]
 - [[PlayStation 2 Linux hardware model compatibility]]
 - [[Building and installing PlayStation 2 Linux]]
-- [[Frequently asked question about PlayStation 2 Linux]]
+
+PlayStation 2 Linux runs R5900 executables and, under certain restrictions described by the [[R5900 processor specific ABI (psABI)]], also generic MIPS I, MIPS II and MIPS III executables.
 
 Devices
 -------
