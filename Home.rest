@@ -1,11 +1,7 @@
-* Introduction
-* FAQ
+Linux for the PlayStation 2
+===========================
 
-Devices
--------
-
-* The Graphics Synthesizer
-* USB
+PlayStation 2 Linux runs R5900 executables and, under certain restrictions described by the [[R5900 processor specific ABI (psABI)]], also generic MIPS I, MIPS II and MIPS III executables.
 
 Building
 --------
@@ -16,6 +12,15 @@ Building
 * [[Building a PlayStation 2 Linux kernel|Building-a-PlayStation-2-Linux-kernel]].
 * Building programs for PlayStation 2 Linux.
 * Building [[Gentoo Linux for the PlayStation 2]].
+
+FAQ
+---
+
+Devices
+-------
+
+* The Graphics Synthesizer
+* USB
 
 Limitations
 -----------
