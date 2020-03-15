@@ -1,4 +1,4 @@
-The R5900 [[floating-point unit (FPU)|https://en.wikipedia.org/wiki/Floating-point_unit]] is not compliant with the [[IEEE 754|https://en.wikipedia.org/wiki/IEEE_754]] standard. To comply with the [[R5900 processor specific ABI (psABI)]], the FPU is therefore emulated in software by the R5900 Linux kernel. This emulation is accurate but slow. The R5900 FPU hardware has the following limitations:
+The R5900 [[floating-point unit (FPU)|https://en.wikipedia.org/wiki/Floating-point_unit]] is not compliant with the [[IEEE 754|https://en.wikipedia.org/wiki/IEEE_754]] standard, as required by the [[R5900 processor specific ABI (psABI)]]. The FPU is therefore emulated in software by the R5900 Linux kernel. This emulation is accurate but slow. The R5900 FPU hardware has the following limitations:
 
 - [[not a number (NaN)|https://en.wikipedia.org/wiki/NaN]] and plus/minus infinities are not supported;
 - exception mechanisms are not fully supported;
