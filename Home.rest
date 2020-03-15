@@ -6,7 +6,7 @@ PlayStation 2 Linux runs R5900 executables and, under certain restrictions descr
 Building
 --------
 
-The recommended steps to building Linux for the PlayStation 2 is:
+The recommended steps to building Linux for the PlayStation 2 are:
 
 #. [[building an R5900 cross compiler]];
 #. [[building PlayStation 2 IOP modules]];
