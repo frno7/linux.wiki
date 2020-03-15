@@ -4,4 +4,8 @@ Begin by cloning the [[IOP module|https://github.com/frno7/iopmod]] repository w
 
  git clone https://github.com/frno7/iopmod.git
 
-then do ``cd iopmod`` followed by ``make CROSS_COMPILE=mipsr5900el-unknown-linux-gnu-`` to obtain the IOP modules as IRX files in the ``modules`` directory. These IRX files will be installed as firmware in the ``lib/firmware/ps2`` directory of the root filesystem for the Linux kernel.
+then do ``cd iopmod`` followed by ::
+
+ make CROSS_COMPILE=mipsr5900el-unknown-linux-gnu-
+
+to obtain the IOP modules as IRX files in the ``modules`` directory. These IRX files will be installed as firmware in the ``lib/firmware/ps2`` directory of the root filesystem for the Linux kernel.
