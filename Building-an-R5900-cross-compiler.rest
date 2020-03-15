@@ -28,7 +28,7 @@ Build and install R5900 Gnu Binutils
 
 Download the source for Gnu Binutils version 2.34 and do ``mkdir build && cd build`` in its source directory. Now do ::
 
- ../configure --prefix=/usr/local/ps2 --target=mipsr5900el-unknand do ``mkdir build && cd build`` in its source directoryown-linux-gnu --enable-shared --enable-plugins --disable-werror
+ ../configure --prefix=/usr/local/ps2 --target=mipsr5900el-unknown-linux-gnu --enable-shared --enable-plugins --disable-werror
 
 followed by ``make && make install``.
 
