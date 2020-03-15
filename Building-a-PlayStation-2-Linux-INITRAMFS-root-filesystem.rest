@@ -1,4 +1,4 @@
-*The [[INITRAMFS|https://en.wikipedia.org/wiki/Initial_ramdisk]] is an initial root filesystem to be compiled into the Linux kernel.*
+*The [[INITRAMFS|https://en.wikipedia.org/wiki/Initial_ramdisk]] is an initial root filesystem to be compiled into the PlayStation 2 Linux kernel.*
 
 Make sure that you have a working R5900 cross compiler, or begin by [[building an R5900 cross compiler]].
 
