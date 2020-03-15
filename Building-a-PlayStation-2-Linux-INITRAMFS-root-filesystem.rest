@@ -6,3 +6,5 @@ Make sure that you have
 - [[input/output processor (IOP)|https://en.wikipedia.org/wiki/PlayStation_2_technical_specifications#I/O_processor]] modules as IRX files to be installed as firmware in the root filesystem, or proceed by [[building PlayStation 2 IOP modules]].
 
 **FIXME**
+
+The INITRAMFS is to be installed when [[building a PlayStation 2 Linux kernel]].
