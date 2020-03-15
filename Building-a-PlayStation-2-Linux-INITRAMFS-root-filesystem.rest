@@ -2,7 +2,6 @@
 
 Make sure that you have
 
-- a working R5900 cross compiler, or begin by [[building an R5900 cross compiler]];
 - an R5900 Busybox, or proceed by [[building an R5900 Busybox]];
 - [[input/output processor (IOP)|https://en.wikipedia.org/wiki/PlayStation_2_technical_specifications#I/O_processor]] modules as IRX files to be installed as firmware in the root filesystem, or proceed by [[building PlayStation 2 IOP modules]].
 
