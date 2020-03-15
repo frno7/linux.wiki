@@ -1,3 +1,3 @@
-*This R5900 cross compiler guide is specific to Gentoo Linux. There is also a general guide to [[building an R5900 cross compiler from sources|Building-an-R5900-cross-compiler]].*
+*The R5900 is the main processor of the PlayStation 2 and this R5900 cross compiler guide is specific to [[Gentoo Linux|https://gentoo.org/]]. There is also a general guide to [[building an R5900 cross compiler from sources|Building-an-R5900-cross-compiler]].*
 
-`Gentoo Linux <https://gentoo.org/>`_ has a package `sys-devel/crossdev <https://packages.gentoo.org/packages/sys-devel/crossdev>`_ this suitable to build an R5900 cross compiler, and more.
+The Gentoo Linux package `sys-devel/crossdev <https://packages.gentoo.org/packages/sys-devel/crossdev>`_ is suitable for building an R5900 cross compiler. One advantage with Gentoo Linux is that the operating system itself can be compiled for the R5900 and PlayStation 2.
