@@ -1,15 +1,9 @@
 *The R5900 is the main processor of the PlayStation 2 and this R5900 cross compiler guide is specific to [[Gentoo Linux|https://gentoo.org/]]. There is also a general guide to [[building an R5900 cross compiler from sources|Building-an-R5900-cross-compiler]].*
 
-One advantage with Gentoo Linux is that the operating system itself can be compiled and installed for the PlayStation 2.
+The Gentoo Linux R5900 cross compiler can used to compile an R5900 Linux kernel, programs and libraries, in addition to building [[Gentoo Linux for the PlayStation 2]].
 
 Install the Gentoo Linux package `sys-devel/crossdev <https://packages.gentoo.org/packages/sys-devel/crossdev>`_ and follow the [[crossdev|https://wiki.gentoo.org/wiki/Crossdev]] and [[cross build environment|https://wiki.gentoo.org/wiki/Cross_build_environment]] guides that explain details involving configuring for example a profile and an overlay. Once these steps have been taken, do ::
 
  crossdev -s4 -t mipsr5900el-unknown-linux-gnu
 
 to obtain a ``mipsr5900el-unknown-linux-gnu`` compiler that can be used to compile an R5900 Linux kernel, programs and libraries.
-
-As the guides above explain, an optional R5900 base system can then be built with ::
-
- mipsr5900el-unknown-linux-gnu-emerge -uva --keep-going @system
-
-The root filesystem in ``/usr/mipsr5900el-unknown-linux-gnu`` can now be used with [[R5900 QEMU|https://github.com/frno7/qemu]] user mode emulation, or directly to have Gentoo Linux on the PlayStation 2.
