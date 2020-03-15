@@ -1,7 +1,11 @@
-- What is PlayStation 2 Linux?
+.. contents::
+
+What is PlayStation 2 Linux?
+----------------------------
 
 [[PlayStation 2 Linux|https://github.com/frno7/linux]] is port of the [[Linux kernel|https://en.wikipedia.org/wiki/Linux_kernel]] to the [[PlayStation 2|https://en.wikipedia.org/wiki/PlayStation_2]] (officially branded as PS2) video games console developed and marketed by [[Sony Computer Entertainment|https://en.wikipedia.org/wiki/Sony_Computer_Entertainment]].
 
-- What is the R5900?
+What is the R5900?
+------------------
 
 The [[R5900|https://en.wikipedia.org/wiki/PlayStation_2_technical_specifications#Central_processing_unit]] is the main processor of the [[PlayStation 2|https://en.wikipedia.org/wiki/PlayStation_2]]. It runs the Linux kernel.
