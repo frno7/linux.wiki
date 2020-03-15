@@ -6,7 +6,7 @@ PlayStation 2 Linux runs R5900 executables and, under certain restrictions descr
 Building
 --------
 
-* Building an R5900 cross-compiler [[from sources|Building-an-R5900-cross-compiler]] or [[using Gentoo Linux|Building-an-R5900-cross-compiler-using-Gentoo-Linux]].
+* [[Building an R5900 cross compiler]].
 * [[Building PlayStation 2 input/output processor (IOP) modules|Building-PlayStation-2-IOP-modules]].
 * [[Building a PlayStation 2 Linux INITRAMFS root file system|Building-a-PlayStation-2-Linux-INITRAMFS-root-file-system]].
 * [[Building a PlayStation 2 Linux kernel|Building-a-PlayStation-2-Linux-kernel]].
