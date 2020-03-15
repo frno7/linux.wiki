@@ -1,6 +1,6 @@
 Make sure that you have
 
 - a working R5900 cross compiler, or begin by [[building an R5900 cross compiler]];
-- an [[INITRAMFS|https://en.wikipedia.org/wiki/Initial_ramdisk]], or proceed by [[building a PlayStation 2 Linux INITRAMFS root filesystem]].
+- a PlayStation 2 Linux [[INITRAMFS|https://en.wikipedia.org/wiki/Initial_ramdisk]], or proceed by [[building a PlayStation 2 Linux INITRAMFS root filesystem]].
 
 **FIXME**
