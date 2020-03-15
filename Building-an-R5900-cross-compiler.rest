@@ -10,8 +10,8 @@ Prerequisites
 - Choose another directory where you install your builds. In this guide, it is ``/usr/local/ps2``. To reflect this, update the ``PATH`` environment variable for your shell with ``PATH=/usr/local/ps2/bin:"$PATH"`` followed by ``export PATH``.
 
 
-Install the R5900 Linux kernel headers
-======================================
+Install the R5900 Linux v5.4 kernel headers
+===========================================
 
 In your chosen source directory, clone the PlayStation 2 kernel sources with ::
 
@@ -25,8 +25,8 @@ Now do ::
 
  make ARCH=mips headers_install INSTALL_HDR_PATH=/usr/local/ps2/mipsr5900el-unknown-linux-gnu
 
-Build and install R5900 Gnu Binutils
-====================================
+Build and install R5900 Gnu Binutils 2.34
+=========================================
 
 Download the source for Gnu Binutils version 2.34 and do ``mkdir build && cd build`` in its source directory. Now do ::
 
