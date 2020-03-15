@@ -8,6 +8,7 @@ Building
 
 * [[Building an R5900 cross compiler]].
 * [[Building PlayStation 2 IOP modules]].
+* [[Building an R5900 Busybox]].
 * [[Building a PlayStation 2 Linux INITRAMFS root filesystem]].
 * [[Building a PlayStation 2 Linux kernel|Building-a-PlayStation-2-Linux-kernel]].
 * Building programs for PlayStation 2 Linux.
