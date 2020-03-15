@@ -1,3 +1,0 @@
-Make sure that you have a working R5900 cross compiler, or begin by [[building an R5900 cross compiler]].
-
-**FIXME**

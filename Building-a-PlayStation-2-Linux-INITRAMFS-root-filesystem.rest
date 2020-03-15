@@ -1,0 +1,5 @@
+Make sure that you have a working R5900 cross compiler, or begin by [[building an R5900 cross compiler]].
+
+[[Input/output processor (IOP)|https://en.wikipedia.org/wiki/PlayStation_2_technical_specifications#I/O_processor]] modules are required as IRX files to be installed in the root filesystem. Make sure that you have these IRX files, or proceed by [[building PlayStation 2 IOP modules]].
+
+**FIXME**
