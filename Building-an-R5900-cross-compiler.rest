@@ -1,4 +1,4 @@
-*This is a general guide to building an R5900 cross compiler from sources. There is also a specific guide to [[building an R5900 cross compiler using Gentoo|https://github.com/frno7/linux/wiki/Building-an-R5900-cross-compiler-using-Gentoo-Linux]].*
+*The R5900 is the main processor of the PlayStation 2 and this is a general guide to building an R5900 cross compiler from sources. There is also a specific guide to [[building an R5900 cross compiler using Gentoo|https://github.com/frno7/linux/wiki/Building-an-R5900-cross-compiler-using-Gentoo-Linux]].*
 
 .. contents::
 
