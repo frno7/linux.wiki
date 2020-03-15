@@ -3,7 +3,7 @@
 What is PlayStation 2 Linux?
 ----------------------------
 
-[[PlayStation 2 Linux|https://github.com/frno7/linux]] is port of the [[Linux kernel|https://en.wikipedia.org/wiki/Linux_kernel]] to the [[PlayStation 2|https://en.wikipedia.org/wiki/PlayStation_2]] (officially branded as PS2) video games console developed and marketed by [[Sony Computer Entertainment|https://en.wikipedia.org/wiki/Sony_Computer_Entertainment]].
+[[PlayStation 2 Linux|https://github.com/frno7/linux]] is a port of the [[Linux kernel|https://en.wikipedia.org/wiki/Linux_kernel]] to the [[PlayStation 2|https://en.wikipedia.org/wiki/PlayStation_2]] (officially branded as PS2) video games console developed and marketed by [[Sony Computer Entertainment|https://en.wikipedia.org/wiki/Sony_Computer_Entertainment]].
 
 Does Linux work on any PlayStation 2 model?
 -------------------------------------------
