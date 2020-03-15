@@ -1,5 +1,0 @@
-Prerequisites
--------------
-
-* You will need a MIPS cross compiler
-
