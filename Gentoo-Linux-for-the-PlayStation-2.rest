@@ -1,4 +1,4 @@
-An R5900 Gentoo Linux base system can then be built with ::
+Begin by [[building an R5900 cross compiler using Gentoo Linux]]. An R5900 Gentoo Linux base system can then be built with ::
 
  mipsr5900el-unknown-linux-gnu-emerge -uva --keep-going @system
 
