@@ -2,6 +2,6 @@ The [[R5900|https://en.wikipedia.org/wiki/PlayStation_2_technical_specifications
 
 In addition to the R5900 [[executable and linkable format (ELF)|https://en.wikipedia.org/wiki/Executable_and_Linkable_Format]], R5900 Linux also accepts generic MIPS I, MIPS II and MIPS III executables. However, due to the [[R5900 short loop erratum]], such programs must be compiled with the GAS and GCC option ``-mfix-r5900`` to have the assembler and compiler generate code that does not cause undefined behaviour, including data corruption or crashes.
 
-The MIPS II and MIPS III ISAs include floating point unit (FPU) instructions. However, in all cases, the R5900 Linux kernel traps and emulates FPU instructions to comply with IEEE 754, so in practice low performance is to be expected since as there is (at this time) no simple way around the IEEE 754 requirement.
+The MIPS II and MIPS III ISAs include floating point unit (FPU) instructions. However, the [[R5900 floating point unit (FPU)]] is not compliant with the [[IEEE 754|https://en.wikipedia.org/wiki/IEEE_754]] standard as required by the R5900 psABI. The R5900 Linux kernel therefore traps and emulates all FPU instructions. In practice low FPU performance is to be expected since as there is (at this time) no simple way around the IEEE 754 requirement.
 
 R5900 Linux currently implements the [[o32 ABI|https://www.linux-mips.org/wiki/MIPS_ABI_History]], but not yet the  [[n32 ABI|https://www.linux-mips.org/wiki/MIPS_ABI_History]].
