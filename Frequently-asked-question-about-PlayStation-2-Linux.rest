@@ -23,7 +23,7 @@ You need
 - a [[PlayStation 2 hardware model compatible with Linux|PlayStation 2 Linux hardware model compatibility]];
 - a MemoryCard with uLaunchELF installed;
 - a USB memory device with PlayStation 2 Linux installed;
-- additional PlayStation 2 compatible accessories, for example a TV or other monitor, and a USB keyboard.
+- additional PlayStation 2 compatible accessories, for example a TV or monitor, and a USB keyboard.
 
 What is the R5900?
 ------------------
