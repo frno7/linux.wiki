@@ -1,3 +1,43 @@
-Linux for PlayStation 2 is expected to work on all models compatible with uLaunchELF.
+*See also the frequently asked question [[“What do I need to use PlayStation 2 Linux?”|Frequently-asked-question-about-PlayStation-2-Linux#what-do-i-need-to-use-playstation-2-linux]]*
 
-**FIXME**
+Linux for PlayStation 2 is currently restricted to models that are compatible with [[uLaunchELF|https://github.com/AKuHAK/uLaunchELF]], as it is used as a boot loader to the Linux kernel.
+
+Compatible models
+"""""""""""""""""
+
+The following models are *expected to be compatible*:
+
+- SCPH-3xxxx
+- SCPH-5xxxx
+- SCPH-7xxxx
+
+The following models have been tested with recent Linux versions and are *known to be compatible*:
+
+- SCPH-30004
+- SCPH-30004 R
+- SCPH-37000 L
+- SCPH-39004
+- SCPH-50004
+- SCPH-70004
+- SCPH-75004
+- SCPH-77004
+
+Incompatible models
+"""""""""""""""""""
+
+The following models are known to be *incompatible*, as described in issue [[#28|https://github.com/frno7/linux/issues/28]]:
+
+- SCPH-10000
+- SCPH-15000
+- SCPH-18000
+- DTL-H10000
+- Namco System 246/256 *(all arcade machines)*
+- PS2 TOOL *(all modes and revisions)*
+- PS3 Backward Compatible with PS2
+- PS3 Semi-Backward Compatible with PS2
+- PS3 PS2 Classics
+- PS4 PS2 Classics
+
+The following models are likely *incompatible* due to inability to install uLaunchELF as a Linux kernel boot loader:
+
+- SCPH-9000x
