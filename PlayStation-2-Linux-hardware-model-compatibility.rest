@@ -25,7 +25,7 @@ The following models have been tested with recent Linux versions and are *known 
 Incompatible models
 """""""""""""""""""
 
-The following models are known to be *incompatible*, as described in issue [[#28|https://github.com/frno7/linux/issues/28]]:
+The following models are, at this time, known to be *incompatible*, as described in issue [[#28|https://github.com/frno7/linux/issues/28]]:
 
 - SCPH-10000
 - SCPH-15000
