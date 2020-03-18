@@ -8,7 +8,7 @@ What is PlayStation 2 Linux?
 Does Linux work on all PlayStation 2 models?
 --------------------------------------------
 
-No, PlayStation 2 Linux is restricted to models that are compatible with uLaunchELF. Review [[hardware model compatibility for PlayStation 2 Linux|PlayStation 2 Linux hardware model compatibility]] for details.
+No, PlayStation 2 Linux is restricted to models that are compatible with [[uLaunchELF|https://github.com/AKuHAK/uLaunchELF]]. Review [[hardware model compatibility for PlayStation 2 Linux|PlayStation 2 Linux hardware model compatibility]] for details.
 
 Does PlayStation 2 Linux work with unmodified hardware?
 -------------------------------------------------------
