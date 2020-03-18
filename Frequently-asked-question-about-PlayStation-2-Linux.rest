@@ -21,7 +21,7 @@ What do I need to use PlayStation 2 Linux?
 You need
 
 - a [[PlayStation 2 hardware model compatible with Linux|PlayStation 2 Linux hardware model compatibility]];
-- a MemoryCard with [[uLaunchELF|https://github.com/AKuHAK/uLaunchELF]] installed;
+- a PlayStation 2 Memory Card with [[uLaunchELF|https://github.com/AKuHAK/uLaunchELF]] installed;
 - a USB memory device with PlayStation 2 Linux installed;
 - additional PlayStation 2 compatible accessories, for example a TV or monitor, and a USB keyboard.
 
