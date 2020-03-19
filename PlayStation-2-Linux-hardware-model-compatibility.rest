@@ -5,14 +5,14 @@ Linux for the PlayStation 2 is currently restricted to models that are compatibl
 Compatible models
 """""""""""""""""
 
-The following models are *expected to be compatible*:
+The following models are *expected to be compatible:*
 
 - SCPH-3xxxx
 - SCPH-5xxxx
 - SCPH-7xxxx
 - SCPH-900xx
 
-The following models have been tested with recent Linux versions and are *known to be compatible*:
+The following models have been tested with recent Linux versions and are *known to be compatible:*
 
 - SCPH-30004
 - SCPH-30004 R
@@ -26,7 +26,7 @@ The following models have been tested with recent Linux versions and are *known 
 Incompatible models
 """""""""""""""""""
 
-The following models are, at this time, known to be *incompatible*, as described in issue [[#28|https://github.com/frno7/linux/issues/28]]:
+The following models are, at this time, known to be *incompatible,* as described in issue [[#28|https://github.com/frno7/linux/issues/28]]:
 
 - SCPH-10000
 - SCPH-15000
