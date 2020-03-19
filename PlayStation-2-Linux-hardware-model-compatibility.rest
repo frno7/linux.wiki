@@ -10,6 +10,7 @@ The following models are *expected to be compatible*:
 - SCPH-3xxxx
 - SCPH-5xxxx
 - SCPH-7xxxx
+- SCPH-900xx
 
 The following models have been tested with recent Linux versions and are *known to be compatible*:
 
@@ -37,7 +38,3 @@ The following models are, at this time, known to be *incompatible*, as described
 - PS3 Semi-Backward Compatible with PS2
 - PS3 PS2 Classics
 - PS4 PS2 Classics
-
-The following models are *likely incompatible* due to inability to install uLaunchELF as a Linux kernel boot loader:
-
-- SCPH-9000x
