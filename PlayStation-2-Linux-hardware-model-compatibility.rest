@@ -11,6 +11,7 @@ The following models are *expected to be compatible:*
 - SCPH-5xxxx
 - SCPH-7xxxx
 - SCPH-900xx
+- Sony Bravia KDL-22PX300
 
 The following models have been tested with recent Linux versions and are *known to be compatible:*
 
