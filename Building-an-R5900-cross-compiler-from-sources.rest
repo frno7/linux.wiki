@@ -108,6 +108,13 @@ Go back to the GCC 9.2 ``build`` directory and do ``make distclean`` followed by
 
  ../configure --prefix=/usr/local/ps2 --target=mipsr5900el-unknown-linux-gnu --enable-languages=c,c++ --includedir=/usr/local/ps2/mipsr5900el-unknown-linux-gnu/include --enable-libatomic --with-llsc=yes --with-float=soft --disable-multilib
 
-followed by ``make && make install``.
+followed by ``make && make install`` and finally
+
+```
+cd gcc-9.2.0
+cat gcc/limitx.h gcc/glimits.h gcc/limity.h > /usr/local/ps2/lib/gcc/mipsr5900el-unknown-linux-gnu/9.2.0/include-fixed/limits.h
+cd /usr/local/ps2/lib/gcc/mipsr5900el-unknown-linux-gnu/9.2.0/include-fixed/
+sed -i '1s/1992/1991/; 36,57d' limits.h
+```
 
 Now your R5900 cross compiler called ``mipsr5900el-unknown-linux-gnu`` is ready!
