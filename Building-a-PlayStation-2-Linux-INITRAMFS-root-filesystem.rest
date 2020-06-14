@@ -5,6 +5,85 @@ Make sure that you have
 - an R5900 Busybox, or proceed by [[building an R5900 Busybox]];
 - [[input/output processor (IOP)|https://en.wikipedia.org/wiki/PlayStation_2_technical_specifications#I/O_processor]] modules as IRX files to be installed as firmware in the root filesystem, or proceed by [[building PlayStation 2 IOP modules]].
 
-**FIXME**
+.. contents::
+
+Create root filesystem
+----------------------
+
+Create the directories ``initramfs/ps2`` so that the ``ps2`` directory is reachable from the Linux kernel source directory using ``../initramfs/ps2``. This is the root directory of the root filesystem. Now do ``cd initramfs/ps2`` and then ::
+
+ mkdir bin dev etc lib mnt proc root sbin sys tmp usr usr/bin usr/sbin var
+
+Install Busybox
+---------------
+
+Copy the R5900 Busybox executable file to ``bin/``. If Busybox is dynamically linked, copy related libraries into ``lib/``.
+
+Install /init
+-------------
+
+Create an ``init`` text file with
+
+```
+#!/bin/busybox sh
+
+/bin/busybox --install -s
+
+/bin/mount -t devtmpfs devtmpfs /dev
+
+exec 0</dev/console
+exec 1>/dev/console
+exec 2>/dev/console
+
+exec /sbin/init $*
+```
+
+Then do ``chmod a+x init``.
+
+Install /sbin/init
+------------------
+
+Create an ``sbin/init`` text file with
+
+```
+#!/bin/sh
+
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export PATH
+
+mount -t sysfs none /sys
+mount -t tmpfs none /var
+mount -t tmpfs none /tmp
+mount -t proc none /proc
+mkdir /dev/pts
+mount -t devpts none /dev/pts
+mount -t debugfs none /sys/kernel/debug
+
+modprobe ps2fb mode_option=1920x1080p@60
+modprobe ohci-ps2
+
+modprobe sd_mod
+modprobe ums-usbat
+modprobe usbhid
+modprobe hid-generic
+
+uname -a
+
+sh
+
+while :
+do
+	sleep 1
+done
+```
+
+Then do ``chmod a+x sbin/init``. The ``mode_option`` parameter to ``ps2fb`` can be adjusted, or removed, as necessary.
+
+Install IOP modules
+-------------------
+
+Do ``mkdir -p lib/firmware/ps2`` and copy the IRX files to this directory, for example using ::
+
+ cp ../../iopmod/module/*.irx lib/firmware/ps2/
 
 The INITRAMFS is to be installed when [[building a PlayStation 2 Linux kernel]].
