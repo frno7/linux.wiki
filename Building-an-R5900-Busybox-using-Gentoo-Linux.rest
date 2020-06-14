@@ -1,6 +1,6 @@
-*The [[R5900|https://en.wikipedia.org/wiki/PlayStation_2_technical_specifications#Central_processing_unit]] is the main processor of the [[PlayStation 2|https://en.wikipedia.org/wiki/PlayStation_2]] and this R5900 BusyBox guide is specific to [[Gentoo Linux|https://gentoo.org/]]. There is also a general guide to [[building an R5900 BusyBox from sources]].*
+*The [[R5900|https://en.wikipedia.org/wiki/PlayStation_2_technical_specifications#Central_processing_unit]] is the main processor of the [[PlayStation 2|https://en.wikipedia.org/wiki/PlayStation_2]] and this R5900 Busybox guide is specific to [[Gentoo Linux|https://gentoo.org/]]. There is also a general guide to [[building an R5900 Busybox from sources]].*
 
-Decide whether to build a [[statically linked|https://en.wikipedia.org/wiki/Static_build]] or [[dynamically linked|https://en.wikipedia.org/wiki/Dynamic_linker]] variant of BusyBox. The [[USE flag|https://wiki.gentoo.org/wiki/USE_flag]] ``static`` configures this. For a default configuration, do ::
+Decide whether to build a [[statically linked|https://en.wikipedia.org/wiki/Static_build]] or [[dynamically linked|https://en.wikipedia.org/wiki/Dynamic_linker]] variant of Busybox. The [[USE flag|https://wiki.gentoo.org/wiki/USE_flag]] ``static`` configures this. For a default configuration, do ::
 
  emerge-mipsr5900el-unknown-linux-gnu -av sys-apps/busybox
 
@@ -25,7 +25,7 @@ for a statically linked executable, or ::
 
  USE=-static emerge-mipsr5900el-unknown-linux-gnu -av sys-apps/busybox
 
-with a ``-`` prefix to ``static`` for a dynamically linked executable. To permanently configure USE flags for BusyBox, create a file ``/usr/mipsr5900el-unknown-linux-gnu/etc/portage/package.use/busybox`` with for example ::
+with a ``-`` prefix to ``static`` for a dynamically linked executable. To permanently configure USE flags for Busybox, create a file ``/usr/mipsr5900el-unknown-linux-gnu/etc/portage/package.use/busybox`` with for example ::
 
  sys-apps/busybox static
 
