@@ -2,6 +2,9 @@
 
 Make sure that you have a working R5900 cross compiler, or begin by [[building an R5900 cross compiler]].
 
-**FIXME**
+There are two alternative guides to building an R5900 Busybox:
+
+- [[building an R5900 BusyBox from sources]];
+- [[building an R5900 Busybox using Gentoo Linux]].
 
 R5900 Busybox is to be installed when [[building a PlayStation 2 Linux INITRAMFS root filesystem]].
