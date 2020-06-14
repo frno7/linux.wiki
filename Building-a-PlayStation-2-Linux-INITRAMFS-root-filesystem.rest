@@ -17,7 +17,7 @@ Create the directories ``initramfs/ps2`` so that the ``ps2`` directory is reacha
 Install Busybox
 ---------------
 
-Copy the R5900 Busybox executable file to ``bin/``. If Busybox is dynamically linked, copy related libraries into ``lib/``.
+Copy the R5900 Busybox executable file into ``bin/``. If Busybox is dynamically linked, copy related libraries into ``lib/``.
 
 Install /init
 -------------
