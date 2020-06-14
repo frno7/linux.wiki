@@ -10,7 +10,7 @@ Make sure that you have
 Create root filesystem
 ----------------------
 
-Create the directories ``initramfs/ps2`` so that the ``ps2`` directory is reachable from the Linux kernel source directory using ``../initramfs/ps2``. This is the root directory of the initial root filesystem. Now do ``cd initramfs/ps2`` and then ::
+Create the directories ``initramfs-ps2`` so that the ``ps2`` directory is reachable from the Linux kernel source directory using ``../initramfs-ps2``. This is the root directory of the initial root filesystem. Now do ``cd initramfs-ps2`` and then ::
 
  mkdir bin dev etc lib mnt proc root sbin sys tmp usr usr/bin usr/sbin var
 
