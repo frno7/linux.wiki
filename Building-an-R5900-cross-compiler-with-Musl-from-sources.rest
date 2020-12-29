@@ -1,1 +1,3 @@
-FIXME
+Apply the patch https://www.openwall.com/lists/musl/2020/12/24/2 to have the Musl C standard library support the R5900.
+
+**FIXME**
