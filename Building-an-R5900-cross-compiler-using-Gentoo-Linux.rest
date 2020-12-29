@@ -9,4 +9,8 @@ Install the Gentoo Linux package `sys-devel/crossdev <https://packages.gentoo.or
 
 to obtain a ``mipsr5900el-unknown-linux-gnu`` cross compiler.
 
-Alternatively, by applying a `patch <https://www.openwall.com/lists/musl/2020/12/24/2>`_ a `Musl <https://en.wikipedia.org/wiki/Musl>`_ C standard library supporting the R5900 can be obtained with the target ``mipsr5900el-unknown-linux-musl``. Place the patch in ``/etc/portage/patches/cross-mipsr5900el-unknown-linux-musl/musl/r5900-ll-sc.patch``.
+Alternatively, by applying a `patch <https://www.openwall.com/lists/musl/2020/12/24/2>`_ a `Musl <https://en.wikipedia.org/wiki/Musl>`_ C standard library supporting the R5900 can be obtained with the target ``mipsr5900el-unknown-linux-musl``. Place the patch in ``/etc/portage/patches/cross-mipsr5900el-unknown-linux-musl/musl/r5900-ll-sc.patch`` and then do ::
+
+  crossdev -s4 -t mipsr5900el-unknown-linux-musl
+
+to obtain a ``mipsr5900el-unknown-linux-musl`` cross compiler. Programs compiled with Musl are typically much smaller than with GNU libc, and often also work better with `static linking <https://en.wikipedia.org/wiki/Static_library>`_.
