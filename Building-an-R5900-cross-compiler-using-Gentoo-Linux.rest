@@ -9,4 +9,4 @@ Install the Gentoo Linux package `sys-devel/crossdev <https://packages.gentoo.or
 
 to obtain a ``mipsr5900el-unknown-linux-gnu`` cross compiler.
 
-Alternatively, by applying a `patch <https://www.openwall.com/lists/musl/2020/12/24/2>`_ a Musl C standard library supporting the R5900 can be obtained with the target ``mipsr5900el-unknown-linux-musl``. Place the patch in ``/etc/portage/patches/cross-mipsr5900el-unknown-linux-musl/musl/r5900-ll-sc.patch``.
+Alternatively, by applying a `patch <https://www.openwall.com/lists/musl/2020/12/24/2>`_ a `Musl <https://en.wikipedia.org/wiki/Musl>`_ C standard library supporting the R5900 can be obtained with the target ``mipsr5900el-unknown-linux-musl``. Place the patch in ``/etc/portage/patches/cross-mipsr5900el-unknown-linux-musl/musl/r5900-ll-sc.patch``.
