@@ -11,3 +11,12 @@ Using https://github.com/CTurt/FreeDVDBoot and https://github.com/faissaloo/wLau
 9. Rename `../BLACKRHINO.ISO` to whatever you want, this is your image  
 10. Use Brasero or some other tool to burn the image you've created to a DVD-R (do not use any other type of burnable disc)  
 11. Throw it into your PS2 and enjoy Linux!
+
+### Notes about R5900 Linux distributions and kernel versions
+
+Linux 2.x kernels will run the Black Rhino distribution, but 4.x and 5.x kernels will not for the following reasons:
+
+- Black Rhino has R5900 128-bit multimedia instructions (LQ, SQ, PEXTLB, PEXTLW and so on in for instance `/lib/ld.so`). MMIs are not yet supported with 4.x and 5.x, see issue [#5](https://github.com/frno7/linux/issues/5).
+- Linux 2.x kernels are not [IEEE 754](https://en.wikipedia.org/wiki/IEEE_754) compatible, unlike 4.x and 5.x kernels, as explained in issue [#3](https://github.com/frno7/linux/issues/3).
+
+The current distribution for 4.x and 5.x kernels is [[Gentoo Linux for the PlayStation 2]].
