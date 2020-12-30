@@ -8,5 +8,5 @@ Using https://github.com/CTurt/FreeDVDBoot and https://github.com/faissaloo/wLau
 6. Delete `./DISC.BIN`  
 7. Run `./BUILDISO.SH`  
 8. Rename `../BLACKRHINO.ISO` to whatever you want  
-9. Use Brasero or some other tool to burn the image you've created to a DVD-R (do not use any other types of burnable disc)  
+9. Use Brasero or some other tool to burn the image you've created to a DVD-R (do not use any other type of burnable disc)  
 10. Throw it into your PS2 and enjoy Linux!
