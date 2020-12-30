@@ -2,7 +2,7 @@ Using https://github.com/CTurt/FreeDVDBoot and https://github.com/faissaloo/wLau
 
 1. Download the following 7zipped ISO image: https://femto.pw/uic3  
 2. Extract and and mount the image  
-3. Copy the data to a directory
+3. Copy the data in the image to a directory you can write to
 4. Replace `./BOOT/INITRD.GZ` with your version of `initrd.gz`  
 5. Replace `./BOOT/VMLINUZ.GZ` with your version of `vmlinuz.gz`  
 6. Delete `./DISC.BIN`  
