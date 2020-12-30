@@ -1,6 +1,6 @@
 _One alternative to a DVD is to boot Linux from a USB device._
 
-Using https://github.com/CTurt/FreeDVDBoot and https://github.com/faissaloo/wLaunchELF a bootable DVD for a PS2 slim can be created that does not require further modification to the console (e.g: FMCB or modchips).
+Using https://github.com/CTurt/FreeDVDBoot and https://github.com/faissaloo/wLaunchELF a bootable DVD for a PlayStation 2 slim can be created that does not require further modification to the console (e.g: FMCB or modchips). This guide should work with any of the slim models listed on: https://github.com/frno7/linux/wiki/PlayStation-2-Linux-hardware-model-compatibility
 
 1. Download the following 7zipped ISO image: https://share.dmca.gripe/dl/9Zbm8Tdz4DvLXUGB.7Z
 2. Verify that the downloaded [7z](https://en.wikipedia.org/wiki/7z) archive file has [SHA256](https://en.wikipedia.org/wiki/SHA-2) `2e4d34caea43247e79b9adce9ea263a0d83951200266d82974a9cdfca8426b73`  
@@ -13,7 +13,7 @@ Using https://github.com/CTurt/FreeDVDBoot and https://github.com/faissaloo/wLau
 9. Run `./BUILDISO.SH`  
 10. Rename `../BLACKRHINO.ISO` to whatever you want, this is your image  
 11. Use Brasero or some other tool to burn the image you've created to a DVD-R (do not use any other type of burnable disc)  
-12. Throw it into your PS2 and enjoy Linux!
+12. Throw it into your PlayStation 2 and enjoy Linux!
 
 ### Notes about launching different ELFs
 The bundled KLOADER.ELF may not work for all kernels, if you'd like to launch a different ELF add it to the directory and change the `AUTOSTART_ELF` setting in `LNCHELF.CNF` to point to the ELF you'd like to execute.  
