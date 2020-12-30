@@ -14,6 +14,9 @@ Using https://github.com/CTurt/FreeDVDBoot and https://github.com/faissaloo/wLau
 10. Use Brasero or some other tool to burn the image you've created to a DVD-R (do not use any other type of burnable disc)  
 11. Throw it into your PS2 and enjoy Linux!
 
+### Notes about launching different ELFs
+The bundled KLOADER.ELF may not work for all kernels, if you'd like to launch a different ELF add it to the directory and change the `AUTOSTART_ELF` setting in `LNCHELF.CNF` to point to the ELF you'd like to execute.  
+
 ### Notes about R5900 Linux distributions and kernel versions
 
 Linux 2.x kernels will run the Black Rhino distribution, but 4.x and 5.x kernels will not for the following reasons:
