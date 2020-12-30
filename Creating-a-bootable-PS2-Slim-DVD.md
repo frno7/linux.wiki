@@ -3,11 +3,11 @@ Using https://github.com/CTurt/FreeDVDBoot and https://github.com/faissaloo/wLau
 1. Download the following 7zipped ISO image: https://femto.pw/uic3  
 2. Extract and and mount the image  
 3. Copy the data in the image to a directory you can write to
-4. Replace `./BOOT/INITRD.GZ` with your version of `initrd.gz`  
-5. Replace `./BOOT/VMLINUZ.GZ` with your version of `vmlinuz.gz`  
-6. Delete `./DISC.BIN`  
+4. Replace `./BOOT/INITRD.GZ` (the Black Rhino initial ramdisk) with your version of `initrd.gz`  
+5. Replace `./BOOT/VMLINUZ.GZ` (the 2.4 kernel) with your version of `vmlinuz.gz`  
+6. Delete `./DISC.BIN` (this is used as a basis for the temporary rootfs by Black Rhino, it's not relevant to us)  
 7. If your kernel needs specific parameters modify `CONFIG.TXT` accordingly  
 8. Run `./BUILDISO.SH`  
-9. Rename `../BLACKRHINO.ISO` to whatever you want  
+9. Rename `../BLACKRHINO.ISO` to whatever you want, this is your image  
 10. Use Brasero or some other tool to burn the image you've created to a DVD-R (do not use any other type of burnable disc)  
 11. Throw it into your PS2 and enjoy Linux!
