@@ -1,3 +1,5 @@
+_One alternative to a DVD is to boot Linux from a USB device._
+
 Using https://github.com/CTurt/FreeDVDBoot and https://github.com/faissaloo/wLaunchELF a bootable DVD for a PS2 slim can be created that does not require further modification to the console (e.g: FMCB or modchips).
 
 1. Download the following 7zipped ISO image: https://femto.pw/uic3  
