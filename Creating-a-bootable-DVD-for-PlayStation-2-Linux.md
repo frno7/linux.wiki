@@ -1,6 +1,6 @@
 _One alternative to a DVD is to boot Linux from a USB device._
 
-Using [FreeDVDBoot](https://github.com/CTurt/FreeDVDBoot) and [wLaunchELF](https://github.com/faissaloo/wLaunchELF) a bootable DVD for the PlayStation 2 can be created that does not require further modification to the console (no FMCB or modchips, for example).
+Using [FreeDVDBoot](https://github.com/CTurt/FreeDVDBoot) and [wLaunchELF+autostart](https://github.com/faissaloo/wLaunchELF) a bootable DVD for the PlayStation 2 can be created that does not require further modification to the console (no FMCB or modchips, for example).
 
 1. This guide is expected to work with models SCPH-7xxxx and SCPH-900xx. Other models may need additional steps. Review [[PlayStation 2 Linux hardware model compatibility]] for more details.
 2. Download the compressed ISO image https://share.dmca.gripe/dl/9Zbm8Tdz4DvLXUGB.7Z (257,698,931 bytes)
@@ -16,8 +16,11 @@ Using [FreeDVDBoot](https://github.com/CTurt/FreeDVDBoot) and [wLaunchELF](https
 12. Use Brasero or some other tool to burn the image you've created to a DVD-R (do not use any other type of burnable disc)  
 13. Throw it into your PlayStation 2 and enjoy Linux!
 
+### Notes on the downloaded image  
+The image downloaded is the [small version of Black Rhino Linux 3 for PAL consoles without modchips](https://sourceforge.net/projects/kernelloader/files/BlackRhino%20Linux%20Distribution/Live%20Linux%20DVD/PS2%20Live%20Linux%20DVD%20v3/), with the `VIDEO_TS/` directory replaced with the one from [FreeDVDBoot](https://github.com/CTurt/FreeDVDBoot) which in turn has had the ELF it starts (`VIDEO_TS/VTS_02_0.IFO`) replaced with [wLaunchELF+autostart](https://github.com/faissaloo/wLaunchELF) which is needed because some ELFs have trouble being executed directly by FreeDVDBoot, particularly `KLOADER.ELF`, presumably because FreeDVDBoot does not prepare the sort of execution environment homebrew expects. `LNCHELF.CNF` is then added to the DVD in order to point to the ELF we'd like to run.
+
 ### Notes about launching different ELFs
-The bundled KLOADER.ELF may not work for all kernels, if you'd like to launch a different ELF add it to the directory and change the `AUTOSTART_ELF` setting in `LNCHELF.CNF` to point to the ELF you'd like to execute.  
+The bundled `KLOADER.ELF` may not work for all kernels, if you'd like to launch a different ELF add it to the directory and change the `AUTOSTART_ELF` setting in `LNCHELF.CNF` to point to the ELF you'd like to execute.  
 
 ### Notes about R5900 Linux distributions and kernel versions
 
