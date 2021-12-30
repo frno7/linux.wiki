@@ -14,6 +14,7 @@ Devices
 * [[Gamepads for the PlayStation 2]]
 * [[The PlayStation 2 real-time clock (RTC)]]
 * [[The input/output processor (IOP)]]
+* [[The sub-system interface (SIF)]]
 * [[PlayStation 2 read-only memory (ROM)]]
 
 Limitations
