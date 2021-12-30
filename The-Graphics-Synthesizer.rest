@@ -49,7 +49,7 @@ busdir    dispfb2   extbuf    imr       smode1    synch1
 csr       display1  extdata   pmode     smode2    synch2
 ```
 
-It’s simple to examine and try out new field value combinations, especially if one has access to an oscilloscope. To view ``SMODE1`` and ``SMODE2`` for example, simply use the ``cat`` command:
+It’s simple to examine and try out new field value combinations, especially if one has access to an oscilloscope. To view ``SMODE1``, for example, use the ``cat`` command:
 
 ```
 # cat /sys/devices/platform/gs/registers/smode1
