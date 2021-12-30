@@ -1,0 +1,13 @@
+The PlayStation 2 [[Graphics Synthesizer|https://en.wikipedia.org/wiki/Graphics_Synthesizer]] (GS) has a Linux frame buffer device driver [[drivers/video/fbdev/ps2fb.c|https://github.com/frno7/linux/blob/ps2-main/drivers/video/fbdev/ps2fb.c]] for a fast and efficient [[text console|https://en.wikipedia.org/wiki/Text_console]].
+
+The GS has 4 MiB of local frame buffer video memory that is not directly accessible by the kernel due to its hardware design. No main memory is allocated for the frame buffer, which is a significant saving given that the PlayStation 2 is limited to 32 MiB of total main memory, and mmap is disabled.
+
+The maximum practical resolution 1920×1080p at 16 bits per pixel is 4147200 bytes, which leaves 47104 bytes for a tiled font, which at 8×8 pixels and at a minimum of a 4 bits indexed texture palette is at most 1464 characters. The indexed palette makes it easy to switch colors. ``struct fb_tile_ops`` such as ``fb_tileblit``, ``fb_fillrect`` and ``fb_copyarea`` are accelerated by GS hardware that is very fast for the kernel via simple DMA (GIF PATH3) GS commands. The GS has two CRT merge circuits made for [[picture-in-picture|https://en.wikipedia.org/wiki/Picture-in-picture]] that are used to accelerate ``YWRAP`` in hardware, which is particularly effective for console text scrolling.
+
+Console text operations are synchronous and therefore work properly in interrupt contexts, with kernel panics, etc. This is essential for debuggability (see also [[#27|https://github.com/frno7/linux/issues/27]]). Various optimisation techniques, such as buffering, can possibly be even faster, but one might want to implement that as a user space console driver via some kind of ``/dev/gs`` device, explained below, that can do zero-copying of GS commands, etc.
+
+The GS hardware is essentially a serial device that accepts a series of commands via DMA. A ``/dev/gs`` device could provide direct access to the GS hardware, which would be very efficient and enable most of the GS features to applications. The main drawback is that this kind of device driver is specific to the GS and the PlayStation 2.
+
+It’s possible to implement a virtual frame buffer mode, similar to the PlayStation 3 in that the whole visible main memory frame buffer is regularly copied to the GS via DMA at vertical blank intervals. This enables mmap, which is required for frame buffer compatibility, but it is otherwise very inefficient and slow. A complete copy of the whole frame buffer is allocated in main memory and GS hardware acceleration is turned off.
+
+See also [[#10|https://github.com/frno7/linux/issues/10]].
