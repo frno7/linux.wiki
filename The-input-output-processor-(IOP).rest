@@ -83,7 +83,7 @@ The IOP module info tool
 The ``iopmod-info`` tool from the [[iopmod|https://github.com/frno7/iopmod]] repo can be used to examine IRX objects, particularly properties that other tools such as [[objdump|https://en.wikipedia.org/wiki/Objdump]] doesn’t recognise:
 
 ```
-# iopmod-info SIFMAN
+# iopmod-info SIFMAN.irx
 iopmod id addr		0xf70
 iopmod id name		IOP_SIF_manager
 iopmod id version	0x0101
