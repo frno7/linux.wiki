@@ -1,3 +1,21 @@
+.. contents::
+
+Video modes
+-----------
+
+There are currently 34 video modes (shown below) provided for convenience. All of them are calculated from first principles so one can adjust margins, clock speeds, etc. or even invent new modes.
+
+```
+# cat /sys/class/graphics/fb0/modes | column
+V:1280x1024p-75	V:640x480p-60	S:1920x1080i-60	U:1688x964p-50	S:1280x720p-50
+V:1280x1024p-60	U:1688x964p-60	S:1280x720p-60	U:1688x964i-50	S:720x576p-50
+V:1024x768p-75	U:1688x964i-60	S:720x480p-60	U:1124x644p-50	S:720x576i-50
+V:1024x768p-60	U:1124x644p-60	S:720x480i-60	U:576x460p-50	S:640x512i-50
+V:800x600p-75	U:576x384p-60	S:640x448i-60	U:576x460i-50	S:720x288p-50
+V:800x600p-60	U:576x384i-60	S:720x240p-60	S:1920x1080p-50	S:640x256p-50
+V:640x480p-75	S:1920x1080p-60	S:640x224p-60	S:1920x1080i-50
+```
+
 Text console
 ------------
 
@@ -9,15 +27,15 @@ The maximum practical resolution 1920×1080p at 16 bits per pixel is 4147200 byt
 
 Console text operations are synchronous and therefore work properly in interrupt contexts, with kernel panics, etc. This is essential for debuggability (see also [[#27|https://github.com/frno7/linux/issues/27]]). Various optimisation techniques, such as buffering, can possibly be even faster, but one might want to implement that as a user space console driver via some kind of ``/dev/gs`` device, explained below, that can do zero-copying of GS commands, etc.
 
-Graphics Synthesizer device
----------------------------
-
-The GS hardware is essentially a serial device that accepts a series of commands via DMA. A ``/dev/gs`` device could provide direct access to the GS hardware, which would be very efficient and enable most features of the GS to applications. The main drawback is that this kind of device driver is specific to the GS and the PlayStation 2.
-
 Virtual frame buffer
 --------------------
 
 It’s possible to implement a virtual frame buffer mode, similar to the PlayStation 3 in that the whole visible main memory frame buffer is regularly copied to the GS via DMA at vertical blank intervals. This enables mmap, which is required for frame buffer compatibility, but it is otherwise very inefficient and slow. A complete copy of the whole frame buffer is allocated in main memory and GS hardware acceleration would be completely turned off.
+
+Graphics Synthesizer device
+---------------------------
+
+The GS hardware is essentially a serial device that accepts a series of commands via DMA. A ``/dev/gs`` device could provide direct access to the GS hardware, which would be very efficient and enable most features of the GS to applications. The main drawback is that this kind of device driver is specific to the GS and the PlayStation 2.
 
 Direct Rendering Manager (DRM) variant
 --------------------------------------
