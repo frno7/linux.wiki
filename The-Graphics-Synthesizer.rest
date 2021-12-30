@@ -40,7 +40,7 @@ The GS hardware is essentially a serial device that accepts a series of commands
 Examining and manipulating Graphics Synthesizer registers
 ---------------------------------------------------------
 
-All Graphics Synthesizer registers are available symbolically via the ``gs-sysfs.ko`` [[sysfs|https://en.wikipedia.org/wiki/Sysfs]] kernel module:
+Graphics Synthesizer registers are available symbolically via the ``gs-sysfs.ko`` [[sysfs|https://en.wikipedia.org/wiki/Sysfs]] kernel module:
 
 ```
 # ls /sys/devices/platform/gs/registers
