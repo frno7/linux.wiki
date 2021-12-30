@@ -1,6 +1,6 @@
-The PlayStation 2 has two [[read-only memory|https://en.wikipedia.org/wiki/Read-only_memory]] devices, ROM0 and ROM1, with some exceptions. Their most relevant service for the Linux kernel is supplying [[firmware|https://en.wikipedia.org/wiki/Firmware]] to [[input/output processor (IOP) modules|https://github.com/frno7/iopmod]]. Most of the 
+The PlayStation 2 has two [[read-only memory|https://en.wikipedia.org/wiki/Read-only_memory]] devices, ROM0 and ROM1, with some exceptions. Their most relevant service for the Linux kernel is supplying [[firmware|https://en.wikipedia.org/wiki/Firmware]] to [[input/output processor (IOP) modules|https://github.com/frno7/iopmod]], used by most device drivers for peripheral devices such as [[USB|https://en.wikipedia.org/wiki/USB]], [[gamepads|https://en.wikipedia.org/wiki/Gamepad]], and so on. Most ROM files are IRX objects based on the [[executable and linkable format|https://en.wikipedia.org/wiki/Executable_and_Linkable_Format]] (ELF).
 
-ROM files are accessible via the ``rom-sysfs.ko`` [[sysfs|https://en.wikipedia.org/wiki/Sysfs]] kernel module. It gives information on the ROM file names, sizes, and addresses. For example, list all files of ROM0 like so:
+ROM files are accessible via the ``rom-sysfs.ko`` [[sysfs|https://en.wikipedia.org/wiki/Sysfs]] kernel module. It gives information on ROM file names, sizes, and addresses. For example, list all files of ROM0 like so:
 
 ```
 # cat /sys/rom/rom0/file/*/name | column
@@ -38,3 +38,10 @@ CEX
 ```
 
 CEX indicates that this is a retail machine, as opposed to for example DEX that would be a debug machine.
+
+Simple shell scripts can be made. The sum of the sizes of all ROM0 files in for example a particular SCPH-50004 PlayStation 2 model is easily computed with a small [[Awk|https://en.wikipedia.org/wiki/AWK]] script:
+
+```
+# cat /sys/rom/rom0/file/*/size | awk '{ s += $1 } END { print s }'
+3900175
+```
