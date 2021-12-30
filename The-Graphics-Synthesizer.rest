@@ -3,7 +3,7 @@
 Video modes
 -----------
 
-There are currently 34 video modes (shown below) provided for convenience. All of them are calculated from first principles so one can adjust margins, clock speeds, etc. or even invent new modes.
+There are currently 34 video modes, shown below, provided for convenience. All of them are calculated from first principles so one can adjust margins, clock speeds, and so on, and invent new modes.
 
 ```
 # cat /sys/class/graphics/fb0/modes | column
