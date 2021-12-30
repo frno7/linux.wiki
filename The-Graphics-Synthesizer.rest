@@ -103,19 +103,7 @@ However, there is apparently significant user space breakage with the generic DR
 U:1920x1200p-0
 ```
 
-The ``fbset`` tool no longer works properly, as the timing values are all zero:
-
-```
-# fbset
-mode "1920x1200"
-    geometry 1920 1200 1920 4800 32
-    timings 0 0 0 0 0 0 0
-    accel true
-    rgba 8/16,8/8,8/0,0/0
-endmode
-```
-
-Furthermore, ``fbset`` timing mode settings are ignored by the DRM subsystem, and so is attempts to set modes with ``/sys/class/graphics/fb0/mode``. Moreover, it appears that the standard DRM video modes have mixed up the sync and front porch timings in ``struct drm_display_mode`` but this remains to be confirmed.
+The ``fbset`` tool no longer works properly, as its timing mode settings are ignored by the DRM subsystem, and so is attempts to set modes with ``/sys/class/graphics/fb0/mode``. Moreover, it appears that the standard DRM video modes have mixed up the sync and front porch timings in ``struct drm_display_mode`` but this remains to be confirmed.
 
 Some problems are due to breakage in [[drivers/gpu/drm/drm_fb_helper.c|https://github.com/frno7/linux/blob/ps2-main/drivers/gpu/drm/drm_fb_helper.c]] and others are due to DRM design choices, such as the abstraction of connectors, CRTs, planes and framebuffers. The DRM subsystem relies heavily on [[EDID|https://en.wikipedia.org/wiki/Extended_Display_Identification_Data]] to automatically choose an appropriate video resolution, which presumably explain why compatibility is lost and other mode setting methods are ignored.
 
@@ -130,6 +118,9 @@ V:1024x768p-60	U:1124x644p-60	S:720x480i-60	U:576x460p-50	S:640x512i-50
 V:800x600p-75	U:576x384p-60	S:640x448i-60	U:576x460i-50	S:720x288p-50
 V:800x600p-60	U:576x384i-60	S:720x240p-60	S:1920x1080p-50	S:640x256p-50
 V:640x480p-75	S:1920x1080p-60	S:640x224p-60	S:1920x1080i-50
+```
+
+```
 # fbset
 mode "1920x1080-50"
 	# D: 148.500 MHz, H: 56.250 kHz, V: 50.000 Hz
@@ -141,6 +132,58 @@ endmode
 ```
 
 The PlayStation 2 video connector is called AV-MULTI-OUT by the DRM driver. It remains to be decided whether the DRM concept of subconnectors ought to be applied, as in ``DRM_MODE_SUBCONNECTOR_Composite``, ``DRM_MODE_SUBCONNECTOR_SVIDEO``, ``DRM_MODE_SUBCONNECTOR_SCART``, ``DRM_MODE_SUBCONNECTOR_VGA``, ``DRM_MODE_SUBCONNECTOR_Component`` and possibly a new variant ``DRM_MODE_SUBCONNECTOR_DTerminal`` for [[D-Terminal|https://en.wikipedia.org/wiki/D-Terminal]] that is popular in Japan.
+
+Example of DRM video configuration:
+
+```
+# cat /sys/kernel/debug/dri/0/state
+plane[32]: plane-0
+	crtc=crtc-0
+	fb=35
+		allocated by = [fbcon]
+		refcount=2
+		format=RA15 little-endian (0x35314152)
+		modifier=0x0
+		size=1280x720
+		layers:
+			size[0]=1280x720
+			pitch[0]=5120
+			offset[0]=0
+			obj[0]:(null)
+	crtc-pos=1280x720+0+0
+	src-pos=1280.000000x720.000000+0.000000+0.000000
+	rotation=1
+	normalized-zpos=0
+	color-encoding=ITU-R BT.601 YCbCr
+	color-range=YCbCr limited range
+crtc[33]: crtc-0
+	enable=1
+	active=1
+	self_refresh_active=0
+	planes_changed=1
+	mode_changed=0
+	active_changed=0
+	connectors_changed=0
+	color_mgmt_changed=0
+	plane_mask=1
+	connector_mask=1
+	encoder_mask=1
+	mode: "1280x720@60": 60 74178 1280 1350 1430 1650 720 726 731 750 0x48 0x400
+connector[31]: AV-MULTI-OUT
+	crtc=crtc-0
+	self_refresh_aware=0
+```
+
+```
+# fbset
+mode "1280x720-60"
+	# D: 74.178 MHz, H: 44.957 kHz, V: 59.942 Hz
+	geometry 1280 720 1280 720 16
+	timings 13481 220 70 19 6 80 5
+	accel false
+	rgba 5/0,5/5,5/10,1/15
+endmode
+```
 
 Issue
 -----
