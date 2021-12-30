@@ -1,4 +1,4 @@
-The PlayStation 2 has two [[read-only memory|https://en.wikipedia.org/wiki/Read-only_memory]] devices, ROM0 and ROM1, with some exceptions. Their most relevant service for the Linux kernel is supplying [[firmware|https://en.wikipedia.org/wiki/Firmware]] to [[input/output processor (IOP) modules|https://github.com/frno7/iopmod]], used by most drivers for peripheral devices such as [[USB|https://en.wikipedia.org/wiki/USB]], [[gamepads|https://en.wikipedia.org/wiki/Gamepad]], and so on. Most ROM files are IRX objects based on the [[executable and linkable format|https://en.wikipedia.org/wiki/Executable_and_Linkable_Format]] (ELF). The Linux kernel automatically prelinks IRX objects found in ROM, as necessary, when loading IOP modules.
+The PlayStation 2 has two [[read-only memory|https://en.wikipedia.org/wiki/Read-only_memory]] devices, ROM0 and ROM1, with some exceptions. Their most relevant service for the Linux kernel is supplying [[firmware|https://en.wikipedia.org/wiki/Firmware]] to [[input/output processor (IOP) modules|https://github.com/frno7/iopmod]], used by most drivers for peripheral devices such as [[USB|https://en.wikipedia.org/wiki/USB]], [[gamepads|https://en.wikipedia.org/wiki/Gamepad]], and so on. Most ROM files are IRX objects based on the [[executable and linkable format|https://en.wikipedia.org/wiki/Executable_and_Linkable_Format]] (ELF). The Linux kernel automatically prelinks IRX objects found in ROM, as necessary, when loading IOP modules for device drivers.
 
 ROM files are accessible via the ``rom-sysfs.ko`` [[sysfs|https://en.wikipedia.org/wiki/Sysfs]] kernel module. It gives information on ROM file names, sizes, and addresses. For example, list all files of ROM0 like so:
 
@@ -44,4 +44,67 @@ Simple shell scripts can be made. The sum of the sizes of all ROM0 files in for 
 ```
 # cat /sys/rom/rom0/file/*/size | awk '{ s += $1 } END { print s }'
 3900175
+```
+
+The ``iopmod-info`` tool from the [[IOPMOD|https://github.com/frno7/iopmod]] repo can be used to examine IRX objects, particularly properties that other tools such as [[objdump|https://en.wikipedia.org/wiki/Objdump]] doesn’t recognise:
+
+```
+# iopmod-info SIFMAN
+iopmod id addr		0xf70
+iopmod id name		IOP_SIF_manager
+iopmod id version	0x0101
+iopmod entry addr	0x0
+iopmod unknown addr	0x8f70
+iopmod text size	3792
+iopmod data size	176
+iopmod bss size		1072
+iopmod version		0x0101
+iopmod name		IOP_SIF_manager
+import library	0x0101	loadcore
+import  0	 6
+import library	0x0102	intrman
+import  0	 4	intrman_request_irq
+import  1	 5	intrman_release_irq
+import  2	 6	intrman_enable_irq
+import  3	 7	intrman_disable_irq
+import  4	 9	intrman_cpu_enable_irqs
+import  5	17	intrman_cpu_suspend_irq
+import  6	18	intrman_cpu_resume_irq
+export library	0x0101	sifman
+export  0	0x0000	_init_module
+export  1	0x0e48	
+export  2	0x0268	
+export  3	0x0e48	
+export  4	0x00f4	sifman_dma2_init
+export  5	0x0148	sifman_init
+export  6	0x02e8	sifman_set_dchain
+export  7	0x0598	sifman_set_dma
+export  8	0x0740	sifman_dma_stat
+export  9	0x0798	sifman_set_one_dma
+export 10	0x0894	
+export 11	0x08d4	
+export 12	0x08ec	sifman_dma0_transfer
+export 13	0x09a8	sifman_dma0_sync
+export 14	0x09e8	sifman_dma0_sending
+export 15	0x0a00	sifman_dma1_transfer
+export 16	0x0ad8	sifman_dma1_sync
+export 17	0x0b18	sifman_dma1_sending
+export 18	0x0b30	sifman_dma2_transfer
+export 19	0x0c34	sifman_dma2_sync
+export 20	0x0c74	sifman_dma2_sending
+export 21	0x0c8c	sifman_get_ms_flag
+export 22	0x0cac	sifman_set_ms_flag
+export 23	0x0cd8	sifman_get_sm_flag
+export 24	0x0cf8	sifman_set_sm_flag
+export 25	0x0d24	sifman_get_main_addr
+export 26	0x0d34	sifman_get_sub_addr
+export 27	0x0d48	sifman_set_sub_addr
+export 28	0x0d60	sifman_intr_main
+export 29	0x02d8	sifman_check_init
+export 30	0x033c	sifman_set_dma_intr_handler
+export 31	0x0350	sifman_reset_dma_intr_handler
+export 32	0x0e48	sifman_set_dma_intr
+export 33	0x0e48	
+export 34	0x0e48	
+export 35	0x0e48	
 ```
