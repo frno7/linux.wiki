@@ -9,8 +9,8 @@ Linux for the PlayStation 2
 Devices
 -------
 
-* The Graphics Synthesizer
-* USB
+* [[The Graphics Synthesizer]]
+* [[USB for the PlayStation 2]]
 
 Limitations
 -----------
