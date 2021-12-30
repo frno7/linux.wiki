@@ -1,5 +1,41 @@
 The [[input/output processor (IOP)|https://en.wikipedia.org/wiki/PlayStation_2_technical_specifications#I/O_processor_(IOP)]] is a [[MIPS R3000A|https://en.wikipedia.org/wiki/R3000]], or in later PlayStation 2 models a [[PowerPC 405GP|https://en.wikipedia.org/wiki/PowerPC_400#PowerPC_405]] emulating a MIPS R3000A. It provides a number of services, particularly for peripheral devices, such as USB, gamepads, and so on. Device drivers for these are implemented as IOP modules that the Linux kernel loads as [[firmware|https://en.wikipedia.org/wiki/Firmware]].
 
+Examining loaded IOP modules
+----------------------------
+
+Loaded IOP modules are accessible via the ``iop-module-sysfs.ko`` [[sysfs|https://en.wikipedia.org/wiki/Sysfs]] kernel module. It gives information on IOP module file names, sizes, and addresses, and so on. The modules are numbered in directories, from 1:
+
+```
+# ls /sys/firmware/iop
+1	4	7	10	13	16	19	22	25
+2	5	8	11	14	17	20	23	26
+3	6	9	12	15	18	21	24	27
+```
+
+Directories have module properties:
+
+```
+# ls /sys/firmware/iop/1
+bss_size    entry       gp          name        text_size   version
+data_size   flags       id          newflags    text_start
+```
+
+List of all module names:
+
+```
+# cat /sys/firmware/iop/*/name | sort -f | column
+cdvd_driver		IOP_SIF_rpc_interface	ROM_file_driver
+cdvd_ee_driver		irq			secrman_for_cex
+dmacman			irqrelay		ssbus_service
+Exception_Manager	LoadModuleByEE		Stdio
+FILEIO_service		Module_Manager		SyncEE
+Heap_lib		Moldule_File_loader	System_C_lib
+Interrupt_Manager	Multi_Thread_Manager	System_Memory_Manager
+IO/File_Manager		printk			Timer_Manager
+IOP_SIF_manager		RebootByEE		Vblank_service
+```
+
+
 The IOP module kernel linker
 ----------------------------
 
