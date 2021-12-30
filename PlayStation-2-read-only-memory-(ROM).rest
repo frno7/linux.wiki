@@ -46,7 +46,7 @@ Simple shell scripts can be made. The sum of the sizes of all ROM0 files in for 
 3900175
 ```
 
-The ``iopmod-info`` tool from the [[IOPMOD|https://github.com/frno7/iopmod]] repo can be used to examine IRX objects, particularly properties that other tools such as [[objdump|https://en.wikipedia.org/wiki/Objdump]] doesn’t recognise:
+The ``iopmod-info`` tool from the [[iopmod|https://github.com/frno7/iopmod]] repo can be used to examine IRX objects, particularly properties that other tools such as [[objdump|https://en.wikipedia.org/wiki/Objdump]] doesn’t recognise:
 
 ```
 # iopmod-info SIFMAN
