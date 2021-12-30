@@ -5,7 +5,7 @@ The IOP module linker
 
 [[IOP modules|https://github.com/frno7/iopmod]] are IRX objects based on the [[executable and linkable format|https://en.wikipedia.org/wiki/Executable_and_Linkable_Format]] (ELF). All valid IOP modules have a special ``.iopmod`` section containing the module name, version, etc. IOP module link requests are only permitted if the major versions match and the module version is at least of the same minor as the requested version.
 
-When the IOP is reset, a set of modules are automatically linked from read-only memory (ROM). Non-ROM modules are handled as firmware by the IOP module linker.
+When the IOP is reset, a set of modules are automatically linked from [[read-only memory (ROM)|PlayStation 2 read only memory (ROM)]]. Non-ROM modules are handled as firmware by the IOP module linker.
 
 IOP modules may import and export any number of library functions, including non at all. Imported libraries must be resolved and prelinked before the given module is allowed to link itself. Other modules can link with its exported libraries.
 
