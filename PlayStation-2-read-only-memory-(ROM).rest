@@ -1,0 +1,40 @@
+The PlayStation 2 has two [[read-only memory|https://en.wikipedia.org/wiki/Read-only_memory]] devices, ROM0 and ROM1, with some exceptions. Their most relevant service for the Linux kernel is supplying [[firmware|https://en.wikipedia.org/wiki/Firmware]] to [[input/output processor (IOP) modules|https://github.com/frno7/iopmod]]. Most of the 
+
+ROM files are accessible via the ``rom-sysfs.ko`` [[sysfs|https://en.wikipedia.org/wiki/Sysfs]] kernel module. It gives information on the ROM file names, sizes, and addresses. For example, list all files of ROM0 like so:
+
+```
+# cat /sys/rom/rom0/file/*/name | column
+RESET       VBLANK      RMRESET     MCSERV      XSIFCMD
+ROMDIR      IOMAN       OSDVER      PADMAN      XCDVDMAN
+EXTINFO     MODLOAD     -           CDVDMAN     XCDVDFSV
+ROMVER      ROMDRV      IOPBOOT     CDVDFSV     XFILEIO
+SBIN        ADDDRV      OSDCNF      FILEIO      XSIO2MAN
+LOGO        STDIO       -           CLEARSPU    XMTAPMAN
+IOPBTCONF   SIFMAN      TBIN        UDNL        XMCMAN
+...
+```
+
+Viewing for example the contents of the ROM file ``ROMVER`` using ``/dev/mem``:
+
+```
+# grep -l ROMVER /sys/rom/rom0/file/*/name
+/sys/rom/rom0/file/3/name
+# cd /sys/rom/rom0/file/3
+# dd if=/dev/mem bs=$(cat size) iflag=skip_bytes \
+        skip=$(( $(cat data) )) count=1 status=none
+0170EC20030227
+```
+
+For convenience, the ``ROMVER`` file is also available directly in sysfs:
+
+```
+# ls /sys/rom/rom0/version
+date    number  region  type
+# cat /sys/rom/rom0/version/*
+2003-02-27
+0x0170
+Europe
+CEX
+```
+
+CEX indicates that this is a retail machine, as opposed to for example DEX that would be a debug machine.
