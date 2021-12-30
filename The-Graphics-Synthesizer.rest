@@ -40,7 +40,16 @@ The GS hardware is essentially a serial device that accepts a series of commands
 Examining and manipulating Graphics Synthesizer registers
 ---------------------------------------------------------
 
-All Graphics Synthesizer registers are available symbolically via [[sysfs|https://en.wikipedia.org/wiki/Sysfs]] via the Linux kernel. It’s easy to examine and try out new field value combinations, especially if one has access to an oscilloscope. To view ``SMODE1`` and ``SMODE2`` for example, simply use the ``cat`` command:
+All Graphics Synthesizer registers are available symbolically via [[sysfs|https://en.wikipedia.org/wiki/Sysfs]]:
+
+```
+# ls /sys/devices/platform/gs/registers
+bgcolor   dispfb1   display2  extwrite  siglblid  srfsh     syncv
+busdir    dispfb2   extbuf    imr       smode1    synch1
+csr       display1  extdata   pmode     smode2    synch2
+```
+
+It’s simple to examine and try out new field value combinations, especially if one has access to an oscilloscope. To view ``SMODE1`` and ``SMODE2`` for example, simply use the ``cat`` command:
 
 ```
 # cat /sys/devices/platform/gs/registers/smode1
@@ -184,6 +193,12 @@ mode "1280x720-60"
 	rgba 5/0,5/5,5/10,1/15
 endmode
 ```
+
+Graphics Synthesizer documentation
+----------------------------------
+
+- *EE User’s Manual*, version 6.0, Sony Computer Entertainment Inc.
+- *GS User’s Manual*, version 6.0, Sony Computer Entertainment Inc.
 
 Issue
 -----
