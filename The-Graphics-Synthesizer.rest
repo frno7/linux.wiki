@@ -17,7 +17,66 @@ The GS hardware is essentially a serial device that accepts a series of commands
 Virtual frame buffer
 --------------------
 
-It’s possible to implement a virtual frame buffer mode, similar to the PlayStation 3 in that the whole visible main memory frame buffer is regularly copied to the GS via DMA at vertical blank intervals. This enables mmap, which is required for frame buffer compatibility, but it is otherwise very inefficient and slow. A complete copy of the whole frame buffer is allocated in main memory and GS hardware acceleration is turned off.
+It’s possible to implement a virtual frame buffer mode, similar to the PlayStation 3 in that the whole visible main memory frame buffer is regularly copied to the GS via DMA at vertical blank intervals. This enables mmap, which is required for frame buffer compatibility, but it is otherwise very inefficient and slow. A complete copy of the whole frame buffer is allocated in main memory and GS hardware acceleration would be completely turned off.
+
+Direct Rendering Manager (DRM) variant
+--------------------------------------
+
+There is an almost fully working [[Direct Rendering Manager|https://en.wikipedia.org/wiki/Direct_Rendering_Manager]] (DRM) variant of the frame buffer console for the PlayStation 2 Graphics Synthesizer. When completed, [[drivers/video/fbdev/ps2fb.c|https://github.com/frno7/linux/blob/ps2-v5.3/drivers/video/fbdev/ps2fb.c]] would be retired and removed.
+
+Examining and manipulating Graphics Synthesizer registers
+---------------------------------------------------------
+
+All Graphics Synthesizer registers are available symbolically via [[sysfs|https://en.wikipedia.org/wiki/Sysfs]] via the Linux kernel. It’s easy to examine and try out new field value combinations, especially if one has access to an oscilloscope. To view ``SMODE1`` and ``SMODE2`` for example, simply use the ``cat`` command:
+
+```
+# cat /sys/devices/platform/gs/registers/smode1
+rc 1
+lc 22
+t1248 1
+slck 0
+cmod vesa
+ex 0
+prst 0
+sint 0
+xpck 0
+pck2 0
+spml 1
+gcont ycrcb
+phs 0
+pvs 0
+pehs 0
+pevs 0
+clksel 1
+nvck 1
+slck2 1
+vcksel 0
+vhp 1
+```
+
+In relevant cases, register bit fields are symbolic as well:
+
+```
+# cat /sys/devices/platform/gs/registers/smode2
+intm progressive
+ffmd field
+dpms on
+```
+
+To update a register, use for example the ``echo`` command with the wanted field values, like so:
+
+```
+# echo "dpms standby" >/sys/devices/platform/gs/registers/smode2
+```
+
+The updated ``SMODE2`` register can be viewed with ``cat`` again:
+
+```
+# cat /sys/devices/platform/gs/registers/smode2 
+intm progressive
+ffmd field
+dpms standby
+```
 
 Issue
 -----
