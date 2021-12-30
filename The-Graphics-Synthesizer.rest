@@ -37,57 +37,6 @@ Graphics Synthesizer device
 
 The GS hardware is essentially a serial device that accepts a series of commands via DMA. A ``/dev/gs`` device could provide direct access to the GS hardware, which would be very efficient and enable most features of the GS to applications. The main drawback is that this kind of device driver is specific to the GS and the PlayStation 2.
 
-Direct Rendering Manager (DRM) variant
---------------------------------------
-
-There is an almost fully working [[Direct Rendering Manager|https://en.wikipedia.org/wiki/Direct_Rendering_Manager]] (DRM) variant of the frame buffer console for the PlayStation 2 Graphics Synthesizer. When completed, [[drivers/video/fbdev/ps2fb.c|https://github.com/frno7/linux/blob/ps2-v5.3/drivers/video/fbdev/ps2fb.c]] would be retired and removed.
-
-However, there is apparently significant user space breakage with the generic DRM frame buffer subsystem. Many relevant video modes are missing in the generic DRM ``modes`` file (in fact, only one is shown), the vertical refresh value is wrong (0 instead of 60), and the mode type (``U`` instead of ``S``) is wrong too:
-
-```
-# cat /sys/class/graphics/fb0/modes
-U:1920x1200p-0
-```
-
-The ``fbset`` tool no longer works properly, as the timing values are all zero:
-
-```
-# fbset
-mode "1920x1200"
-    geometry 1920 1200 1920 4800 32
-    timings 0 0 0 0 0 0 0
-    accel true
-    rgba 8/16,8/8,8/0,0/0
-endmode
-```
-
-Furthermore, ``fbset`` timing mode settings are ignored by the DRM subsystem, and so is attempts to set modes with ``/sys/class/graphics/fb0/mode``. Moreover, it appears that the standard DRM video modes have mixed up the sync and front porch timings in ``struct drm_display_mode`` but this remains to be confirmed.
-
-Some problems are due to breakage in [[drivers/gpu/drm/drm_fb_helper.c|https://github.com/frno7/linux/blob/ps2-main/drivers/gpu/drm/drm_fb_helper.c]] and others are due to DRM design choices, such as the abstraction of connectors, CRTs, planes and framebuffers. The DRM subsystem relies heavily on [[EDID|https://en.wikipedia.org/wiki/Extended_Display_Identification_Data]] to automatically choose an appropriate video resolution, which presumably explain why compatibility is lost and other mode setting methods are ignored.
-
-There doesn’t seem to be any EDID capabilities with the PlayStation 2, and so it seems important to retain compatibility with sysfs and ``fbset``. This means reimplementing some generic parts of drivers/gpu/drm/drm_fb_helper.c in the specific DRM driver for the Graphics Synthesizer, to obtain all proper modes and timings:
-
-```
-# column </sys/class/graphics/fb0/modes
-V:1280x1024p-75	V:640x480p-60	S:1920x1080i-60	U:1688x964p-50	S:1280x720p-50
-V:1280x1024p-60	U:1688x964p-60	S:1280x720p-60	U:1688x964i-50	S:720x576p-50
-V:1024x768p-75	U:1688x964i-60	S:720x480p-60	U:1124x644p-50	S:720x576i-50
-V:1024x768p-60	U:1124x644p-60	S:720x480i-60	U:576x460p-50	S:640x512i-50
-V:800x600p-75	U:576x384p-60	S:640x448i-60	U:576x460i-50	S:720x288p-50
-V:800x600p-60	U:576x384i-60	S:720x240p-60	S:1920x1080p-50	S:640x256p-50
-V:640x480p-75	S:1920x1080p-60	S:640x224p-60	S:1920x1080i-50
-# fbset
-mode "1920x1080-50"
-	# D: 148.500 MHz, H: 56.250 kHz, V: 50.000 Hz
-	geometry 1920 1080 1920 1080 16
-	timings 6734 148 484 36 4 88 5
-	accel false
-	rgba 5/0,5/5,5/10,1/15
-endmode
-```
-
-The PlayStation 2 video connector is called AV-MULTI-OUT by the DRM driver. It remains to be decided whether the DRM concept of subconnectors ought to be applied, as in ``DRM_MODE_SUBCONNECTOR_Composite``, ``DRM_MODE_SUBCONNECTOR_SVIDEO``, ``DRM_MODE_SUBCONNECTOR_SCART``, ``DRM_MODE_SUBCONNECTOR_VGA``, ``DRM_MODE_SUBCONNECTOR_Component`` and possibly a new variant ``DRM_MODE_SUBCONNECTOR_DTerminal`` for [[D-Terminal|https://en.wikipedia.org/wiki/D-Terminal]] that is popular in Japan.
-
 Examining and manipulating Graphics Synthesizer registers
 ---------------------------------------------------------
 
@@ -141,6 +90,57 @@ intm progressive
 ffmd field
 dpms standby
 ```
+
+Direct Rendering Manager (DRM) variant
+--------------------------------------
+
+There is an almost fully working [[Direct Rendering Manager|https://en.wikipedia.org/wiki/Direct_Rendering_Manager]] (DRM) variant of the frame buffer console for the PlayStation 2 Graphics Synthesizer. When completed, [[drivers/video/fbdev/ps2fb.c|https://github.com/frno7/linux/blob/ps2-v5.3/drivers/video/fbdev/ps2fb.c]] would be retired and removed.
+
+However, there is apparently significant user space breakage with the generic DRM frame buffer subsystem. Many relevant video modes are missing in the generic DRM ``modes`` file (in fact, only one is shown), the vertical refresh value is wrong (0 instead of 60), and the mode type (``U`` instead of ``S``) is wrong too:
+
+```
+# cat /sys/class/graphics/fb0/modes
+U:1920x1200p-0
+```
+
+The ``fbset`` tool no longer works properly, as the timing values are all zero:
+
+```
+# fbset
+mode "1920x1200"
+    geometry 1920 1200 1920 4800 32
+    timings 0 0 0 0 0 0 0
+    accel true
+    rgba 8/16,8/8,8/0,0/0
+endmode
+```
+
+Furthermore, ``fbset`` timing mode settings are ignored by the DRM subsystem, and so is attempts to set modes with ``/sys/class/graphics/fb0/mode``. Moreover, it appears that the standard DRM video modes have mixed up the sync and front porch timings in ``struct drm_display_mode`` but this remains to be confirmed.
+
+Some problems are due to breakage in [[drivers/gpu/drm/drm_fb_helper.c|https://github.com/frno7/linux/blob/ps2-main/drivers/gpu/drm/drm_fb_helper.c]] and others are due to DRM design choices, such as the abstraction of connectors, CRTs, planes and framebuffers. The DRM subsystem relies heavily on [[EDID|https://en.wikipedia.org/wiki/Extended_Display_Identification_Data]] to automatically choose an appropriate video resolution, which presumably explain why compatibility is lost and other mode setting methods are ignored.
+
+There doesn’t seem to be any EDID capabilities with the PlayStation 2, and so it seems important to retain compatibility with sysfs and ``fbset``. This means reimplementing some generic parts of ``drivers/gpu/drm/drm_fb_helper.c`` in the specific DRM driver for the Graphics Synthesizer, to obtain all proper modes and timings:
+
+```
+# column </sys/class/graphics/fb0/modes
+V:1280x1024p-75	V:640x480p-60	S:1920x1080i-60	U:1688x964p-50	S:1280x720p-50
+V:1280x1024p-60	U:1688x964p-60	S:1280x720p-60	U:1688x964i-50	S:720x576p-50
+V:1024x768p-75	U:1688x964i-60	S:720x480p-60	U:1124x644p-50	S:720x576i-50
+V:1024x768p-60	U:1124x644p-60	S:720x480i-60	U:576x460p-50	S:640x512i-50
+V:800x600p-75	U:576x384p-60	S:640x448i-60	U:576x460i-50	S:720x288p-50
+V:800x600p-60	U:576x384i-60	S:720x240p-60	S:1920x1080p-50	S:640x256p-50
+V:640x480p-75	S:1920x1080p-60	S:640x224p-60	S:1920x1080i-50
+# fbset
+mode "1920x1080-50"
+	# D: 148.500 MHz, H: 56.250 kHz, V: 50.000 Hz
+	geometry 1920 1080 1920 1080 16
+	timings 6734 148 484 36 4 88 5
+	accel false
+	rgba 5/0,5/5,5/10,1/15
+endmode
+```
+
+The PlayStation 2 video connector is called AV-MULTI-OUT by the DRM driver. It remains to be decided whether the DRM concept of subconnectors ought to be applied, as in ``DRM_MODE_SUBCONNECTOR_Composite``, ``DRM_MODE_SUBCONNECTOR_SVIDEO``, ``DRM_MODE_SUBCONNECTOR_SCART``, ``DRM_MODE_SUBCONNECTOR_VGA``, ``DRM_MODE_SUBCONNECTOR_Component`` and possibly a new variant ``DRM_MODE_SUBCONNECTOR_DTerminal`` for [[D-Terminal|https://en.wikipedia.org/wiki/D-Terminal]] that is popular in Japan.
 
 Issue
 -----
