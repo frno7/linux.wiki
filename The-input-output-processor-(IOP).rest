@@ -35,7 +35,7 @@ IO/File_Manager		printk			Timer_Manager
 IOP_SIF_manager		RebootByEE		Vblank_service
 ```
 
-The memory of loaded modules can be examined. First, one needs to obtain the IOP RAM base address:
+The memory of loaded modules can be examined using ``/dev/mem``: First, one needs to obtain the IOP RAM base address:
 
 ```
 # grep IOP /proc/iomem 
