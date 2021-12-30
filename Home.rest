@@ -11,6 +11,8 @@ Devices
 
 * [[The Graphics Synthesizer]]
 * [[USB for the PlayStation 2]]
+* [[Gamepads for the PlayStation 2]]
+* [[The PlayStation 2 real-time clock (RTC)]]
 * [[The input/output processor (IOP)]]
 * [[PlayStation 2 read-only memory (ROM)]]
 
