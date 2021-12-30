@@ -11,6 +11,7 @@ Devices
 
 * [[The Graphics Synthesizer]]
 * [[USB for the PlayStation 2]]
+* [[The input/output processor (IOP)]]
 * [[PlayStation 2 read-only memory (ROM)]]
 
 Limitations
