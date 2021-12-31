@@ -143,7 +143,7 @@ export 34	0x0e48
 export 35	0x0e48	
 ```
 
-Issue
------
+Issues
+------
 
 See [[#11|https://github.com/frno7/linux/issues/11]].
