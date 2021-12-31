@@ -14,6 +14,8 @@ IOPBTCONF   SIFMAN      TBIN        UDNL        XMCMAN
 ...
 ```
 
+A directory of ROM files usually has several files named ``-``. Their purpose is to align the subsequent file to a page boundary of 4096 bytes.
+
 Viewing for example the contents of the ROM file ``ROMVER`` using ``/dev/mem``:
 
 ```
@@ -45,3 +47,8 @@ Simple shell scripts can be made. The sum of the sizes of all ROM0 files in for 
 # cat /sys/rom/rom0/file/*/size | awk '{ s += $1 } END { print s }'
 3900175
 ```
+
+Issues
+------
+
+See [[#12|https://github.com/frno7/linux/issues/12]].
