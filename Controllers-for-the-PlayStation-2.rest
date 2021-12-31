@@ -49,7 +49,7 @@ Event: time 1608053427.735774, type 1 (EV_KEY), code 315 (BTN_START), value 0
 Event: time 1608053427.735774, -------------- SYN_REPORT ------------
 ```
 
-Issue
------
+Issues
+------
 
 See [[#22|https://github.com/frno7/linux/issues/22]].
