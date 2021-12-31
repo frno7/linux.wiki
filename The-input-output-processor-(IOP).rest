@@ -71,7 +71,7 @@ When the IOP is reset, a set of modules are automatically linked from [[read-onl
 
 IOP modules may import and export any number of library functions, including non at all. Imported libraries must be resolved and prelinked before the given module is allowed to link itself. Other modules can link with its exported libraries.
 
-IOP modules begin to execute their entry function immediately after linking.  The modules can either stay resident in the IOP, and provide services, or unlink themselves when exiting the entry function. Many modules provide remote procedure call (RPC) services via the sub-system interface (SIF).
+IOP modules begin to execute their entry function immediately after linking.  The modules can either stay resident in the IOP, and provide services, or unlink themselves when exiting the entry function. Many modules provide [[remote procedure call|https://en.wikipedia.org/wiki/Remote_procedure_call]] (RPC) services via [[the sub-system interface (SIF)]].
 
 As a simplification the IOP module linker assumes that modules with exported libraries are resident. The primary effect is that it refuses to link modules exporting libraries with the same names more than once, even if the they may have been unlinked in the IOP. This is because the IOP module linker maintains its own list of exported libraries, rather than asking the IOP about them, which remains to be implemented.
 
