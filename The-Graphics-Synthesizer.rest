@@ -16,6 +16,17 @@ V:800x600p-60	U:576x384i-60	S:720x240p-60	S:1920x1080p-50	S:640x256p-50
 V:640x480p-75	S:1920x1080p-60	S:640x224p-60	S:1920x1080i-50
 ```
 
+Boot console
+------------
+
+The kernel implements an early ``printk``. The conventional ``putc`` prints to a serial port, that requires soldering on the PlayStation 2. This ``putc`` instead prints to a video frame buffer using the Graphics Synthesizer, which at the moment is fixed at the video resolution 1920×1080p for an HDMI adapter or component video. The following three lines are the first ones visible on the screen when the kernel boots:
+
+```
+zimage at:     00803BE0 00BDDE8C
+Uncompressing Linux at load address 80010000
+Now, booting the kernel...
+```
+
 Text console
 ------------
 
