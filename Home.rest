@@ -26,6 +26,6 @@ Emulation
 Limitations
 -----------
 
-This PlayStation 2 Linux kernel is work in progress, and so far only some devices have been implemented for the latest kernel version.
+This PlayStation 2 Linux kernel is work in progress, and so far only some devices have been implemented for the latest kernel.
 
 PlayStation 2 Linux runs R5900 programs and generic [[MIPS I|https://en.wikipedia.org/wiki/MIPS_architecture#MIPS_I]], [[MIPS II|https://en.wikipedia.org/wiki/MIPS_architecture#MIPS_II]] and [[MIPS III|https://en.wikipedia.org/wiki/MIPS_architecture#MIPS_III]] programs, under certain restrictions specified by the [[R5900 processor specific ABI (psABI)]].
