@@ -200,7 +200,9 @@ Graphics Synthesizer documentation
 - *EE User’s Manual*, version 6.0, Sony Computer Entertainment Inc.
 - *GS User’s Manual*, version 6.0, Sony Computer Entertainment Inc.
 
-Issue
------
+Issues
+------
 
-See [[#10|https://github.com/frno7/linux/issues/10]].
+See
+[[#10|https://github.com/frno7/linux/issues/10]] and
+[[#30|https://github.com/frno7/linux/issues/30]].
