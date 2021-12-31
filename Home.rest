@@ -1,22 +1,27 @@
 Linux for the PlayStation 2
 ===========================
 
-- [[Frequently asked question about PlayStation 2 Linux]]
-- [[PlayStation 2 Linux hardware model compatibility]]
-- [[Building and installing PlayStation 2 Linux]]
+- [[Frequently asked question|Frequently asked question about PlayStation 2 Linux]]
+- [[Hardware model compatibility|PlayStation 2 Linux hardware model compatibility]]
+- [[Building and installing|Building and installing PlayStation 2 Linux]]
 - [[Installing Linux prebuilt for the PlayStation 2]]
 
 Devices
 -------
 
 * [[The Graphics Synthesizer]]
-* [[USB for the PlayStation 2]]
-* [[Controllers for the PlayStation 2]]
-* [[Expansion bay harddisks for the PlayStation 2]]
-* [[The PlayStation 2 real-time clock (RTC)]]
+* [[USB|USB for the PlayStation 2]]
+* [[Controllers|Controllers for the PlayStation 2]]
+* [[Expansion bay harddisks|Expansion bay harddisks for the PlayStation 2]]
+* [[The real-time clock (RTC)|The PlayStation 2 real-time clock (RTC)]]
 * [[The input/output processor (IOP)]]
 * [[The sub-system interface (SIF)]]
-* [[PlayStation 2 read-only memory (ROM)]]
+* [[Read-only memory (ROM)|PlayStation 2 read-only memory (ROM)]]
+
+Emulation
+-----------------------------
+
+[[R5900 QEMU|https://github.com/frno7/qemu]] can be used to emulate programs compiled for PlayStation 2 Linux.
 
 Limitations
 -----------
