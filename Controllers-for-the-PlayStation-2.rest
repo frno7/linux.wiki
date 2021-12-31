@@ -8,7 +8,7 @@ The [[evtest|https://cgit.freedesktop.org/evtest/]] tool in Linux can test contr
 Select the device event number [0-4]:
 ```
 
-A list of the possible key code events can be given, where ``BTN_SOUTH`` corresponds `cross`, ``BTN_EAST`` to `circle`, and so on:
+A list of the possible key code events can be given, where ``BTN_SOUTH`` corresponds **cross**, ``BTN_EAST`` to **circle**, and so on:
 
 ```
 Supported events:
@@ -31,7 +31,7 @@ Supported events:
 Properties:
 ```
 
-``evtest`` can wait for input, and pressing and releasing for example the `cross`, `circle` and `START` buttons prints the following:
+``evtest`` can wait for input, and pressing and releasing for example the **cross**, **circle** and **START** buttons prints the following:
 
 ```
 Testing ... (interrupt to exit)
