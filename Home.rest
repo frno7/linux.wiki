@@ -12,6 +12,7 @@ Devices
 * [[The Graphics Synthesizer]]
 * [[USB for the PlayStation 2]]
 * [[Gamepads for the PlayStation 2]]
+* [[Expansion bay harddisks for the PlayStation 2]]
 * [[The PlayStation 2 real-time clock (RTC)]]
 * [[The input/output processor (IOP)]]
 * [[The sub-system interface (SIF)]]
@@ -20,6 +21,6 @@ Devices
 Limitations
 -----------
 
-This PlayStation 2 Linux kernel is work in progress, and so far only a minimum of devices for a useful system have been ported to the latest kernel version.
+This PlayStation 2 Linux kernel is work in progress, and so far only some devices have been ported to the latest kernel version.
 
-PlayStation 2 Linux runs R5900 executables and, under certain restrictions described by the [[R5900 processor specific ABI (psABI)]], also generic MIPS I, MIPS II and MIPS III executables.
+PlayStation 2 Linux runs R5900 executables and, under certain restrictions specified by the [[R5900 processor specific ABI (psABI)]], also generic MIPS I, MIPS II and MIPS III executables.
