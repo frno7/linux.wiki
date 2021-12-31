@@ -100,8 +100,8 @@ ffmd field
 dpms standby
 ```
 
-Direct Rendering Manager (DRM) variant
---------------------------------------
+Direct Rendering Manager (DRM)
+------------------------------
 
 There is an almost fully working [[Direct Rendering Manager|https://en.wikipedia.org/wiki/Direct_Rendering_Manager]] (DRM) variant of the frame buffer console for the PlayStation 2 Graphics Synthesizer. The Graphics Synthesizer has the hardware to support two DRM planes. When completed, [[drivers/video/fbdev/ps2fb.c|https://github.com/frno7/linux/blob/ps2-v5.3/drivers/video/fbdev/ps2fb.c]] would be retired and removed.
 
