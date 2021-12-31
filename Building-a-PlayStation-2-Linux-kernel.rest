@@ -2,5 +2,6 @@ Make sure that you have
 
 - a working R5900 cross compiler, or begin by [[building an R5900 cross compiler]];
 - a PlayStation 2 Linux [[INITRAMFS|https://en.wikipedia.org/wiki/Initial_ramdisk]], or proceed by [[building a PlayStation 2 Linux INITRAMFS root filesystem]].
+- a provisional configuration, for example [[arch/mips/configs/ps2_defconfig|https://github.com/frno7/linux/blob/ps2-main/arch/mips/configs/ps2_defconfig]].
 
-**FIXME**
+Run ``make ARCH=mips CROSS_COMPILE=mipsr5900el-unknown-linux-gnu- vmlinux``.
