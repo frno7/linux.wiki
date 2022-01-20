@@ -30,7 +30,14 @@ Now, booting the kernel...
 Text console
 ------------
 
-The PlayStation 2 [[Graphics Synthesizer|https://en.wikipedia.org/wiki/Graphics_Synthesizer]] (GS) has a Linux frame buffer device driver [[drivers/video/fbdev/ps2fb.c|https://github.com/frno7/linux/blob/ps2-main/drivers/video/fbdev/ps2fb.c]] for a fast and efficient [[text console|https://en.wikipedia.org/wiki/Text_console]].
+The PlayStation 2 [[Graphics Synthesizer|https://en.wikipedia.org/wiki/Graphics_Synthesizer]] (GS) has a Linux frame buffer device driver [[drivers/video/fbdev/ps2fb.c|https://github.com/frno7/linux/blob/ps2-main/drivers/video/fbdev/ps2fb.c]] for a fast and efficient [[text console|https://en.wikipedia.org/wiki/Text_console]]. The ``ps2fb.ko`` kernel module will attempt a default video resolution, which can
+be configured with the following options, as an example:
+
+```
+modprobe ps2fb mode_option=1920x1080p@50 mode_margin=+48+0
+```
+
+It’s often convenient to load ``ps2fb.ko`` in a start-up script such as ``/sbin/init``.
 
 The GS has 4 MiB of local frame buffer video memory that is not directly accessible by the kernel due to its hardware design. No main memory is allocated for the frame buffer, which is a significant saving given that the PlayStation 2 is limited to 32 MiB of total main memory, and mmap is disabled.
 
