@@ -13,3 +13,9 @@ followed by ``make ARCH=mips CROSS_COMPILE=mipsr5900el-unknown-linux-gnu- vmlinu
 And the command for the modules building ``make ARCH=mips CROSS_COMPILE=mipsr5900el-unknown-linux-gnu- modules``
 
 And you should may have successfully built PS2Linux kernel v5.4 . You should rename the result ``vmlinuz`` file into something like ``PS2Linux5.4.ELF`` (.ELF extension is important), place it to your USB flash stick, connect that stick to your PS2 and proudly launch that file using uLaunchELF.
+
+If you mind to edit something in the initramfs, you may not require to rebuild the whole kernel. Just type the command ::
+
+ ``make ARCH=mips CROSS_COMPILE=mipsr5900el-unknown-linux-gnu- vmlinuz``
+
+after your changes and you'll got the rebuilt vmlinuz with them right away.
