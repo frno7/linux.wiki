@@ -18,4 +18,4 @@ If you mind to edit something in the initramfs, you may not require to rebuild t
 
  ``make ARCH=mips CROSS_COMPILE=mipsr5900el-unknown-linux-gnu- vmlinuz``
 
-after your changes and you'll got the rebuilt vmlinuz with them right away.
+after your changes and you'll got the rebuilt ``vmlinuz`` with them right away.
