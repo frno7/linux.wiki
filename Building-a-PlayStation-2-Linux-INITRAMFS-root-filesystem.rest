@@ -7,17 +7,21 @@ Make sure that you have
 
 .. contents::
 
-Create root filesystem
-----------------------
-
-Create the directories ``initramfs-ps2`` so that the ``ps2`` directory is reachable from the Linux kernel source directory using ``../initramfs-ps2``. This is the root directory of the initial root filesystem. Now do ``cd initramfs-ps2`` and then ::
-
- mkdir bin dev etc lib mnt proc root sbin sys tmp usr usr/bin usr/sbin var
-
 Install Busybox
 ---------------
 
-Copy the R5900 Busybox executable file into ``bin/``. If Busybox is dynamically linked, copy related libraries into ``lib/``.
+In case you were building the busybox following the [[building an R5900 Busybox from sources]] guide, move the folder ``_install`` to the folder level near the kernel source folder; next, rename the folder ``_install`` into ``initramfs-ps2``;
+
+In case you were building the busybox following the [[building an R5900 Busybox using Gentoo Linux]] guide, copy the R5900 Busybox executable file into ``bin/``. If Busybox is dynamically linked, copy related libraries into ``lib/``.
+
+Create root filesystem
+----------------------
+
+In case you were building the busybox following the [[building an R5900 Busybox using Gentoo Linux]] guide, create the folder ``initramfs-ps2`` so that it is reachable from the Linux kernel source directory using ``../initramfs-ps2``. This is the root directory of the initial root filesystem. Now do ``cd initramfs-ps2`` and then ::
+
+ mkdir bin dev etc lib mnt proc root sbin sys tmp usr usr/bin usr/sbin var
+
+In case you were building the busybox following the [[building an R5900 Busybox from sources]] guide, you already have the properly named ``initramfs-ps2`` . But you should check for the absent folders noted in Gentoo Linux'es busybox case above. So just create the absent ones folders.
 
 Install /init
 -------------
