@@ -16,6 +16,6 @@ And you should may have successfully built PS2Linux kernel v5.4 . You should ren
 
 If you mind to edit something in the initramfs, you may not require to rebuild the whole kernel. Just type the command ::
 
- ``make ARCH=mips CROSS_COMPILE=mipsr5900el-unknown-linux-gnu- vmlinuz``
+ make ARCH=mips CROSS_COMPILE=mipsr5900el-unknown-linux-gnu- vmlinuz
 
 after your changes and you'll got the rebuilt ``vmlinuz`` with them right away.
