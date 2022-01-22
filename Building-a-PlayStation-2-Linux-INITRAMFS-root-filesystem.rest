@@ -90,4 +90,14 @@ Do ``mkdir -p lib/firmware/ps2`` and copy the IRX files to this directory, for e
 
  cp ../../iopmod/module/*.irx lib/firmware/ps2/
 
+
+Install kernel modules
+-------------------
+
+initramfs requires the kernel modules installed, so proceed with [[Building a PlayStation 2 Linux kernel]]. Install the kernel modules using ::
+
+make ARCH=mips CROSS_COMPILE=mipsr5900el-unknown-linux-gnu- INSTALL_MOD_PATH=/path/to/initramfs-ps2 INSTALL_MOD_STRIP=1 modules_install
+
+To enlight the result kernel which includes the initramfs, you may remove the unneeded for the launch modules from the ``initramfs/lib/modules/`` directory
+
 The INITRAMFS is to be installed when [[building a PlayStation 2 Linux kernel]].
