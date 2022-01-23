@@ -16,6 +16,11 @@ V:800x600p-60	U:576x384i-60	S:720x240p-60	S:1920x1080p-50	S:640x256p-50
 V:640x480p-75	S:1920x1080p-60	S:640x224p-60	S:1920x1080i-50
 ```
 
+Where is the text console cursor?
+---------------------------------
+
+The text console does not display a cursor, as of yet, for a specific technical reason: drawing the cursor would require composition such as [[xor|https://en.wikipedia.org/wiki/Exclusive_or]], to blend the cursor with the text, which is impractical due to Graphics Synthesizer buffer memory essentially being [[write-only|https://en.wikipedia.org/wiki/Write-only_memory_(engineering)]]. If the character under the cursor was known, a simple change of foreground and background colours could be implemented to achieve the same effect. This would require changing the Linux kernel general text console API [[fb_tilecursor|https://github.com/frno7/linux/blob/59a11ab94a4020408c7dfbf92bd55778e17b43f1/drivers/video/fbdev/ps2fb.c#L1274-L1283]].
+
 Boot console
 ------------
 
