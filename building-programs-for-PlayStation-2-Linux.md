@@ -34,7 +34,7 @@ make install (that will installs everything from that source to your cross compi
 
 however, there might be a patch in a needence of be applied or/and additions to the ``configure`` command to be added. Let's go.
 
-``ncurses-5.9``. Patch work_around_changed_output_of_GNU_cpp_5.x.patch.txt . Additions:
+``ncurses-5.9``. Patch [[work_around_changed_output_of_GNU_cpp_5.x.patch.txt|https://github.com/Arch91/PS2Linux_v5.X_assistance/blob/main/patches/10_work_around_changed_output_of_GNU_cpp_5.x.patch.txt]] . Additions:
 ```
 --without-cxx --without-cxx-binding --with-shared --without-debug --without-ada --enable-overwrite --enable-widec --enable-pc-files
 ```
