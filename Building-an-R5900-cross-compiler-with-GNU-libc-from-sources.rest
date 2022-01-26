@@ -52,7 +52,7 @@ Build and install a provisional Gnu glibc 2.13
 
 Download the source for Gnu glibc 2.13 and go to its directory. To build the newest glibc, version 2.13 is needed to obtain a provisional R5900 compiler with libatomic and libstdc++.
 
-Apply the patches ``glibc-2.13-cross_hacks-3.patch`` and ``glibc-2.13_locale_t_compat.patch`` from https://github.com/frno7/linux/tree/source-build-glibc-2.13/patches
+Apply the patches ``glibc-2.13-cross_hacks-3.patch`` and ``glibc-2.13_locale_t_compat.patch`` from https://github.com/Arch91/PS2Linux_v5.X_assistance/tree/main/patches
 
 Do ``cd /usr/local/ps2/lib/gcc/mipsr5900el-unknown-linux-gnu/9.2.0`` followed by ``ln -s libgcc.a libgcc_eh.a`` and then ``cd -`` to go back to the glibc 2.13 source directory. Now do ``mkdir build && cd build`` and then ``echo "libc_cv_forced_unwind=yes" > config.cache`` followed by ``echo "libc_cv_c_cleanup=yes" >> config.cache`` and finally ::
 
