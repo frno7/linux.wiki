@@ -151,6 +151,11 @@ make DESTDIR=/usr/local/ps2/mipsr5900el-unknown-linux-gnu install
 ```
 --disable-tftpd --disable-dnsdomainname --disable-ping --disable-ping6
 ```
+After the moment it is installed, you should replace gettext's hostname to inetutils'es one. For doing that, go to ``/usr/local/ps2/mipsr5900el-unknown-linux-gnu/lib/gettext`` and do next:
+```
+rm -f hostname
+ln -s ../../bin/hostname hostname
+```
 
 ``cracklib-1.8.19`` . No special additions or special way of compiling. But just know that because to the creator of this guide it is unknown how or where from to get the appropriated files for this lib, in the times he was testing ``fedora12_mips64el`` in ``qemu`` - he compiled the same ``cracklib`` version (that's 2.8.19 as you can see) and just copied the files from ``fedora12_mips64el`` from ``/usr/share/cracklib`` (cracklib.magic , cracklib-small.hwm , cracklib-small.pwd , cracklib-small.pwi , pw_dict.hwm , pw_dict.pwd pw_dict.pwi) to ``/usr/local/ps2/mipsr5900el-unknown-linux-gnu/share/cracklib`` . Those files are presented in the final-unpack archive .
 
