@@ -11,10 +11,10 @@ or
 make install (that will installs (at least it should) everything from that source to your cross compiler directory)
 ```
 
-That is correct for the dependencies only of your desired program. Dependencies of the programs, their libraries and header files, must be installed into cross compiler directory. To build the end program itself, the commands are almost the same, but you should make it using this command ::
-
- make CC="mipsr5900el-unknown-linux-gnu-gcc -static -static-libgcc" CXX="mipsr5900el-unknown-linux-gnu-g++ -static -static-libgcc"
-
+That is correct for the dependencies only of your desired program. Dependencies of the programs, their libraries and header files, must be installed into cross compiler directory. To build the end program itself, the commands are almost the same, but you should make it using this command:
+```
+make CC="mipsr5900el-unknown-linux-gnu-gcc -static -static-libgcc" CXX="mipsr5900el-unknown-linux-gnu-g++ -static -static-libgcc"
+```
 then install it or just copy the static binary file of your program to the place where it will be launched from on your console device. You may prefer that place as the USB flash stick. In that case you may copy that file to the FAT32 partition of your USB flash stick, but for the better compatibility it is recommended to use EXT partition type such as ext2, ext3 or ext4.
 
 To finally test it, you need to launch your kernel so eventually you can enter some commands. You already handled that part of initrd preparing, right? - if not, read the [[Building a PlayStation 2 Linux INITRAMFS root filesystem]] guide. Once you loaded to the moment where you can enter the commands, mount the partition of your USB flash stick and launch your program from there. It might be to mount the partition, to have it's file system type support, the appropriate module must be activated first. How to mount the partition... the guide about that should be searched somewhere not here...
