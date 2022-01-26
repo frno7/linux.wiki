@@ -1,7 +1,7 @@
 *The [[R5900|https://en.wikipedia.org/wiki/PlayStation_2_technical_specifications#Central_processing_unit]] is the main processor of the [[PlayStation 2|https://en.wikipedia.org/wiki/PlayStation_2]] and this is a general guide to building an R5900 Busybox from sources. There is also a specific guide to [[building an R5900 Busybox using Gentoo Linux]].*
 
 
-Download the source for busybox 1.28.0 and go to it's directory. Copy the file ``config-busybox.txt`` from https://github.com/frno7/linux/tree/source-build-glibc-2.13/config-files here and rename it so it will be named ``.config``
+Download the source for busybox 1.28.0 and go to it's directory. Copy the file ``config-busybox.txt`` from https://github.com/Arch91/PS2Linux_v5.X_assistance/tree/main/config-files here and rename it so it will be named ``.config``
 
 Now do ``make oldconfig``
 
