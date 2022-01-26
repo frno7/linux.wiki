@@ -34,9 +34,10 @@ make install (that will installs everything from that source to your cross compi
 
 however, there might be a patch in a needence of be applied or/and additions to the ``configure`` command to be added. Let's go.
 
-``ncurses-5.9``. Patch work_around_changed_output_of_GNU_cpp_5.x.patch.txt . Additions ::
-
- --without-cxx --without-cxx-binding --with-shared --without-debug --without-ada --enable-overwrite --enable-widec --enable-pc-files
+``ncurses-5.9``. Patch work_around_changed_output_of_GNU_cpp_5.x.patch.txt . Additions:
+```
+--without-cxx --without-cxx-binding --with-shared --without-debug --without-ada --enable-overwrite --enable-widec --enable-pc-files
+```
 
 ``bzip2-1.0.6`` . Patch bzip2-1.0.6_compat.patch . No ``configure``, instead build and install it with these commands:
 ```
@@ -55,21 +56,24 @@ make man1_MANS="" install
 
 ``gettext-0.17`` . Patch gettext-0.17_compat.patch
 
-``e2fsprogs-1.45.4`` . Addition ::
-
- --disable-defrag
+``e2fsprogs-1.45.4`` . Addition:
+```
+--disable-defrag
+```
 
 ``findutils-4.7.0``
 
-``gawk-4.0.1`` . Addition ::
-
- ac_cv_func_working_mktime=yes
+``gawk-4.0.1`` . Addition:
+```
+ac_cv_func_working_mktime=yes
+```
 
 ``libiconv-1.13.1``
 
-``grep-2.14`` . Additions ::
-
- --disable-perl-regexp --without-included-regex
+``grep-2.14`` . Additions:
+```
+--disable-perl-regexp --without-included-regex
+```
 
 ``gzip-1.10``
 
@@ -143,15 +147,17 @@ make DESTDIR=/usr/local/ps2/mipsr5900el-unknown-linux-gnu install
 
 ``flex-2.6.0`` . Patch flex-2.6.0_teststrick.patch
 
-``inetutils-1.9.4`` . Patch inetutils-1.9.4-PATH_PROCNET_DEV.patch . Additions (what is disabled is provided from iproute2) ::
-
- --disable-tftpd --disable-dnsdomainname --disable-ping --disable-ping6
+``inetutils-1.9.4`` . Patch inetutils-1.9.4-PATH_PROCNET_DEV.patch . Additions (what is disabled is provided from iproute2):
+```
+--disable-tftpd --disable-dnsdomainname --disable-ping --disable-ping6
+```
 
 ``cracklib-1.8.19`` . No special additions or special way of compiling. But just know that because to the creator of this guide it is unknown how or where from to get the appropriated files for this lib, in the times he was testing ``fedora12_mips64el`` in ``qemu`` - he compiled the same ``cracklib`` version (that's 2.8.19 as you can see) and just copied the files from ``fedora12_mips64el`` from ``/usr/share/cracklib`` (cracklib.magic , cracklib-small.hwm , cracklib-small.pwd , cracklib-small.pwi , pw_dict.hwm , pw_dict.pwd pw_dict.pwi) to ``/usr/local/ps2/mipsr5900el-unknown-linux-gnu/share/cracklib`` . Those files are presented in the final-unpack archive .
 
-``Linux-PAM-1.3.0`` . No special additions or special way of compiling, but to be able to compile it, the package of exact version (and not exact subversion) automake-1.13.4 must be built and/or installed to your PCLinux. In the moment you are compiling ``Linux-PAM-1.3.0`` you may notice the errors about building something in doc/specs - just ignore those errors and proceed with the installation. After it is installed, go to ``/usr/local/ps2/mipsr5900el-unknown-linux-gnu/include`` and do ::
-
- ln -s . security
+``Linux-PAM-1.3.0`` . No special additions or special way of compiling, but to be able to compile it, the package of exact version (and not exact subversion) automake-1.13.4 must be built and/or installed to your PCLinux. In the moment you are compiling ``Linux-PAM-1.3.0`` you may notice the errors about building something in doc/specs - just ignore those errors and proceed with the installation. After it is installed, go to ``/usr/local/ps2/mipsr5900el-unknown-linux-gnu/include`` and do:
+```
+ln -s . security
+```
 
 ``libcap-2.24`` . Patch libcap-2.24_compat.patch . No special additions or special way of compiling, just notice that the afterinstallation launches should be ignored; libs and the appropriate are installed.
 
@@ -169,9 +175,10 @@ make install
 ```
 chfn, chsh, login, nologin, su - all of them will be presented from the ``shadow`` package
 
-``shadow-4.1.5.1`` . Additions ::
-
- --without-selinux --without-nscd --with-libpam --with-libcrack
+``shadow-4.1.5.1`` . Additions:
+```
+--without-selinux --without-nscd --with-libpam --with-libcrack
+```
 
 After installation, there should make the appropriate files (passwd, group) in target-system's /etc and also edit target-system's /etc/pam.d/{su,login} - remove the lines which contains pam_selinux.so . Where is no file "system-auth", so the creator of this guide just copied these from the times of testing ``fedora12_mips64el`` and keep it nowadays. All these presented in final-unpack archive.
 
@@ -181,9 +188,10 @@ After installation, there should make the appropriate files (passwd, group) in t
 
 ``psmisc-22.20`` . Patch psmisc-22.20_muteallocchekcs+compat.patch
 
-``sysklogd-2.1.1`` . Addition ::
-
- PKG_CONFIG_PATH=/usr/local/ps2/mipsr5900el-unknown-linux-gnu/lib/pkgconfig
+``sysklogd-2.1.1`` . Addition:
+```
+PKG_CONFIG_PATH=/usr/local/ps2/mipsr5900el-unknown-linux-gnu/lib/pkgconfig
+```
 
 ``sysvinit-2.88dsf`` . Patch sysvinit-2.88dsf_compat.patch . No ``configure``, instead build and "install" it with these commands CAREFULLY (in mistake of typed ``make install`` you'll rewrite your PCLinux files which is... very bad...):
 
@@ -194,9 +202,10 @@ cd /usr/local/ps2/mipsr5900el-unknown-linux-gnu/sbin
 ln -s killall5 pidof
 ```
 
-``nano-2.2.6`` . Additions ::
-
- --enable-color --enable-extra --enable-multibuffer --enable-utf8
+``nano-2.2.6`` . Additions:
+```
+--enable-color --enable-extra --enable-multibuffer --enable-utf8
+```
 
 ``openssl-1.1.0c`` . Patch openssl-1.1.0c_incfix+mipsr5900el-compat.patch . The ``configure`` command:
 
@@ -204,15 +213,17 @@ ln -s killall5 pidof
 CROSS_COMPILE="mipsr5900el-unknown-linux-gnu-" RANLIB=mipsr5900el-unknown-linux-gnu-ranlib ./Configure linux-mips32 --prefix=/usr/local/ps2/mipsr5900el-unknown-linux-gnu
 ```
 
-``openssh-7.6p1`` . Patches openssh-7.6p1-openssl-1.1.0-1.patch and openssh-7.6p1_changesshdconfigoption.patch . Additions ::
-
- PKG_CONFIG_PATH=/usr/local/ps2/mipsr5900el-unknown-linux-gnu/lib/pkgconfig --disable-strip
+``openssh-7.6p1`` . Patches openssh-7.6p1-openssl-1.1.0-1.patch and openssh-7.6p1_changesshdconfigoption.patch . Additions:
+```
+PKG_CONFIG_PATH=/usr/local/ps2/mipsr5900el-unknown-linux-gnu/lib/pkgconfig --disable-strip
+```
 
 Notice that the afterinstallation launches should be ignored. sshd and the appropriate are installed.
 
-The default config for sshd is ready for ssh connection since now... but the sshd user and group, and the ssh_host_xxxxx_key creation will be maded in the final-unpack stage. Also, note that you should load the ssh daemon not just with command '``sshd``' but using it's full path with it, eg. '``/sbin/sshd``' . At last, do this ::
-
- mkdir /usr/local/ps2/mipsr5900el-unknown-linux-gnu/var/empty
+The default config for sshd is ready for ssh connection since now... but the sshd user and group, and the ssh_host_xxxxx_key creation will be maded in the final-unpack stage. Also, note that you should load the ssh daemon not just with command '``sshd``' but using it's full path with it, eg. '``/sbin/sshd``' . At last, do this:
+```
+mkdir /usr/local/ps2/mipsr5900el-unknown-linux-gnu/var/empty
+```
 
 ``fbset-2.1`` . No ``configure``, instead build and "install" it with these commands:
 ```
