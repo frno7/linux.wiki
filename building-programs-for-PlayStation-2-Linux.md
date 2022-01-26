@@ -39,7 +39,7 @@ however, there might be a patch in a needence of be applied or/and additions to 
 --without-cxx --without-cxx-binding --with-shared --without-debug --without-ada --enable-overwrite --enable-widec --enable-pc-files
 ```
 
-``bzip2-1.0.6`` . Patch bzip2-1.0.6_compat.patch . No ``configure``, instead build and install it with these commands:
+``bzip2-1.0.6`` . Patch [[bzip2-1.0.6_compat.patch|https://github.com/Arch91/PS2Linux_v5.X_assistance/blob/main/patches/11_bzip2-1.0.6_compat.patch]] . No ``configure``, instead build and install it with these commands:
 ```
 make
 make install PREFIX=/usr/local/ps2/mipsr5900el-unknown-linux-gnu
@@ -54,7 +54,7 @@ make man1_MANS="" install
 
 ``diffutils-3.7``
 
-``gettext-0.17`` . Patch gettext-0.17_compat.patch
+``gettext-0.17`` . Patch [[gettext-0.17_compat.patch|https://github.com/Arch91/PS2Linux_v5.X_assistance/blob/main/patches/14_gettext-0.17_compat.patch]]
 
 ``e2fsprogs-1.45.4`` . Addition:
 ```
@@ -79,17 +79,17 @@ ac_cv_func_working_mktime=yes
 
 ``xz-5.2.4``
 
-``m4-1.4.18`` . Patch glibc-change-work-around.patch
+``m4-1.4.18`` . Patch [[glibc-change-work-around.patch|https://github.com/Arch91/PS2Linux_v5.X_assistance/blob/main/patches/22_glibc-change-work-around.patch]]
 
-``make-3.81`` . Patch make-3.81-alloca_unmiss.patch
+``make-3.81`` . Patch [[make-3.81-alloca_unmiss.patch|https://github.com/Arch91/PS2Linux_v5.X_assistance/blob/main/patches/23_make-3.81-alloca_unmiss.patch]]
 
-``patch-2.7`` . Patch patch-2.7-incfix.patch
+``patch-2.7`` . Patch [[patch-2.7-incfix.patch|https://github.com/Arch91/PS2Linux_v5.X_assistance/blob/main/patches/24_patch-2.7-incfix.patch]]
 
 ``sed-4.2.1``
 
 ``tar-1.32``
 
-``texinfo-6.3`` . Patch texinfo-6.3_compat.patch
+``texinfo-6.3`` . Patch [[texinfo-6.3_compat.patch|https://github.com/Arch91/PS2Linux_v5.X_assistance/blob/main/patches/27_texinfo-6.3_compat.patch]]
 
 ``readline-6.2`` . A command before configure, then build and install commands:
 
@@ -100,7 +100,7 @@ make SHLIB_LIBS=-lncursesw
 make install
 ```
 
-``bash-4.2`` . Patch bash-4.2_uCompat.patch . The ``configure`` command:
+``bash-4.2`` . Patch [[bash-4.2_uCompat.patch|https://github.com/Arch91/PS2Linux_v5.X_assistance/blob/main/patches/29_bash-4.2_uCompat.patch]] . The ``configure`` command:
 
 ```
 CC="mipsr5900el-unknown-linux-gnu-gcc -static -static-libgcc" ./configure --prefix=/usr/local/ps2/mipsr5900el-unknown-linux-gnu --host=mipsel-unknown-linux-gnu --with-curses --without-bash-malloc --with-installed-readline --enable-largefile ac_cv_func_working_mktime=yes ac_cv_c_bigendian=no
@@ -112,14 +112,14 @@ mipsr5900el-unknown-linux-gnu-strip bash
 ln -s bash sh
 ```
 
-``which-2.1`` . Patch which-2.1_compat.patch . No ``configure``, instead build and "install" it with these commands:
+``which-2.1`` . Patch [[which-2.1_compat.patch|https://github.com/Arch91/PS2Linux_v5.X_assistance/blob/main/patches/30_which-2.1_compat.patch]] . No ``configure``, instead build and "install" it with these commands:
 
 ```
 make
 cp -v which /usr/local/ps2/mipsr5900el-unknown-linux-gnu/bin/
 ```
 
-``pkg-config-0.29.1`` . Patch pkg-config-0.29.1_gdate_pragma.patch . The ``configure`` command:
+``pkg-config-0.29.1`` . Patch [[pkg-config-0.29.1_gdate_pragma.patch|https://github.com/Arch91/PS2Linux_v5.X_assistance/blob/main/patches/31_pkg-config-0.29.1_gdate_pragma.patch]] . The ``configure`` command:
 
 ```
 ./configure --prefix=/usr/local/ps2 --target=mipsr5900el-unknown-linux-gnu --with-internal-glib --program-prefix=mipsr5900el-unknown-linux-gnu-
@@ -127,16 +127,16 @@ cp -v which /usr/local/ps2/mipsr5900el-unknown-linux-gnu/bin/
 
 The afterinstallation launches should be ignored, ``pkg-config`` is installed.
 
-``mingetty-1.08`` . Patch mingetty-1.08_UTF8+compat.patch . No ``configure``, instead build and "install" it with these commands:
+``mingetty-1.08`` . Patch [[mingetty-1.08_UTF8+compat.patch|https://github.com/Arch91/PS2Linux_v5.X_assistance/blob/main/patches/32_mingetty-1.08_UTF8%2Bcompat.patch]] . No ``configure``, instead build and "install" it with these commands:
 
 ```
 make
 cp -v mingetty /usr/local/ps2/mipsr5900el-unknown-linux-gnu/sbin/
 ```
 
-``iproute2-4.8.0`` . Patch iproute2-4.8.0_incfix+compat.patch . After the moment it's installed, create the folders ``var`` , ``var/lib`` and ``var/lib/arpd`` in the ``/usr/local/ps2/mipsr5900el-unknown-linux-gnu`` directory.
+``iproute2-4.8.0`` . Patch [[iproute2-4.8.0_incfix+compat.patch|https://github.com/Arch91/PS2Linux_v5.X_assistance/blob/main/patches/33_iproute2-4.8.0_incfix%2Bcompat.patch]] . After the moment it's installed, create the folders ``var`` , ``var/lib`` and ``var/lib/arpd`` in the ``/usr/local/ps2/mipsr5900el-unknown-linux-gnu`` directory.
 
-``procps-3.2.8`` . Patch procps-3.2.8_incfix+compat.patch . No ``configure``, instead build and install it with these commands:
+``procps-3.2.8`` . Patch [[procps-3.2.8_incfix+compat.patch|https://github.com/Arch91/PS2Linux_v5.X_assistance/blob/main/patches/34_procps-3.2.8_incfix%2Bcompat.patch]] . No ``configure``, instead build and install it with these commands:
 
 ```
 make CC=mipsr5900el-unknown-linux-gnu-gcc
@@ -145,9 +145,9 @@ make DESTDIR=/usr/local/ps2/mipsr5900el-unknown-linux-gnu install
 
 ``file-5.30`` . No special additions or special way of compiling, but to be able to compile it, the same version must be built and installed to your PCLinux. You may try to compile the versions which are newer than 5.30.
 
-``flex-2.6.0`` . Patch flex-2.6.0_teststrick.patch
+``flex-2.6.0`` . Patch [[flex-2.6.0_teststrick.patch|https://github.com/Arch91/PS2Linux_v5.X_assistance/blob/main/patches/36_flex-2.6.0_teststrick.patch]]
 
-``inetutils-1.9.4`` . Patch inetutils-1.9.4-PATH_PROCNET_DEV.patch . Additions (what is disabled is provided from iproute2):
+``inetutils-1.9.4`` . Patch [[inetutils-1.9.4-PATH_PROCNET_DEV.patch|https://github.com/Arch91/PS2Linux_v5.X_assistance/blob/main/patches/37_inetutils-1.9.4-PATH_PROCNET_DEV.patch]] . Additions (what is disabled is provided from iproute2):
 ```
 --disable-tftpd --disable-dnsdomainname --disable-ping --disable-ping6
 ```
@@ -164,9 +164,9 @@ ln -s ../../bin/hostname hostname
 ln -s . security
 ```
 
-``libcap-2.24`` . Patch libcap-2.24_compat.patch . No special additions or special way of compiling, just notice that the afterinstallation launches should be ignored; libs and the appropriate are installed.
+``libcap-2.24`` . Patch [[libcap-2.24_compat.patch|https://github.com/Arch91/PS2Linux_v5.X_assistance/blob/main/patches/40_libcap-2.24_compat.patch]] . No special additions or special way of compiling, just notice that the afterinstallation launches should be ignored; libs and the appropriate are installed.
 
-``zlib-1.2.10`` . Patch zlib-1.2.10_removechecktopass.patch . The ``configure`` command:
+``zlib-1.2.10`` . Patch [[zlib-1.2.10_removechecktopass.patch|https://github.com/Arch91/PS2Linux_v5.X_assistance/blob/main/patches/41_zlib-1.2.10_removechecktopass.patch]] . The ``configure`` command:
 
 ```
 CC=mipsr5900el-unknown-linux-gnu-gcc ./configure --prefix=/usr/local/ps2/mipsr5900el-unknown-linux-gnu --shared
@@ -191,14 +191,14 @@ After installation, there should make the appropriate files (passwd, group) in t
 
 ``module-init-tools-3.15`` . Patch module-init-tools-3.15_nomans.patch . No special additions or special way of compiling, just notice that the afterinstallation launches should be ignored; the binaries are installed.
 
-``psmisc-22.20`` . Patch psmisc-22.20_muteallocchekcs+compat.patch
+``psmisc-22.20`` . Patch [[psmisc-22.20_muteallocchekcs+compat.patch|https://github.com/Arch91/PS2Linux_v5.X_assistance/blob/main/patches/46_psmisc-22.20_muteallocchekcs%2Bcompat.patch]]
 
 ``sysklogd-2.1.1`` . Addition:
 ```
 PKG_CONFIG_PATH=/usr/local/ps2/mipsr5900el-unknown-linux-gnu/lib/pkgconfig
 ```
 
-``sysvinit-2.88dsf`` . Patch sysvinit-2.88dsf_compat.patch . No ``configure``, instead build and "install" it with these commands CAREFULLY (in mistake of typed ``make install`` you'll rewrite your PCLinux files which is... very bad...):
+``sysvinit-2.88dsf`` . Patch [[sysvinit-2.88dsf_compat.patch|https://github.com/Arch91/PS2Linux_v5.X_assistance/blob/main/patches/48_sysvinit-2.88dsf_compat.patch]] . No ``configure``, instead build and "install" it with these commands CAREFULLY (in mistake of typed ``make install`` you'll rewrite your PCLinux files which is... very bad...):
 
 ```
 make CC=mipsr5900el-unknown-linux-gnu-gcc -C src || exit -1
@@ -212,13 +212,13 @@ ln -s killall5 pidof
 --enable-color --enable-extra --enable-multibuffer --enable-utf8
 ```
 
-``openssl-1.1.0c`` . Patch openssl-1.1.0c_incfix+mipsr5900el-compat.patch . The ``configure`` command:
+``openssl-1.1.0c`` . Patch [[openssl-1.1.0c_incfix+mipsr5900el-compat.patch|https://github.com/Arch91/PS2Linux_v5.X_assistance/blob/main/patches/50_openssl-1.1.0c_incfix%2Bmipsr5900el-compat.patch]] . The ``configure`` command:
 
 ```
 CROSS_COMPILE="mipsr5900el-unknown-linux-gnu-" RANLIB=mipsr5900el-unknown-linux-gnu-ranlib ./Configure linux-mips32 --prefix=/usr/local/ps2/mipsr5900el-unknown-linux-gnu
 ```
 
-``openssh-7.6p1`` . Patches openssh-7.6p1-openssl-1.1.0-1.patch and openssh-7.6p1_changesshdconfigoption.patch . Additions:
+``openssh-7.6p1`` . Patches [[openssh-7.6p1-openssl-1.1.0-1.patch|https://github.com/Arch91/PS2Linux_v5.X_assistance/blob/main/patches/51_openssh-7.6p1-openssl-1.1.0-1.patch]] and [[openssh-7.6p1_changesshdconfigoption.patch|https://github.com/Arch91/PS2Linux_v5.X_assistance/blob/main/patches/51_openssh-7.6p1_changesshdconfigoption.patch]] . Additions:
 ```
 PKG_CONFIG_PATH=/usr/local/ps2/mipsr5900el-unknown-linux-gnu/lib/pkgconfig --disable-strip
 ```
