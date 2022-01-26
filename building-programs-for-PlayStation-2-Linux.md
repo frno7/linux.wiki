@@ -12,6 +12,7 @@ make install (that will installs (at least it should) everything from that sourc
 ```
 
 That is correct for the dependencies only of your desired program. Dependencies of the programs, their libraries and header files, must be installed into cross compiler directory. To build the end program itself, the commands are almost the same, but you should make it using this command::
+
  make CC="mipsr5900el-unknown-linux-gnu-gcc -static -static-libgcc" CXX="mipsr5900el-unknown-linux-gnu-g++ -static -static-libgcc"
 
 then install it or just copy the static binary file of your program to the place where it will be launched from on your console device. You may prefer that place as the USB flash stick. In that case you may copy that file to the FAT32 partition of your USB flash stick, but for the better compatibility it is recommended to use EXT partition type such as ext2, ext3 or ext4.
