@@ -243,7 +243,7 @@ make CC=mipsr5900el-unknown-linux-gnu-gcc
 cp -v fbset /usr/local/ps2/mipsr5900el-unknown-linux-gnu/sbin/
 ```
 
-That should be enough to be the base. Instead of the various preparations of the various files for the various programs, everything is preconfigured and united into the one archive which you'll just unpack. Nevertheless, it is impossible to automatize everything, so you'll have to make some actions by yourself.
+That should be enough to be the base. Instead of the various preparations of the various files for the various programs, everything is preconfigured and united into the one archive which you'll just unpack. Nevertheless, if the described building algorithm was simplified as automatized with .sh script files inside the ``scripts`` folder of the repository where should you be downloading patches from, it is impossible to automatize everything, so you'll have to make some actions by yourself.
 
 When all scripts are passed, it is time to transfer target-system to the place where it will be loaded from.
 
