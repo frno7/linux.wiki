@@ -36,8 +36,10 @@ however, there might be a patch in a needence of be applied or/and additions to 
 
 ``ncurses-5.9``. Patch [[work_around_changed_output_of_GNU_cpp_5.x.patch.txt|https://github.com/Arch91/PS2Linux_v5.X_assistance/blob/main/patches/10_work_around_changed_output_of_GNU_cpp_5.x.patch.txt]] . Additions:
 ```
---without-cxx --without-cxx-binding --with-shared --without-debug --without-ada --enable-overwrite --enable-widec --enable-pc-files
+--without-cxx --without-cxx-binding --with-shared --without-debug --without-ada --enable-overwrite --enable-widec
 ```
+
+Note that there will be no .pc files built without pkg-config, we'll rebuild ncurses for that purpose later.
 
 ``bzip2-1.0.6`` . Patch [[bzip2-1.0.6_compat.patch|https://github.com/Arch91/PS2Linux_v5.X_assistance/blob/main/patches/11_bzip2-1.0.6_compat.patch]] . No ``configure``, instead build and install it with these commands:
 ```
@@ -126,6 +128,11 @@ cp -v which /usr/local/ps2/mipsr5900el-unknown-linux-gnu/bin/
 ```
 
 The afterinstallation launches should be ignored, ``pkg-config`` is installed.
+
+``ncurses-5.9``, rebuilding to get it's .pc files. Go to ``ncurses-5.9`` folder and do ``make distclean`` with further usual compile algorithm. Additions:
+```
+--without-cxx --without-cxx-binding --with-shared --without-debug --without-ada --enable-overwrite --enable-widec --enable-pc-files PKG_CONFIG_LIBDIR=/usr/local/ps2/mipsr5900el-unknown-linux-gnu/lib/pkgconfig
+```
 
 ``mingetty-1.08`` . Patch [[mingetty-1.08_UTF8+compat.patch|https://github.com/Arch91/PS2Linux_v5.X_assistance/blob/main/patches/32_mingetty-1.08_UTF8%2Bcompat.patch]] . No ``configure``, instead build and "install" it with these commands:
 
