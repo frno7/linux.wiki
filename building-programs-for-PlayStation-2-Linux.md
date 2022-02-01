@@ -255,21 +255,21 @@ Suppose the example USB flash stick is 16Gb size. It's example partitions:
 
 2 SWAP  2.0Gb
 
-3 EXT2  4.3Gb
+3 EXT4  4.3Gb
 
 To do:
 
 copy ``PS2Linux5.4.ELF`` to ``USB_FAT32/ps2linux``
 
-copy ``/usr/local/ps2/mipsr5900el-unknown-linux-gnu/*`` to ``USB_EXT2``
+copy ``/usr/local/ps2/mipsr5900el-unknown-linux-gnu/*`` to ``USB_EXT4``
 
-copy ``lib/modules/5.4.X`` (you might have them installed into the initramfs) to ``USB_EXT2/lib/modules/``
+copy ``lib/modules/5.4.X`` (you might have them installed into the initramfs) to ``USB_EXT4/lib/modules/``
 
-copy ``lib/firmware/ps2`` (you might have them installed into the initramfs as well) to ``USB_EXT2/lib/firmware/``
+copy ``lib/firmware/ps2`` (you might have them installed into the initramfs as well) to ``USB_EXT4/lib/firmware/``
 
-unpack ``PS2Linux-etc.tar.bz2`` to ``USB_EXT2``
+unpack ``PS2Linux-etc.tar.bz2`` to ``USB_EXT4``
 
-go to ``USB_EXT2`` and create folders:
+go to ``USB_EXT4`` and create folders:
 ```
 /usr
 /usr/local
@@ -280,14 +280,16 @@ go to ``/usr/local/ps2`` and make a symlink:
 ln -s ../../../ mipsr5900el-unknown-linux-gnu
 ```
 
-unmount ``USB_EXT2`` partition and check it for the errors:
+go to ``/dev`` and make here a device nodes. There is a ``devcreator.sh`` script file placed here after ``PS2Linux-etc.tar.bz2`` was unpacked, so you may do ``sh devcreator.sh`` for that purpose. If you need some other device nodes not presented in that script file, then you have to create them manually.
+
+unmount ``USB_EXT4`` partition and check it for the errors:
 ```
-e2fsck -fy /dev/USB_EXT2_node
+e2fsck -fy /dev/USB_EXT4_node
 ```
 
 Plug this USB flash stick to PS2, launch ``PS2Linux5.4.ELF`` . Once booted, enter these commands:
 ```
-mount -t ext2 -o rw /dev/USB_EXT2_node /mnt
+mount -t ext4 -o rw /dev/USB_EXT4_node /mnt
 mount --bind /proc /mnt/proc
 
 busybox chroot /mnt
