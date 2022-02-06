@@ -25,7 +25,7 @@ The short loop bug also affects [[user space|https://en.wikipedia.org/wiki/User_
 Verifying programs and libraries
 --------------------------------
 
-The [[r5900check|https://github.com/frno7/linux/tree/ps2-v5.4/tools/r5900check]] can analyse ELF machine code to find problematic short loops. Let’s look at an example by analysing Busybox:
+The [[r5900check|https://github.com/frno7/linux/tree/ps2-v5.4/tools/r5900check]] tool can analyse ELF machine code to find problematic short loops. Let’s look at an example by analysing Busybox:
 
 ```
 % linux/tools/r5900check/r5900check initramfs/ps2/sbin/busybox
