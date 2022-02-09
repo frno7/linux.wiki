@@ -14,8 +14,7 @@ Run following to build the kernel modules ``make ARCH=mips CROSS_COMPILE=mipsr59
 
 The initramfs can now be finalised - proceed back to [[building a PlayStation 2 Linux INITRAMFS root filesystem#install kernel modules]] and then return here.
 
-Once you have the modules installed into the initramfs - continue by running ``make ARCH=mips CROSS_COMPILE=mipsr5900el-unknown-linux-gnu- vmlinuz`` to build our kernel with an emdedded initramfs containing the modules built above.
-
+Continue by running ``make ARCH=mips CROSS_COMPILE=mipsr5900el-unknown-linux-gnu- vmlinuz`` (Once you have the modules installed into the initramfs) - to build our kernel with an emdedded initramfs.
 
 And you should may have successfully built PS2Linux kernel v5.4 . You should rename the result ``vmlinuz`` file into something like ``PS2Linux5.4.ELF`` (.ELF extension is important), place it to your USB flash stick, connect that stick to your PS2 and proudly launch that file using uLaunchELF.
 
