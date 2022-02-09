@@ -12,7 +12,7 @@ Run ``make ARCH=mips CROSS_COMPILE=mipsr5900el-unknown-linux-gnu- vmlinux`` to b
 
 Run following to build the kernel modules ``make ARCH=mips CROSS_COMPILE=mipsr5900el-unknown-linux-gnu- modules``
 
-The initramfs can now be finalised - proceed back to [[https://github.com/frno7/linux/wiki/Building-a-PlayStation-2-Linux-INITRAMFS-root-filesystem#install-kernel-modules]] and then return here.
+The initramfs can now be finalised - proceed back to [[building a PlayStation 2 Linux INITRAMFS root filesystem#install kernel modules]] and then return here.
 
 Now run ``make ARCH=mips CROSS_COMPILE=mipsr5900el-unknown-linux-gnu- vmlinuz`` to build our kernel with an emdedded initramfs containg the modules built above.
 
