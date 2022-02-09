@@ -1,4 +1,4 @@
-Make sure that you have
+Make sure that you have:
 
 - a working R5900 cross compiler, or begin by [[building an R5900 cross compiler]];
 - a PlayStation 2 Linux [[INITRAMFS|https://en.wikipedia.org/wiki/Initial_ramdisk]], or proceed by [[building a PlayStation 2 Linux INITRAMFS root filesystem]].
@@ -10,15 +10,15 @@ Run ``make ARCH=mips CROSS_COMPILE=mipsr5900el-unknown-linux-gnu- oldconfig``
 
 Run ``make ARCH=mips CROSS_COMPILE=mipsr5900el-unknown-linux-gnu- vmlinux`` to build our initial kernel.
 
-Run following to build the kernel modules ``make ARCH=mips CROSS_COMPILE=mipsr5900el-unknown-linux-gnu- modules``
+Run ``make ARCH=mips CROSS_COMPILE=mipsr5900el-unknown-linux-gnu- modules`` to build the kernel modules.
 
 The initramfs can now be finalised - proceed back to [[building a PlayStation 2 Linux INITRAMFS root filesystem#install kernel modules]] and then return here.
 
-Continue by running ``make ARCH=mips CROSS_COMPILE=mipsr5900el-unknown-linux-gnu- vmlinuz`` (Once you have the modules installed into the initramfs) - to build our kernel with an emdedded initramfs.
+Continuing on, run ``make ARCH=mips CROSS_COMPILE=mipsr5900el-unknown-linux-gnu- vmlinuz`` to build our kernel with an emdedded initramfs.
 
-And you should may have successfully built PS2Linux kernel v5.4 . You should rename the result ``vmlinuz`` file into something like ``PS2Linux5.4.ELF`` (.ELF extension is important), place it to your USB flash stick, connect that stick to your PS2 and proudly launch that file using uLaunchELF.
+And you should / may have successfully built PS2Linux kernel v5.4. You should rename the resultant ``vmlinuz`` file into something like ``PS2Linux5.4.ELF`` (.ELF extension is important), copy it to your USB flash stick, connect that stick to your PS2 and proudly launch that file using uLaunchELF.
 
-If you mind to edit something in the initramfs, you may not require to rebuild the whole kernel. Just type the command ::
+If you subsequently edit something in the initramfs, it may not be required to rebuild the whole kernel. Just type the command ::
 
  make ARCH=mips CROSS_COMPILE=mipsr5900el-unknown-linux-gnu- vmlinuz
 
