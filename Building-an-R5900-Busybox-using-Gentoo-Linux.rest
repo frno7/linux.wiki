@@ -2,7 +2,7 @@
 
 Decide whether to build a [[statically linked|https://en.wikipedia.org/wiki/Static_build]] or [[dynamically linked|https://en.wikipedia.org/wiki/Dynamic_linker]] variant of Busybox. The [[USE flag|https://wiki.gentoo.org/wiki/USE_flag]] ``static`` configures this. For a default configuration, do ::
 
- emerge-mipsr5900el-unknown-linux-gnu -av sys-apps/busybox
+ emerge-mipsr5900el-unknown-linux-gnu -v sys-apps/busybox
 
 to obtain a ``/usr/mipsr5900el-unknown-linux-gnu/bin/busybox`` R5900 executable.
 
@@ -19,13 +19,13 @@ or ::
 
 A simple method to provisionally override a default USE flag is to prepend it as an [[environment variable|https://en.wikipedia.org/wiki/Environment_variable]] setting. So one can do ::
 
- USE=static emerge-mipsr5900el-unknown-linux-gnu -av sys-apps/busybox
+ USE="static" emerge-mipsr5900el-unknown-linux-gnu -av sys-apps/busybox
 
 for a statically linked executable, or ::
 
- USE=-static emerge-mipsr5900el-unknown-linux-gnu -av sys-apps/busybox
+ USE="-static" emerge-mipsr5900el-unknown-linux-gnu -av sys-apps/busybox
 
-with a ``-`` prefix to ``static`` for a dynamically linked executable. To permanently configure USE flags for Busybox, create a file ``/usr/mipsr5900el-unknown-linux-gnu/etc/portage/package.use/busybox`` with for example ::
+with a ``-`` prefix to ``static`` for a dynamically linked executable. If circular dependencies error resolving needs multiple USE flags, then flags can be combined inside quotas, for example: ``USE="static prefix-guest"`` To permanently configure USE flags for Busybox, create a file ``/usr/mipsr5900el-unknown-linux-gnu/etc/portage/package.use/busybox`` with for example ::
 
  sys-apps/busybox static
 
