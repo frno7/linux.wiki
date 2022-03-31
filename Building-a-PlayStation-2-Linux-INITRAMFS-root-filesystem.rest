@@ -10,18 +10,18 @@ Make sure that you have
 Install Busybox
 ---------------
 
-In case you were building the busybox following the [[building an R5900 Busybox from sources]] guide, move the folder ``_install`` to the folder level near the kernel source folder; next, rename the folder ``_install`` into ``initramfs-ps2``;
+In case you were building the busybox following the [[building an R5900 Busybox from sources]] guide, move the folder ``_install`` to the folder level near the kernel source folder; next, rename the folder ``_install`` into ``initramfs/ps2``;
 
 In case you were building the busybox following the [[building an R5900 Busybox using Gentoo Linux]] guide, copy the R5900 Busybox executable file into ``bin/``. If Busybox is dynamically linked, copy related libraries into ``lib/``.
 
 Create root filesystem
 ----------------------
 
-In case you were building the busybox following the [[building an R5900 Busybox using Gentoo Linux]] guide, create the folder ``initramfs-ps2`` so that it is reachable from the Linux kernel source directory using ``../initramfs-ps2``. This is the root directory of the initial root filesystem. Now do ``cd initramfs-ps2`` and then ::
+In case you were building the busybox following the [[building an R5900 Busybox using Gentoo Linux]] guide, create the folder structure ``initramfs/ps2`` so that it is reachable from the Linux kernel source directory using ``../initramfs/ps2``. This is the root directory of the initial root filesystem. Now do ``cd initramfs/ps2`` and then ::
 
  mkdir bin dev etc lib mnt proc root sbin sys tmp usr usr/bin usr/sbin var
 
-In case you were building the busybox following the [[building an R5900 Busybox from sources]] guide, you already have the properly named ``initramfs-ps2`` . But you should check for the absent folders noted in Gentoo Linux'es busybox case above. So just create the absent ones folders.
+In case you were building the busybox following the [[building an R5900 Busybox from sources]] guide, you already have the properly named ``initramfs/ps2`` . But you should check for the absent folders noted in Gentoo Linux'es busybox case above. So just create the absent one's folders.
 
 Install /init
 -------------
@@ -94,10 +94,10 @@ Do ``mkdir -p lib/firmware/ps2`` and copy the IRX files to this directory, for e
 Install kernel modules
 -------------------
 
-As the initramfs is to be compiled into our kernel AND initramfs requires the kernel modules installed, first we must build the kernel before we finalise the initramfs that we'll embed - so proceed with [[Building a PlayStation 2 Linux kernel]]. Once the kernel is built initially, return here and install the kernel modules using ::
+As the initramfs is to be compiled into our kernel AND initramfs requires the kernel modules installed, first, we must build the kernel before we finalize the initramfs that we'll embed - so proceed with [[Building a PlayStation 2 Linux kernel]]. Once the kernel is built initially, return here and install the kernel modules using ::
 
- make ARCH=mips CROSS_COMPILE=mipsr5900el-unknown-linux-gnu- INSTALL_MOD_PATH=/path/to/initramfs-ps2 INSTALL_MOD_STRIP=1 modules_install
+ make ARCH=mips CROSS_COMPILE=mipsr5900el-unknown-linux-gnu- INSTALL_MOD_PATH=../initramfs/ps2 INSTALL_MOD_STRIP=1 modules_install
 
-To enlight the result kernel which includes the initramfs, you may remove the unneeded for the launch modules from the ``initramfs/lib/modules/`` directory
+To enlight the resulting kernel which includes the initramfs, you may remove the unneeded for the launch modules from the ``initramfs/lib/modules/`` directory
 
 The INITRAMFS is to be installed when [[building a PlayStation 2 Linux kernel]].
