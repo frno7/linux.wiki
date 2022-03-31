@@ -86,6 +86,7 @@ Then do ``chmod a+x sbin/init``. The ``mode_option`` parameter to ``ps2fb`` can 
 Install IOP modules
 -------------------
 
+Go into ``initramfs/ps2`` folder. Assume that all 3 folders are on the same level: ``initramfs``, ``iopmod``, ``linux`` .
 Do ``mkdir -p lib/firmware/ps2`` and copy the IRX files to this directory, for example using ::
 
  cp ../../iopmod/module/*.irx lib/firmware/ps2/
