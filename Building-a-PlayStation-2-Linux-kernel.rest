@@ -4,7 +4,7 @@ Make sure that you have:
 - a PlayStation 2 Linux [[INITRAMFS|https://en.wikipedia.org/wiki/Initial_ramdisk]], or proceed by [[building a PlayStation 2 Linux INITRAMFS root filesystem]].
 - a provisional configuration, for example [[arch/mips/configs/ps2_defconfig|https://github.com/frno7/linux/blob/ps2-main/arch/mips/configs/ps2_defconfig]].
 
-Go to the kernel source directory. Copy the file ``arch/mips/configs/ps2_defconfig`` here as ``.config``
+Run ``make ARCH=mips CROSS_COMPILE=mipsr5900el-unknown-linux-gnu- ps2_defconfig``
 
 Run ``make ARCH=mips CROSS_COMPILE=mipsr5900el-unknown-linux-gnu- oldconfig``
 
@@ -12,9 +12,9 @@ Run ``make ARCH=mips CROSS_COMPILE=mipsr5900el-unknown-linux-gnu- vmlinux`` to b
 
 Run ``make ARCH=mips CROSS_COMPILE=mipsr5900el-unknown-linux-gnu- modules`` to build the kernel modules.
 
-The initramfs can now be finalised - proceed back to [[building a PlayStation 2 Linux INITRAMFS root filesystem#install kernel modules]] and then return here.
+The initramfs can now be finalized - proceed back to [[building a PlayStation 2 Linux INITRAMFS root filesystem#install kernel modules]] and then return here.
 
-Continuing on, run ``make ARCH=mips CROSS_COMPILE=mipsr5900el-unknown-linux-gnu- vmlinuz`` to build our kernel with an emdedded initramfs.
+Continuing on, run ``make ARCH=mips CROSS_COMPILE=mipsr5900el-unknown-linux-gnu- vmlinuz`` to build our kernel with an embedded initramfs.
 
 And you should / may have successfully built PS2Linux kernel v5.4. You should rename the resultant ``vmlinuz`` file into something like ``PS2Linux5.4.ELF`` (.ELF extension is important), copy it to your USB flash stick, connect that stick to your PS2 and proudly launch that file using uLaunchELF.
 
@@ -22,4 +22,4 @@ If you subsequently edit something in the initramfs, it may not be required to r
 
  make ARCH=mips CROSS_COMPILE=mipsr5900el-unknown-linux-gnu- vmlinuz
 
-after your changes and you'll got the rebuilt ``vmlinuz`` with them right away.
+after your changes and you'll get the rebuilt ``vmlinuz`` with them right away.
