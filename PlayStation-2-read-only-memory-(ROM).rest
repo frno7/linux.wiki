@@ -51,4 +51,5 @@ Simple shell scripts can be made. The sum of the sizes of all ROM0 files in for 
 Issues
 ------
 
-See [[#12|https://github.com/frno7/linux/issues/12]].
+See [[#12|https://github.com/frno7/linux/issues/12]]
+and [[#72|https://github.com/frno7/linux/issues/72]].
