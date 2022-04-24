@@ -23,6 +23,15 @@ In case you were building the busybox following the [[building an R5900 Busybox 
 
 In case you were building the busybox following the [[building an R5900 Busybox from sources]] guide, you already have the properly named ``initramfs/ps2`` . But you should check for the absent folders noted in Gentoo Linux'es busybox case above. So just create the absent one's folders.
 
+Pay attention to the file and directory ownerships, the [[UID and GID|https://en.wikipedia.org/wiki/User_identifier]]. In the kernel configuation file ``.config``, set
+
+```
+CONFIG_INITRAMFS_ROOT_UID=1000
+CONFIG_INITRAMFS_ROOT_GID=1000
+```
+
+if UID and GID are 1000, for instance. Review the Linux kernel documentation for ``CONFIG_INITRAMFS_ROOT_UID`` and ``CONFIG_INITRAMFS_ROOT_GID`` for details.
+
 Install /init
 -------------
 
