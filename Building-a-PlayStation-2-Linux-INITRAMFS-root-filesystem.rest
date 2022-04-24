@@ -63,10 +63,17 @@ mkdir /dev/pts
 mount -t devpts none /dev/pts
 mount -t debugfs none /sys/kernel/debug
 
+depmod
+
 modprobe ps2fb mode_option=1920x1080p@60
-modprobe ohci-ps2
+
+modprobe sif
+modprobe iop-memory
+modprobe iop-module
+modprobe iop-irq
 
 modprobe sd_mod
+modprobe ohci-ps2
 modprobe ums-usbat
 modprobe usbhid
 modprobe hid-generic
@@ -81,7 +88,7 @@ do
 done
 ```
 
-Then do ``chmod a+x sbin/init``. The ``mode_option`` parameter to ``ps2fb`` can be adjusted, or removed, as necessary.
+Then do ``chmod a+x sbin/init``. The ``mode_option`` parameter to ``ps2fb`` can be adjusted, or removed, as necessary. The ``depmod`` command is most likely required to make kernel module dependencies compatible with the Busybox variant of ``modprobe``, as it seems incompatible with the counterparts in [[kmod|https://git.kernel.org/?p=utils/kernel/kmod/kmod.git]] that is used with ``make modules_install``. Most ``modprobe`` commands can be omitted, if kernel module dependencies are working properly.
 
 Install IOP modules
 -------------------
