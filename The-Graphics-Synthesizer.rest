@@ -16,6 +16,14 @@ V:800x600p-60	U:576x384i-60	S:720x240p-60	S:1920x1080p-50	S:640x256p-50
 V:640x480p-75	S:1920x1080p-60	S:640x224p-60	S:1920x1080i-50
 ```
 
+There are three main methods to configure video modes:
+
+1. The current video mode can be shown with ``cat /sys/class/graphics/fb0/mode``. Applying a preset video mode is very easy. One can for instance do ``echo S:720x576p-50 >/sys/class/graphics/fb0/mode``, from the list of modes shown with ``cat /sys/class/graphics/fb0/modes``.
+
+2. The ``fbset`` command can be used to configure advanced video modes.
+
+3. In addition, the video hardware registers can be [[examined and manipulated|https://github.com/frno7/linux/wiki/The-Graphics-Synthesizer#examining-and-manipulating-graphics-synthesizer-registers]].
+
 Where is the text console cursor?
 ---------------------------------
 
