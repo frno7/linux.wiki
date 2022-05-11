@@ -24,11 +24,6 @@ There are three main methods to configure video modes:
 
 3. In addition, the video hardware registers can be [[examined and manipulated|https://github.com/frno7/linux/wiki/The-Graphics-Synthesizer#examining-and-manipulating-graphics-synthesizer-registers]].
 
-Where is the text console cursor?
----------------------------------
-
-The text console does not display a cursor, as of yet, for a specific technical reason: drawing the cursor would require composition such as [[xor|https://en.wikipedia.org/wiki/Exclusive_or]], to blend the cursor with the text, which is impractical due to Graphics Synthesizer buffer memory essentially being [[write-only|https://en.wikipedia.org/wiki/Write-only_memory_(engineering)]]. If the character under the cursor was known, a simple change of foreground and background colours could be implemented to achieve the same effect. This would require changing the Linux kernel general text console API [[fb_tilecursor|https://github.com/frno7/linux/blob/59a11ab94a4020408c7dfbf92bd55778e17b43f1/drivers/video/fbdev/ps2fb.c#L1274-L1283]].
-
 Boot console
 ------------
 
@@ -80,10 +75,10 @@ busdir    dispfb2   extbuf    imr       smode1    synch1
 csr       display1  extdata   pmode     smode2    synch2
 ```
 
-It’s simple to examine and try out new field value combinations, especially if one has access to an oscilloscope. To view ``SMODE1``, for example, use the ``cat`` command:
+It’s simple to examine and try out new field value combinations, especially if one has access to an oscilloscope. To view ``SMODE1``, for example, use the ``cat`` command, with the first line printing the hexadecimal value of the entire register:
 
 ```
-# cat /sys/devices/platform/gs/registers/smode1
+# 0x13422004b1
 rc 1
 lc 22
 t1248 1
@@ -111,6 +106,7 @@ In relevant cases, register bit fields are symbolic as well:
 
 ```
 # cat /sys/devices/platform/gs/registers/smode2
+# 0x0
 intm progressive
 ffmd field
 dpms on
@@ -126,9 +122,31 @@ The updated ``SMODE2`` register can be viewed with ``cat`` again:
 
 ```
 # cat /sys/devices/platform/gs/registers/smode2 
+# 0x4
 intm progressive
 ffmd field
 dpms standby
+```
+
+Printing all registers in hexadecimal is easy with a small ``awk`` script:
+
+```
+# cd /sys/devices/platform/gs/registers
+# awk '$1 == "#" { print FILENAME " " $2 }' *
+csr 0x551b600c
+dispfb1 0x11000000013c00
+dispfb2 0x13c00
+display1 0x21777f0002811b
+display2 0x21f77f0024011b
+imr 0x7f00
+pmode 0x7
+siglblid 0x0
+smode1 0x13422004b1
+smode2 0x4
+srfsh 0x2
+synch1 0x2c4d0160621b4
+synch2 0x240300
+syncv 0xb0e00002400004
 ```
 
 Direct Rendering Manager (DRM)
