@@ -1,5 +1,0 @@
-Using a Docker Hub `R5900 cross-compiler <https://hub.docker.com/r/tobix/mipsr5900el-toolchain>`_ based on Gentoo Linux package `sys-devel/crossdev <https://packages.gentoo.org/packages/sys-devel/crossdev>`_: ::
-
-  docker run -ti --rm -v $PWD:/work tobix/mipsr5900el-toolchain
-
-See issue `#33 (comment) <https://github.com/frno7/linux/issues/33#issuecomment-632284209>`_.
