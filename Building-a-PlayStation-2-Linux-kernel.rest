@@ -25,7 +25,7 @@ Assuming |arch/mips/configs/ps2_defconfig|_ is used as a kernel configuration, d
 
 ```bash
 make ps2_defconfig
-make oldconfig
+make olddefconfig
 make vmlinux
 make modules
 make modules_install
