@@ -3,7 +3,7 @@
 There are two alternative guides to building an R5900 cross compiler:
 
 - [[building an R5900 cross compiler from sources]];
-- [[building an R5900 cross compiler using Gentoo Linux]].
+- [[building an R5900 cross compiler using Gentoo Linux|https://github.com/frno7/gentoo-mipsr5900el/wiki/Building-an-R5900-cross-compiler-using-Gentoo-Linux]].
 
 Alternatively:
 
