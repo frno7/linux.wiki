@@ -1,5 +1,8 @@
 *The [[initramfs|https://en.wikipedia.org/wiki/Initial_ramdisk]] is an initial root filesystem to be compiled into the PlayStation 2 Linux kernel.*
 
+- downloading a precompiled ``initramfs`` archive from the [[actions|https://github.com/frno7/linux/actions]] menu, for either [[PAL|https://en.wikipedia.org/wiki/PAL]] or [[NTSC|https://en.wikipedia.org/wiki/NTSC]] systems, or
+- [[building a PlayStation 2 initramfs]]
+
 Make sure that you have
 
 - an R5900 Busybox, or proceed by [[installing an R5900 Busybox]];
