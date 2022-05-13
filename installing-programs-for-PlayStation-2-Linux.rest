@@ -3,4 +3,4 @@
 There are two alternative guides to installing programs for PlayStation 2 Linux:
 
 - [[installing R5900 programs from sources|https://github.com/Arch91/PS2Linux_v5.X_assistance/wiki/Building-programs-for-PlayStation-2-Linux]];
-- [[installing R5900 programs with Gentoo|https://github.com/frno7/gentoo-mipsr5900el/wiki/Installing-R5900-programs-with-Gentoo]].
+- [[installing R5900 programs with Gentoo|https://github.com/frno7/gentoo-mipsr5900el/wiki/Gentoo-for-the-PlayStation-2]].
