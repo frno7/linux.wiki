@@ -1,5 +1,0 @@
-*The [[R5900|https://en.wikipedia.org/wiki/PlayStation_2_technical_specifications#Central_processing_unit]] is the main processor of the [[PlayStation 2|https://en.wikipedia.org/wiki/PlayStation_2]] and this is a general guide to building an R5900 cross compiler from sources. There is also a specific guide to [[building an R5900 cross compiler with GNU libc from sources]].*
-
-Apply the patch https://www.openwall.com/lists/musl/2020/12/24/2 to have the Musl C standard library support the R5900.
-
-**FIXME**
