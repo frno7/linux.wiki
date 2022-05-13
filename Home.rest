@@ -3,7 +3,7 @@ Linux for the PlayStation 2
 
 - [[Frequently asked questions|Frequently asked questions about PlayStation 2 Linux]]
 - [[Hardware model compatibility|PlayStation 2 Linux hardware model compatibility]]
-- [[Building and installing|Building and installing PlayStation 2 Linux]]
+- [[Installing|Installing PlayStation 2 Linux]]
 
 Devices
 -------
