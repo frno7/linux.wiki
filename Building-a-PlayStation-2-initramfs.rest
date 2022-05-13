@@ -1,0 +1,6 @@
+**FIXME**
+
+#. [[installing an R5900 cross compiler]];
+#. [[installing PlayStation 2 IOP modules|https://github.com/frno7/iopmod/wiki/Installing-PlayStation-2-IOP-modules]];
+#. [[installing an R5900 Busybox]];
+#. [[installing a PlayStation 2 Linux initramfs root filesystem]];
