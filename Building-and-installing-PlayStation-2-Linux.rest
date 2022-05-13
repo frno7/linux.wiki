@@ -2,7 +2,7 @@ The recommended steps to building and installing Linux for the PlayStation 2 are
 
 #. [[installing an R5900 cross compiler]];
 #. [[installing PlayStation 2 IOP modules|https://github.com/frno7/iopmod/wiki/Installing-PlayStation-2-IOP-modules]];
-#. [[building an R5900 Busybox]];
+#. [[installing an R5900 Busybox]];
 #. [[building a PlayStation 2 Linux INITRAMFS root filesystem]];
 #. [[building a PlayStation 2 Linux kernel|Building-a-PlayStation-2-Linux-kernel]];
 #. [[building programs for PlayStation 2 Linux]];
