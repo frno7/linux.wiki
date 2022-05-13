@@ -1,3 +1,8 @@
+Start by either
+
+- downloading a precompiled ``initramfs`` archive from the [[actions|https://github.com/frno7/linux/actions]] menu, for either [[PAL|https://en.wikipedia.org/wiki/PAL]] or [[NTSC|https://en.wikipedia.org/wiki/NTSC]] systems, or
+- [[building a PlayStation 2 initramfs]]
+
 Make sure that you have:
 
 - a working R5900 cross compiler, or begin by [[building an R5900 cross compiler]];
