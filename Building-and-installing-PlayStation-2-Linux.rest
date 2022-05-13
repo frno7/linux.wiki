@@ -5,7 +5,7 @@ The recommended steps to building and installing Linux for the PlayStation 2 are
 #. [[installing an R5900 Busybox]];
 #. [[installing a PlayStation 2 Linux initramfs root filesystem]];
 #. [[building a PlayStation 2 Linux kernel|Building-a-PlayStation-2-Linux-kernel]];
-#. [[building programs for PlayStation 2 Linux]];
+#. [[installing programs for PlayStation 2 Linux]];
 #. [[installing PlayStation 2 Linux]].
 
 In addition, [[Gentoo Linux for the PlayStation 2]] can be built for a complete operating system.
