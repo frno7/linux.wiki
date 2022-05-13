@@ -1,4 +1,4 @@
-Make sure you have already
+Make sure that you have
 
 - installed [[wLaunchELF|https://github.com/ps2homebrew/wLaunchELF]], to be used as the [[bootloader|https://en.wikipedia.org/wiki/Bootloader]] for PlayStation 2 Linux.
 
