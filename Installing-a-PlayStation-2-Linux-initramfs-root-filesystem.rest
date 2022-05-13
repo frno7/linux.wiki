@@ -2,8 +2,8 @@
 
 Make sure that you have
 
-- an R5900 Busybox, or proceed by [[building an R5900 Busybox]];
-- [[input/output processor (IOP)|https://en.wikipedia.org/wiki/PlayStation_2_technical_specifications#I/O_processor]] modules as IRX files to be installed as firmware in the root filesystem, or proceed by [[building PlayStation 2 IOP modules]].
+- an R5900 Busybox, or proceed by [[installing an R5900 Busybox]];
+- [[the input/output processor (IOP)]] modules as IRX files to be installed as firmware in the root filesystem, or proceed by [[installing PlayStation 2 IOP modules|https://github.com/frno7/iopmod/wiki/Installing-PlayStation-2-IOP-modules]].
 
 .. contents::
 
