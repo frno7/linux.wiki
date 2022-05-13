@@ -35,7 +35,7 @@ make vmlinuz
 
 The ``-j`` option, for example ``-j $(getconf _NPROCESSORS_ONLN)``, can be used to ``make`` to build the kernel faster by using all available processors.
 
-The ``make modules_install`` command installed kernel modules in the ``../initramfs/ps2/lib/modules`` directory. The module dependency files that were installed with the kernel modules can be removed to reduce the size of the initramfs, because Busybox will either ignore them or replace them with its own files, typically with its ``depmod`` command in ``../initramfs/ps2/sbin/init``. Therefore, the module dependencies and other unnecessary files are removed.
+The ``make modules_install`` command installed kernel modules in the ``../initramfs/ps2/lib/modules`` directory. The dependency files that were installed with the kernel modules can be removed to reduce the size of the initramfs, because Busybox will either ignore them or replace them with its own files, typically with its ``depmod`` command in ``../initramfs/ps2/sbin/init``. Therefore, the dependencies and other unnecessary files are removed with ``rm``.
 
 The Linux kernel ``vmlinuz`` file made with ``make vmlinuz`` should be about 4 MB, or less, depending on its configuration, and the size of the initramfs linked within the file.
 
