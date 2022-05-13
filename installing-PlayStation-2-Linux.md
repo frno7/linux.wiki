@@ -1,1 +1,0 @@
-If you want to install the Linux compiled from the scratch, please, read [[building programs for PlayStation 2 Linux]]. In case you want to install the Gentoo version of the Linux, please, read [[Gentoo Linux for the PlayStation 2]].
