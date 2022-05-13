@@ -4,4 +4,4 @@ There are three alternative guides to installing an R5900 cross compiler:
 
 - [[installing an R5900 cross compiler from sources]];
 - [[installing an R5900 cross compiler using Gentoo Linux|https://github.com/frno7/gentoo-mipsr5900el/wiki/Installing-an-R5900-cross-compiler-using-Gentoo-Linux]];
-- [[installing an R5900 cross compiler with Docker]].
+- [[installing an R5900 cross compiler with Docker|https://github.com/frno7/gentoo-mipsr5900el/wiki/Installing-an-R5900-cross-compiler-with-Docker]].
