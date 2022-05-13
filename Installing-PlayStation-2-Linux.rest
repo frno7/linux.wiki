@@ -1,6 +1,0 @@
-Start by either
-
-- downloading a precompiled ``vmlinuz`` archive from the [[actions|https://github.com/frno7/linux/actions]] menu, for either [[PAL|https://en.wikipedia.org/wiki/PAL]] or [[NTSC|https://en.wikipedia.org/wiki/NTSC]] systems, or
-- [[building a PlayStation 2 Linux kernel]]
-
-and continue by **FIXME**. Optionally, proceed by [[installing programs for PlayStation 2 Linux]].
