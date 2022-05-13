@@ -4,5 +4,3 @@ There are two alternative guides to installing an R5900 Busybox:
 
 - [[installing an R5900 Busybox from sources|https://github.com/Arch91/PS2Linux_v5.X_assistance/wiki/Building-an-R5900-Busybox-from-sources]];
 - [[installing an R5900 Busybox with Gentoo|https://github.com/frno7/gentoo-mipsr5900el/wiki/Installing-an-R5900-Busybox-with-Gentoo]].
-
-R5900 Busybox is to be installed when [[building a PlayStation 2 Linux initramfs root filesystem]].
