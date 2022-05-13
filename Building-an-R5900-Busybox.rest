@@ -1,10 +1,8 @@
 *The [[R5900|https://en.wikipedia.org/wiki/PlayStation_2_technical_specifications#Central_processing_unit]] is the main processor of the [[PlayStation 2|https://en.wikipedia.org/wiki/PlayStation_2]].*
 
-Make sure that you have a working R5900 cross compiler, or begin by [[installing an R5900 cross compiler]].
-
 There are two alternative guides to building an R5900 Busybox:
 
 - [[building an R5900 Busybox from sources|https://github.com/Arch91/PS2Linux_v5.X_assistance/wiki/Building-an-R5900-Busybox-from-sources]];
 - [[building an R5900 Busybox with Gentoo|https://github.com/frno7/gentoo-mipsr5900el/wiki/Building-an-R5900-Busybox-with-Gentoo]].
 
-R5900 Busybox is to be installed when [[building a PlayStation 2 Linux INITRAMFS root filesystem]].
+R5900 Busybox is to be installed when [[building a PlayStation 2 Linux initramfs root filesystem]].
