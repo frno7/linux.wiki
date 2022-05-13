@@ -1,7 +1,0 @@
-Make sure that you have a working R5900 crossdev compiler, or begin by [[building an R5900 cross compiler using Gentoo Linux]].
-
-Review the [[cross build environment|https://wiki.gentoo.org/wiki/Cross_build_environment]] guide and build an R5900 Gentoo Linux base system with ::
-
- mipsr5900el-unknown-linux-gnu-emerge -uva --keep-going @system
-
-The root filesystem in ``/usr/mipsr5900el-unknown-linux-gnu`` can now be used with [[R5900 QEMU|https://github.com/frno7/qemu]] user mode emulation, or directly to have Gentoo Linux on the PlayStation 2.
