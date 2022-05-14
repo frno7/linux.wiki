@@ -18,7 +18,9 @@ export INSTALL_MOD_PATH=../initramfs/ps2
 export INSTALL_MOD_STRIP=1
 ```
 
-The alternative is to supply these variables as arguments to ``make``, rather than defining them as environment variables. Verify that the ``CONFIG_INITRAMFS_SOURCE`` kernel configuration matches ``INSTALL_MOD_PATH``, with ``grep CONFIG_INITRAMFS_SOURCE .config`` printing
+The alternative is to supply these variables as arguments to ``make``, rather than defining them as environment variables.
+
+Verify that the ``CONFIG_INITRAMFS_SOURCE`` kernel configuration matches ``INSTALL_MOD_PATH``, with ``grep CONFIG_INITRAMFS_SOURCE .config`` printing
 ``CONFIG_INITRAMFS_SOURCE="../initramfs/ps2"``.
 
 Assuming |arch/mips/configs/ps2_defconfig|_ is used as a kernel configuration, do the following commands to build the kernel and obtain its ``vmlinuz`` file:
