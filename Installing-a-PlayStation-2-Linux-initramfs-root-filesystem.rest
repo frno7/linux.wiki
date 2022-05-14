@@ -7,7 +7,7 @@ There are two alternative guides to installing an initramfs root filesystem:
 
 Next, proceed by [[building a PlayStation 2 Linux kernel]].
 
-``-----%<-----`` **THE FOLLOWING WILL BE DISCARDED FROM THIS ARTICLE** ``-----%<-----``
+``-----%<-----`` **THE FOLLOWING WILL SOON BE DISCARDED FROM THIS ARTICLE** ``-----%<-----``
 
 Make sure that you have
 
