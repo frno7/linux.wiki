@@ -102,31 +102,27 @@ vcksel 0
 vhp 1
 ```
 
-In relevant cases, register bit fields are symbolic as well:
+In relevant cases, register bit fields are symbolic:
 
 ```
-# cat /sys/devices/platform/gs/registers/smode2
-# 0x0
-intm progressive
-ffmd field
-dpms on
+# grep gcont /sys/devices/platform/gs/registers/smode1
+gcont ycrcb
 ```
 
 To update a register, use for example the ``echo`` command with the wanted field values, like so:
 
 ```
-# echo "dpms standby" >/sys/devices/platform/gs/registers/smode2
+# echo "gcont rgbyc" >/sys/devices/platform/gs/registers/smode1
 ```
 
-The updated ``SMODE2`` register can be viewed with ``cat`` again:
+The updated ``SMODE1`` register can be viewed with ``grep`` again:
 
 ```
-# cat /sys/devices/platform/gs/registers/smode2 
-# 0x4
-intm progressive
-ffmd field
-dpms standby
+# grep gcont /sys/devices/platform/gs/registers/smode1
+gcont rgbyc
 ```
+
+In this particular case, changing the ``gcont`` field from ``ycrcb`` to ``rgbyc`` corresponds to the PlayStation 2 `System Configuration` setting for `Component Video Out`, having the alternatives ``YCbCr`` and ``RGB``.
 
 Printing all registers in hexadecimal is easy with a small ``awk`` script:
 
