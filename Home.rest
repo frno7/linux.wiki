@@ -4,6 +4,7 @@ Linux for the PlayStation 2
 - [[Frequently asked questions|Frequently asked questions about PlayStation 2 Linux]]
 - [[Hardware model compatibility|PlayStation 2 Linux hardware model compatibility]]
 - [[Installing and booting|Installing and booting PlayStation 2 Linux]]
+- [[Gentoo live USB for the PlayStation 2|https://github.com/frno7/gentoo-mipsr5900el/wiki/Gentoo-live-USB-for-the-PlayStation-2]]
 
 Devices
 -------
