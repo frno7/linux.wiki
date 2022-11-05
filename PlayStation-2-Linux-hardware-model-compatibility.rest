@@ -24,6 +24,7 @@ The following models have been tested with recent Linux versions and are *known 
 - SCPH-70004
 - SCPH-75004
 - SCPH-77004
+- SCPH-90001
 
 The following models are, at this time, *untested*:
 
