@@ -19,6 +19,7 @@ The following models have been tested with recent Linux versions and are *known 
 - SCPH-30004 R
 - SCPH-37000 L
 - SCPH-39004
+- SCPH-50003 (Test by inferenceus)
 - SCPH-50004
 - SCPH-70003
 - SCPH-70004
