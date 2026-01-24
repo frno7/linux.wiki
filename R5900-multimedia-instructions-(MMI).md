@@ -6,6 +6,8 @@ _              | R5900 MMI | MIPS SIMD (MSA)
 ---            | ---       | ---
 Vector registers | 32 GPRs (shadowed) | 32 vector registers
 Vector width | 128 bits  | 128 bits
+Shift amount (SA) register | yes | no
+HI1 and LO1 registers | yes | no
 Access     | Always enabled | ?
 Calling convention | ? | ?
 ... | ... | ...
