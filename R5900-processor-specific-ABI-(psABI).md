@@ -90,7 +90,7 @@ Stack alignment		8 bytes
 
 Parameter register allocation integer/floating independently (see below)
 
-Structures passed	&lt;= 32 bits as values, else as pointers
+Structures passed	<= 32 bits as values, else as pointers
 
 Homing area		none
 
@@ -109,7 +109,7 @@ Stack Frame
 	+-----------------------+
 	|   Parameter Word 2	|
 	+-----------------------+
-SP --&gt;	|   Parameter Word 1	|
+SP --> 	|   Parameter Word 1	|
 	+-----------------------+
 
 
@@ -133,7 +133,7 @@ SCAN:
 
     DOUBLE OR FLOAT:
 
-	If FR &gt; f19, go to STACK.  Otherwise, load the parameter value
+	If FR > f19, go to STACK.  Otherwise, load the parameter value
 	into floating-point register FR and advance FR to the next
 	floating-point register (or register pair in 32-bit mode).
 	Then go to SCAN.
@@ -146,12 +146,12 @@ SCAN:
 	  general-purpose register,
 	* A pointer to an object of any type,
 	* A struct or union small enough to fit in a register
-	  (&lt;= 32 bits in 32-bit mode, &lt;= 64 bits in 64-bit mode)
+	  (<= 32 bits in 32-bit mode, <= 64 bits in 64-bit mode)
 	* A larger struct or union, which shall be treated as a
 	  pointer to the object or to a copy of the object.
 	  (See below for when copies are made.)
 
-	If GR &gt; r11, go to STACK.  Otherwise, load the parameter
+	If GR > r11, go to STACK.  Otherwise, load the parameter
 	value into general-purpose register GR and advance GR
 	to the next general-purpose register.  Values shorter than
 	the register size are sign-extended or zero-extended depending
@@ -159,7 +159,7 @@ SCAN:
 
     LONG LONG in 32-bit mode:
 
-	If GR &gt; r10, go to STACK.  Otherwise, if GR is odd, advance
+	If GR > r10, go to STACK.  Otherwise, if GR is odd, advance
 	GR to the next register.  Load the 64-bit long long value into
 	register pair GR and GR+1.  Advance GR to GR+2 and go to SCAN.
 
@@ -195,7 +195,7 @@ semantics.
 
 Copies of large structs are made under the following rules:
 
-			ANSI mode			K&amp;R Mode
+			ANSI mode			K&R Mode
 			---------			--------
 Normal param	 	Callee copies if needed		Caller copies
 Varargs (...) param	Caller copies			Caller copies
