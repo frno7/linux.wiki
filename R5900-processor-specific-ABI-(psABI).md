@@ -18,7 +18,7 @@ Archived from [https://www.linux-mips.org/wiki/MIPS_ABI_History](https://web.arc
 > 
 > From 1995 or so SGI used solely 64-bit-capable MIPS CPUs, so they had no need to revisit a 32-bit ABI. As a result the embedded MIPS world is still stuck on the 20-year-old o32 standard. A series of talks five years ago failed to come up with a replacement.
 > 
-> Meanwhile, the perceived deficiencies of o32 have led to the proliferation of variants and more narrowly-focussed alternatives, to the point where there are now as many as 15 incompatible MIPS ABIs. It may yet prove the least worst decision for us all to continue to use o32 forever: but escaping from o32 could noticeably improve performance and ease various kinds of compatibility. So MIPS Technologies’ has a proposal called NUBI to do this: but it won’t make sense unless we can take the community with us and end up with fewer ABIs — not just another family to add to the overlong list.
+> Meanwhile, the perceived deficiencies of o32 have led to the proliferation of variants and more narrowly-focussed alternatives, to the point where there are now as many as 15 incompatible MIPS ABIs. It may yet prove the least worst decision for us all to continue to use o32 forever: but escaping from o32 could noticeably improve performance and ease various kinds of compatibility. So MIPS Technologies has a proposal called NUBI to do this: but it won’t make sense unless we can take the community with us and end up with fewer ABIs — not just another family to add to the overlong list.
 
 ### Relevance of the MIPS ABI to Linux
 
