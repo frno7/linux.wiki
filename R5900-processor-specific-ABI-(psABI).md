@@ -28,7 +28,7 @@ Archived from [https://www.linux-mips.org/wiki/MIPS_ABI_History](https://web.arc
 > 
 > At the bottom line the only relevant parts that are left are the Tool Interface Standard Executable and Linking Format (ELF) Specification, dated May 1995, and portions of the [System V Application Binary Interface: MIPS RISC Processor Supplement](https://web.archive.org/web/20180823064550/http://math-atlas.sourceforge.net/devel/assembly/mipsabi32.pdf) (3rd edition, February 1996). The most useful parts of this second document are the “Machine Interface” and “Function Calling Interface” sections, though portions of other sections are still relevant. Since those documents were created the ELF format has been enhanced in many ways by the developers of GNU binutils and libc.
 
-The [MIPSpro N32 ABI Handbook](https://web.archive.org/web/20160121005457/http://techpubs.sgi.com/library/manuals/2000/007-2816-005/pdf/007-2816-005.pdf) (version 004, May 1999) is an introduction to the N32 High Performance 32-bit Application Binary Interface (ABI).
+The [MIPSpro N32 ABI Handbook](https://web.archive.org/web/20160121005457/http://techpubs.sgi.com/library/manuals/2000/007-2816-005/pdf/007-2816-005.pdf) (version 005, October 2002) is an introduction to the N32 High Performance 32-bit Application Binary Interface (ABI).
 
 ### MIPS EABI32 and EABI64
 
