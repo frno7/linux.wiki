@@ -1,6 +1,6 @@
 The R5900 short loop erratum is a hardware bug of the [[R5900 processor|https://en.wikipedia.org/wiki/PlayStation_2_technical_specifications#Central_processing_unit]] of the [[PlayStation 2|https://en.wikipedia.org/wiki/PlayStation_2]] that under certain conditions causes program loops to execute only once or twice, leading to undefined behaviour, including data corruption or crashes.
 
-The [[GNU assembler (GAS)|https://en.wikipedia.org/wiki/GNU_Assembler]] has the following note about it:
+The [[GNU assembler (GAS)|https://en.wikipedia.org/wiki/GNU_Assembler]] has the following note about it ([[source|https://sourceware.org/git/?p=binutils-gdb.git;a=blob;f=gas/config/tc-mips.c;h=4440fb7cafbf218540814ddab5c7964297c2260c;hb=HEAD#l7474]]):
 
  On the R5900 short loops need to be fixed by inserting a NOP in the
  branch delay slot.
