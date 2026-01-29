@@ -23,3 +23,5 @@ The base ABIs may seem to handle vectors inefficiently. However, optimisation fe
 ### GCC and LLVM compiler support
 
 [Autovectorisation](https://en.wikipedia.org/wiki/Automatic_vectorization) support for both GCC and LLVM compilers is in progress. LLVM is expected to be significantly more efficient in using the ACC registers.
+
+**FIXME:** What compiler options to use?
