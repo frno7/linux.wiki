@@ -1,10 +1,11 @@
 The R5900 has a set of multimedia instructions (MMIs) operating on the 128-bit general purpose registers (GPRs). Each register is partitioned into parallel integer fields of 16×8 bits, 8×16 bits, 4×32 bits, or 2×64 bits, or floating-point fields of 4×32 bits, depending on the instruction.
 
-The R5900 MMI architecture is similar to the [MIPS SIMD architecture](https://en.wikipedia.org/wiki/MIPS_architecture#MIPS_SIMD_architecture_(MSA)) (MSA). Notable differences:
+The R5900 MMI architecture is similar to the [MIPS SIMD architecture](https://en.wikipedia.org/wiki/MIPS_architecture#MIPS_SIMD_architecture_(MSA)) (MSA). Comparison of notable features:
 
 &nbsp;         | R5900 MMI | MIPS SIMD (MSA)
 ---            | ---       | ---
 Vector registers | 32 GPRs (aliased) | 32 FPRs (aliased)
+Vector width | 128 bits | 128 bits
 [IEEE 754](https://en.wikipedia.org/wiki/IEEE_754) compliant | no | yes
 Access     | Always enabled | ?
 ... | ... | ...
