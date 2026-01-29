@@ -15,7 +15,7 @@ Review the [[R5900 floating point unit (FPU)]] for its IEEE 754 noncompliance.
 
 The base o32 and n32 MIPS [[ABIs for the R5900|R5900-processor-specific-ABI-(psABI)]] are extended to allow use of R5900 MMIs. The ABI extension is compatible with the base ABIs in the sense that o32 and n32 machine code link and run unchanged on systems supporting R5900 MMIs. In particular, the extension doesn’t change the base ABI data types layout, alignment, nor [calling convention](https://en.wikipedia.org/wiki/Calling_convention) (callee-saved, call-clobbered (temporary) or callee-saved status of the aliased GPRs). However, vector data types are considered part of the extended R5900 MMI ABI.
 
-As a consequence, compiling for R5900 MMIs doesn’t change base ABIs vector calling conventions. Vector data types passed and returned by value don’t use the MMI vector registers. Rather, passing and returning vectors by value follow the calling conventions of the base ABI.
+As a consequence, compiling for R5900 MMIs doesn’t change base ABI vector calling conventions. Vector data types passed and returned by value don’t use the MMI vector registers. Rather, passing and returning vectors by value follow the calling conventions of the base ABI.
 
 > [!TIP]
 > The base ABIs may seem to handle vectors inefficiently. However, compiler [interprocedural optimisation](https://en.wikipedia.org/wiki/Interprocedural_optimization) should recover such losses.
