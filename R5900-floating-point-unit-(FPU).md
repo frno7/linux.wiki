@@ -12,4 +12,4 @@ Since only rounding towards zero is supported, the two least significant bits of
 Finally, the R5900 FPU has some anomalies in the instruction set; not all opcode encodings are standard and some opcodes are extra. The output of the command ``grep 'FP_.*EE' binutils/opcodes/mips-opc.c`` with ``EE`` in the ``membership`` field are extra, and those with ``EE`` in the ``exclusions`` field are missing. See [[[PATCH] Support for MIPS R5900 (Sony Playstation 2)|https://sourceware.org/ml/binutils/2012-11/msg00360.html]].
 
 > [!TIP]
-> Forthcoming [[R5900 multimedia instructions (MMI)]] support is expected to increase numerical performance significantly. See issues #3 and #5 for more details.
+> Forthcoming [[R5900 multimedia instructions (MMI)]] support is expected to increase numerical performance significantly. See issues [#3](../../issues/3) and [#5](../../issues/5) for more details.
