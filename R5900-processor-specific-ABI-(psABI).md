@@ -3,7 +3,7 @@ The [R5900](https://en.wikipedia.org/wiki/PlayStation_2_technical_specifications
 In addition to the R5900 [executable and linkable format (ELF)](https://en.wikipedia.org/wiki/Executable_and_Linkable_Format), R5900 Linux also accepts generic [MIPS I](https://en.wikipedia.org/wiki/MIPS_architecture#MIPS_I), [MIPS II](https://en.wikipedia.org/wiki/MIPS_architecture#MIPS_II) EABI32 and EABI64 ABIs and perhaps eventually [MIPS III](https://en.wikipedia.org/wiki/MIPS_architecture#MIPS_III) programs.
 
 > [!CAUTION]
-> Due to the [[R5900 short loop erratum]], generic MIPS programs and libraries must be compiled with the GAS and GCC option ``-mfix-r5900`` to have the assembler and compiler generate code that does not cause undefined behaviour, including data corruption or crashes.
+> Due to the [[R5900 short loop erratum]], generic MIPS programs and libraries must be compiled with the assembler and compiler option ``-mfix-r5900`` to have the assembler and compiler generate code that does not cause undefined behaviour, including data corruption or crashes.
 
 The MIPS II and MIPS III ISAs include floating point unit (FPU) instructions.
 
