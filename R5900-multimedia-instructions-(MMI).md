@@ -2,7 +2,7 @@ The R5900 has a set of multimedia instructions (MMIs) operating on the 128-bit g
 
 The R5900 MMI architecture is similar to the [MIPS SIMD architecture](https://en.wikipedia.org/wiki/MIPS_architecture#MIPS_SIMD_architecture_(MSA)) (MSA). Notable differences:
 
-_              | R5900 MMI | MIPS SIMD (MSA)
+&nbsp;         | R5900 MMI | MIPS SIMD (MSA)
 ---            | ---       | ---
 Vector registers | 32 GPRs (aliased) | 32 FPRs (aliased)
 [IEEE 754](https://en.wikipedia.org/wiki/IEEE_754) compliant | no | yes
