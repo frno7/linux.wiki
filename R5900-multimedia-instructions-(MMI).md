@@ -8,7 +8,6 @@ Vector registers | 32 GPRs (aliased) | 32 FPRs (aliased)
 Vector width | 128 bits | 128 bits
 [IEEE 754](https://en.wikipedia.org/wiki/IEEE_754) compliant | no | yes
 Access     | Always enabled | ?
-... | ... | ...
 
 Review the [[R5900 floating point unit (FPU)]] for its IEEE 754 noncompliance.
 
