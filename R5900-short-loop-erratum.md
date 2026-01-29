@@ -14,10 +14,10 @@ The [GNU assembler (GAS)](https://en.wikipedia.org/wiki/GNU_Assembler) has the f
 > We need to do this because of a hardware bug in the R5900 chip.
 
 > [!CAUTION]
-> GAS automatically handles the short loop bug in most cases. However, GAS is unable to adjust machine code having the ``noreorder`` directive, as used by the Linux kernel on several occasions. Moreover, GAS does not warn about failing to handle the short loop bug.
+> GAS and LLVM automatically handle the short loop bug in most cases. However, GAS and LLVM are unable to adjust machine code having the ``noreorder`` directive, as used by the Linux kernel on several occasions. Moreover, neither GAS nor the LLVM assembler warn about failing to handle the short loop bug.
 
 > [!CAUTION]
-> The short loop bug affects [[user space|https://en.wikipedia.org/wiki/User_space]] programs, which is why generic MIPS code cannot execute unadjusted on the R5900. The GAS and GCC option ``-mfix-r5900`` must be given for such cases. This option is automatically enabled with a ``mipsr5900el-unknown-linux-gnu`` compiler. The ``-mfix-r5900`` option is safe and compatible with all MIPS I, II and III hardware.
+> The short loop bug affects [[user space|https://en.wikipedia.org/wiki/User_space]] programs, which is why generic MIPS code cannot execute unadjusted on the R5900. The GAS, GCC and LLVM option ``-mfix-r5900`` must be given for such cases. This option is automatically enabled with a ``mipsr5900el`` target compiler such as ``mipsr5900el-unknown-linux-gnu``. The ``-mfix-r5900`` option is safe and compatible with all MIPS I, II and III hardware.
 
 Verifying programs and libraries
 --------------------------------
