@@ -8,7 +8,7 @@ In addition to the R5900 [executable and linkable format (ELF)](https://en.wikip
 The MIPS II and MIPS III ISAs include floating point unit (FPU) instructions.
 
 > [!NOTE]
-> The [[R5900 floating point unit (FPU)]] is not compliant with the [IEEE 754](https://en.wikipedia.org/wiki/IEEE_754) standard as required by the R5900 psABI. The R5900 Linux kernel therefore traps and emulates all FPU instructions. In practice low FPU performance is to be expected since as there is (at this time) no simple way around the IEEE 754 requirement. See issue [#3](https://github.com/frno7/linux/issues/3) for details.
+> The [[R5900 floating point unit (FPU)]] is not compliant with the [IEEE 754](https://en.wikipedia.org/wiki/IEEE_754) standard as required by the R5900 psABI. The R5900 Linux kernel therefore traps and emulates all FPU instructions in software to comply with IEEE 754. In practice low FPU performance is to be expected since as there is (at this time) no simple way around the IEEE 754 requirement. See issue [#3](https://github.com/frno7/linux/issues/3) for details.
 
 R5900 Linux currently implements the o32 ABI, but not yet the n32 ABI.
 
