@@ -11,4 +11,7 @@ The ``vmlinuz`` file should be about 4 MB, or less, depending on its configurati
 
 - copy the ``vmlinuz`` file to a [[USB drive|https://en.wikipedia.org/wiki/USB_drive]], and rename it to have an ``.elf`` [[file extension|https://en.wikipedia.org/wiki/Filename_extension]], which is required for wLaunchELF to recognise the [[ELF|https://en.wikipedia.org/wiki/Executable_and_Linkable_Format]] file format. Valid examples of names include ``vmlinuz.elf``, ``vmlinuz-5.4.123.elf``, ``linux-5.4.123.elf``, ``linux-ps2.elf``, and so on.
 
-Finally, power on the PlayStation 2, with the USB drive inserted, and launch the kernel file using wLaunchELF to boot Linux. Be aware that it can take 10 to 20 seconds, or so, before anything is displayed on the screen. Booting faster is a future improvement.
+Finally, power on the PlayStation 2, with the USB drive inserted, and launch the kernel file using wLaunchELF to boot Linux.
+
+> [!NOTE]
+> Be aware that it can take 10 to 20 seconds, or so, before anything is displayed on the screen. Booting faster is a future improvement.
