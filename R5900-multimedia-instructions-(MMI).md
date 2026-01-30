@@ -1,6 +1,6 @@
 The R5900 has a set of multimedia instructions (MMIs) operating on the 128-bit general purpose registers (GPRs). Each register is partitioned into parallel integer fields of 16×8 bits, 8×16 bits, 4×32 bits, or 2×64 bits, or floating-point fields of 4×32 bits, depending on the instruction.
 
-The R5900 MMI architecture is similar to the [MIPS SIMD architecture](https://en.wikipedia.org/wiki/MIPS_architecture#MIPS_SIMD_architecture_(MSA)) (MSA). Comparison of notable features:
+The R5900 MMI architecture is similar to the [MIPS SIMD architecture (MSA)](https://en.wikipedia.org/wiki/MIPS_architecture#MIPS_SIMD_architecture_(MSA)). Comparison of notable features:
 
 &nbsp;         | R5900 MMI | MIPS SIMD (MSA)
 ---            | ---       | ---
@@ -19,6 +19,8 @@ As a consequence, compiling for R5900 MMIs doesn’t change base ABI vector call
 
 > [!TIP]
 > The base ABIs may seem to handle vectors inefficiently. However, compiler [interprocedural optimisation](https://en.wikipedia.org/wiki/Interprocedural_optimization) should recover such losses.
+>
+> **FIXME:** What link time optimisation (LTO) etc. options to use?
 
 ### GCC and LLVM compiler support
 
