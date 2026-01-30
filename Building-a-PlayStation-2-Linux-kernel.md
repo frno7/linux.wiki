@@ -32,7 +32,8 @@ rm ../initramfs/lib/modules/*/{build,modules.*,source}
 make vmlinuz
 ```
 
-The ``-j`` option, for example ``-j $(getconf _NPROCESSORS_ONLN)``, can be used to have ``make`` build the kernel faster by using all available processors.
+> [!TIP]
+> The ``-j`` option, for example ``-j $(getconf _NPROCESSORS_ONLN)``, can be used to have ``make`` build the kernel faster by using all available processors.
 
 The ``make modules_install`` command installed kernel modules in the ``../initramfs/lib/modules`` directory. The dependency files that were installed with the kernel modules can be removed to reduce the size of the initramfs, because Busybox will either ignore them or replace them with its own files, typically with its ``depmod`` command in ``../initramfs/sbin/init``. Therefore, the dependencies and other unnecessary files are removed with ``rm``.
 
