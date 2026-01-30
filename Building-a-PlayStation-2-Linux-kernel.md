@@ -32,14 +32,15 @@ rm ../initramfs/lib/modules/*/{build,modules.*,source}
 make vmlinuz
 ```
 
-> [!TIP]
-> The ``-j`` option, for example ``-j $(getconf _NPROCESSORS_ONLN)``, can be used to have ``make`` build the kernel faster by using all available processors.
-
-The ``make modules_install`` command installed kernel modules in the ``../initramfs/lib/modules`` directory. The dependency files that were installed with the kernel modules can be removed to reduce the size of the initramfs, because Busybox will either ignore them or replace them with its own files, typically with its ``depmod`` command in ``../initramfs/sbin/init``. Therefore, the dependencies and other unnecessary files are removed with ``rm``.
-
 The Linux kernel ``vmlinuz`` file made with ``make vmlinuz`` should be about 4 MB, or less, depending on its configuration, and the size of the initramfs linked within the file.
 
 Next, proceed by [[installing and booting PlayStation 2 Linux]].
+
+> [!TIP]
+> The ``-j`` option, for example ``-j $(getconf _NPROCESSORS_ONLN)``, can be used to have ``make`` build the kernel faster by using all available processors.
+
+> [!NOTE]
+> The ``make modules_install`` command installed kernel modules in the ``../initramfs/lib/modules`` directory. The dependency files that were installed with the kernel modules can be removed to reduce the size of the initramfs, because Busybox will either ignore them or replace them with its own files, typically with its ``depmod`` command in ``../initramfs/sbin/init``. Therefore, the dependencies and other unnecessary files are removed with ``rm``.
 
 > [!TIP]
 > **Kernel hangs at boot:** If your kernel hangs while booting then checking you have installed modules correctly to the initramfs by making sure `initramfs/lib/modules/*/kernel` is populated. If it’s not then you need to check your `INSTALL_MOD_PATH` variable and then rerun `make modules_install && make vmlinuz`
