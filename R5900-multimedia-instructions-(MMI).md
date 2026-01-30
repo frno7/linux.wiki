@@ -18,7 +18,7 @@ The base o32 and n32 MIPS [[ABIs for the R5900|R5900-processor-specific-ABI-(psA
 As a consequence, compiling for R5900 MMIs doesn’t change base ABI vector calling conventions. Vector data types passed and returned by value don’t use the MMI vector registers. Rather, passing and returning vectors by value follow the calling conventions of the base ABI.
 
 > [!TIP]
-> The base ABIs may seem to handle vectors inefficiently. However, compiler [interprocedural optimisation](https://en.wikipedia.org/wiki/Interprocedural_optimization) should recover such losses.
+> The base ABIs may seem to handle vectors inefficiently. However, compiler [interprocedural optimisation](https://en.wikipedia.org/wiki/Interprocedural_optimization) should recover such performance losses.
 >
 > **FIXME:** What link time optimisation (LTO) etc. options to use?
 
