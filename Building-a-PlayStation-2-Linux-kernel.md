@@ -20,7 +20,7 @@ The alternative is to supply these variables as arguments to ``make``, rather th
 Verify that the ``CONFIG_INITRAMFS_SOURCE`` kernel configuration matches ``INSTALL_MOD_PATH``, with ``grep CONFIG_INITRAMFS_SOURCE .config`` printing
 ``CONFIG_INITRAMFS_SOURCE="../initramfs"``.
 
-Assuming |arch/mips/configs/ps2_defconfig|_ is used as a kernel configuration, do the following commands to build the kernel and obtain its ``vmlinuz`` file:
+Assuming [`arch/mips/configs/ps2_defconfig`](https://github.com/frno7/linux/blob/ps2-main/arch/mips/configs/ps2_defconfig) is used as a kernel configuration, do the following commands to build the kernel and obtain its ``vmlinuz`` file:
 
 ```bash
 make ps2_defconfig
