@@ -2,10 +2,7 @@ Make sure that you have
 
 - an R5900 cross-compiler, or begin by [[installing an R5900 cross-compiler]];
 - a suitable [[initramfs|https://en.wikipedia.org/wiki/Initial_ramdisk]], or begin by [[installing an initramfs root filesystem|installing a PlayStation 2 Linux initramfs root filesystem]];
-- a suitable Linux kernel configuration, for example |arch/mips/configs/ps2_defconfig|_.
-
-.. |arch/mips/configs/ps2_defconfig| replace:: ``arch/mips/configs/ps2_defconfig``
-.. _arch/mips/configs/ps2_defconfig: https://github.com/frno7/linux/blob/ps2-main/arch/mips/configs/ps2_defconfig
+- a suitable Linux kernel configuration, for example [`arch/mips/configs/ps2_defconfig`](https://github.com/frno7/linux/blob/ps2-main/arch/mips/configs/ps2_defconfig).
 
 Go to the Linux kernel source directory with ``cd linux``. In the following, initramfs is assumed to be installed in ``../initramfs`` relative to the ``linux`` directory.
 
@@ -43,12 +40,8 @@ The Linux kernel ``vmlinuz`` file made with ``make vmlinuz`` should be about 4 M
 
 Next, proceed by [[installing and booting PlayStation 2 Linux]].
 
-Troubleshooting Issues
+> [!TIP]
+> **Kernel hangs at boot:** If your kernel hangs while booting then checking you have installed modules correctly to the initramfs by making sure `initramfs/lib/modules/5.4.169+/kernel` is populated. If it's not then you need to check your `INSTALL_MOD_PATH` variable and then rerun `make modules_install && make vmlinuz`
 
-Kernel hangs at boot
-
-If your kernel hangs while booting then checking you have installed modules correctly to the initramfs by making sure `initramfs/lib/modules/5.4.169+/kernel` is populated. If it's not then you need to check your INSTALL_MOD_PATH variable and then rerun `make modules_install && make vmlinuz`
-
-Text too small
-
-By default the font size is set at 8x8 which can be a problem to read with poor capture card, to remedy this run `make menuconfig` and change the font size to 8x16 in the library routines section.
+> [!TIP]
+> **Text too small:** By default the font size is set at `8x8` which can be a problem to read with poor capture card, to remedy this run `make menuconfig` and change the font size to `8x16` in the library routines section.
