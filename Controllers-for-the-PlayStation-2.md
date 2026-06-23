@@ -50,11 +50,11 @@ Event: time 1608053427.735774, -------------- SYN_REPORT ------------
 ```
 
 > [!TIP]
-> If you’ve [installed an R5900 cross compiler with Gentoo](https://github.com/frno7/gentoo-mipsr5900el/wiki/Installing-an-R5900-cross-compiler-with-Gentoo) it’s easy to compile tools to test gamepads for the PlayStation 2. For example, compile `evtest` with
+> If you’ve [installed an R5900 cross compiler with Gentoo](https://github.com/frno7/gentoo-mipsr5900el/wiki/Installing-an-R5900-cross-compiler-with-Gentoo) it’s easy to compile tools to test gamepads for the PlayStation 2. For example, compile [`evtest`](https://packages.gentoo.org/packages/app-misc/evtest) with
 > ```bash
 > $ LDFLAGS="-static" emerge-mipsr5900el-unknown-linux-musl -v app-misc/evtest
 > ```
-> and `fftest` with
+> and [`fftest`](https://packages.gentoo.org/packages/games-util/joystick) with
 > ```
 > $ ACCEPT_KEYWORDS='**' LDFLAGS="-static" emerge-mipsr5900el-unknown-linux-musl -v games-util/joystick
 > ```
