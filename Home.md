@@ -11,6 +11,7 @@ Devices
 
 * [[The Graphics Synthesizer]]
 * [[USB devices|USB for the PlayStation 2]]
+* [[Networking|Networking for the PlayStation 2]]
 * [[Gamepad controllers|Controllers for the PlayStation 2]]
 * [[Expansion bay harddisks|Expansion bay harddisks for the PlayStation 2]]
 * [[The real-time clock (RTC)|The PlayStation 2 real-time clock (RTC)]]
