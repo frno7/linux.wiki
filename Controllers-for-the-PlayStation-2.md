@@ -49,6 +49,8 @@ Event: time 1608053427.735774, type 1 (EV_KEY), code 315 (BTN_START), value 0
 Event: time 1608053427.735774, -------------- SYN_REPORT ------------
 ```
 
+The `fftest` tool in Linux can test controller force-feedback (rumble).
+
 > [!TIP]
 > If you’ve [installed an R5900 cross compiler with Gentoo](https://github.com/frno7/gentoo-mipsr5900el/wiki/Installing-an-R5900-cross-compiler-with-Gentoo) it’s easy to compile tools to test gamepads for the PlayStation 2. For example, compile [`evtest`](https://packages.gentoo.org/packages/app-misc/evtest) with
 > ```bash
