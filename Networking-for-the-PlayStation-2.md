@@ -9,12 +9,12 @@ modprobe ax88179_178a
 
 ## Configure IP address
 
-The PlayStation 2 can obtain an IP address in several ways, including [DHCP](https://en.wikipedia.org/wiki/Dynamic_Host_Configuration_Protocol). One of the simplest is to configure a fixed IP address, by editing [`initramfs/etc/init.d/rcS`](https://github.com/frno7/gentoo-mipsr5900el/blob/d84d04b2fd9d47d5cce9c1c0884026cc37d008cf/initramfs/etc/init.d/rcS), adding at the end, assuming your [network prefix](https://en.wikipedia.org/wiki/Subnet) is `10.0.1.0`, for example:
+The PlayStation 2 can obtain an IP address in several ways, including [DHCP](https://en.wikipedia.org/wiki/Dynamic_Host_Configuration_Protocol). One of the simplest is to configure a fixed IP address, by editing [`initramfs/etc/init.d/rcS`](https://github.com/frno7/gentoo-mipsr5900el/blob/d84d04b2fd9d47d5cce9c1c0884026cc37d008cf/initramfs/etc/init.d/rcS), adding at the end, assuming your [network prefix](https://en.wikipedia.org/wiki/Subnet) is `10.0.1.0`, and that `10.0.1.201` is a suitable IP address for your PlayStation 2:
 
 ```shell
 ip_set_addr() {
         local subn=10.0.1
-        local addr=$subn.101
+        local addr=$subn.201
         ip addr add "$addr"/24 dev eth0
         ip link set eth0 up
         ip route add default via $subn.1
@@ -39,23 +39,23 @@ ip_daemon &
 
 On your workstation, you should now be able to [`ping`](https://en.wikipedia.org/wiki/Ping_(networking_utility)) the PlayStation 2 with:
 
-```shell
-$ ping 10.0.1.101
-PING 10.0.1.101 (10.0.1.101) 56(84) bytes of data.
-64 bytes from 10.0.1.101: icmp_seq=1 ttl=64 time=0.567 ms
-64 bytes from 10.0.1.101: icmp_seq=2 ttl=64 time=0.576 ms
-64 bytes from 10.0.1.101: icmp_seq=3 ttl=64 time=0.569 ms
+```
+$ ping 10.0.1.201
+PING 10.0.1.201 (10.0.1.201) 56(84) bytes of data.
+64 bytes from 10.0.1.201: icmp_seq=1 ttl=64 time=0.567 ms
+64 bytes from 10.0.1.201: icmp_seq=2 ttl=64 time=0.576 ms
+64 bytes from 10.0.1.201: icmp_seq=3 ttl=64 time=0.569 ms
 ...
 ```
 
-Adding a line `10.0.1.101 ps2.local` to your workstation’s `/etc/hosts` file allows host names, as in:
+Adding a line `10.0.1.201 ps2.local` to your workstation’s `/etc/hosts` file allows host names, as in:
 
-```shell
+```
 $ ping ps2.local
-PING ps2.local (10.0.1.101) 56(84) bytes of data.
-64 bytes from ps2.local (10.0.1.101): icmp_seq=1 ttl=64 time=0.531 ms
-64 bytes from ps2.local (10.0.1.101): icmp_seq=2 ttl=64 time=0.561 ms
-64 bytes from ps2.local (10.0.1.101): icmp_seq=3 ttl=64 time=0.538 ms
+PING ps2.local (10.0.1.201) 56(84) bytes of data.
+64 bytes from ps2.local (10.0.1.201): icmp_seq=1 ttl=64 time=0.531 ms
+64 bytes from ps2.local (10.0.1.201): icmp_seq=2 ttl=64 time=0.561 ms
+64 bytes from ps2.local (10.0.1.201): icmp_seq=3 ttl=64 time=0.538 ms
 ...
 ```
 
@@ -75,14 +75,14 @@ ssh -> dropbearmulti
 
 Generate your PlayStation 2 host key with:
 
-```shell
+```
 $ mkdir initramfs/etc/dropbear
 $ dropbearmulti dropbearkey -t ed25519 -f initramfs/etc/dropbear/dropbear_ed25519_host_key
 ```
 
 Copy your workstation’s `~/.ssh/id_ed25519.pub` (generate it with `ssh-keygen -t ed25519` if it’s missing) to `initramfs/root/.ssh/authorized_keys`:
 
-```shell
+```
 $ chmod 700 initramfs/root
 $ ls -ld initramfs/root
 drwx------    ....    initramfs/root
@@ -100,6 +100,55 @@ $ ls -l initramfs/root/.ssh/authorized_keys
 
 > [!NOTE]
 > Dropbear is sensitive to file and directory permissions, so make sure these are correct.
+> If there are problems, `grep dropbear /var/log/messages` on the PlayStation 2 might reveal reasons. Adding a `-v` flag to `ssh` might also explain problems, as in `ssh -v root@ps2.local`.
 
-> [!TIP]
-> Installing your own certificates, in particular, makes it possible to login without password prompts, and automate scripted commands on PlayStation 2 hardware.
+Now, try to login:
+
+```
+$ ssh root@ps2.local
+machine: SCPH-39004
+Linux (none) 5.4.221+ ... mips GNU/Linux
+~ #
+```
+
+> [!NOTE]
+> The displayed login message can be removed by editing [`initramfs/etc/profile`](https://github.com/frno7/gentoo-mipsr5900el/blob/d84d04b2fd9d47d5cce9c1c0884026cc37d008cf/initramfs/etc/profile), which is especially useful when running commands via `ssh`.
+
+> [!NOTE]
+> The `User root` directive can be added to your workstation’s `~/.ssh/config` to login with simply `ssh ps2.local` (omitting the `root@`):
+> ```
+> Host ps2.local
+>       User root
+> ```
+
+> [!NOTE]
+> As an alternative to having `10.0.1.201 ps2.local` in your workstation’s `/etc/hosts` file, the `Hostname 10.0.1.201` directive can be added to your workstation’s `~/.ssh/config`:
+> ```
+> Host ps2.local
+>       Hostname 10.0.1.201
+>       User root
+> ```
+
+With the simplifications noted just above, we can now run for example the `cat /proc/cpuinfo` command via `ssh` from the workstation to the PlayStation 2:
+
+```
+$ ssh ps2.local cat /proc/cpuinfo
+system type             : Sony PlayStation 2
+machine                 : SCPH-39004
+processor               : 0
+cpu model               : R5900 V3.1
+BogoMIPS                : 290.30
+wait instruction        : no
+microsecond timers      : yes
+tlb_entries             : 48
+extra interrupt vector  : yes
+hardware watchpoint     : no
+isa                     : mips1 mips3
+ASEs implemented        : toshiba-mmi
+shadow register sets    : 1
+kscratch registers      : 0
+package                 : 0
+core                    : 0
+VCED exceptions         : not available
+VCEI exceptions         : not available
+```
