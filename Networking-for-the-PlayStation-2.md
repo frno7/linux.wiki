@@ -133,22 +133,22 @@ With the simplifications noted just above, we can now run for example the `cat /
 
 ```
 $ ssh ps2.local cat /proc/cpuinfo
-system type             : Sony PlayStation 2
-machine                 : SCPH-39004
-processor               : 0
-cpu model               : R5900 V3.1
-BogoMIPS                : 290.30
-wait instruction        : no
-microsecond timers      : yes
-tlb_entries             : 48
-extra interrupt vector  : yes
-hardware watchpoint     : no
-isa                     : mips1 mips3
-ASEs implemented        : toshiba-mmi
-shadow register sets    : 1
-kscratch registers      : 0
-package                 : 0
-core                    : 0
-VCED exceptions         : not available
-VCEI exceptions         : not available
+system type		: Sony PlayStation 2
+machine			: SCPH-37000 L
+processor		: 0
+cpu model		: R5900 V3.1
+BogoMIPS		: 291.58
+wait instruction	: no
+microsecond timers	: yes
+tlb_entries		: 48
+extra interrupt vector	: yes
+hardware watchpoint	: no
+isa			: mips1 mips3
+ASEs implemented	: toshiba-mmi
+shadow register sets	: 1
+kscratch registers	: 0
+package			: 0
+core			: 0
+VCED exceptions		: not available
+VCEI exceptions		: not available
 ```
