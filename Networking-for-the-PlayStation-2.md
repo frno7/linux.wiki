@@ -152,3 +152,7 @@ core			: 0
 VCED exceptions		: not available
 VCEI exceptions		: not available
 ```
+
+## Issues
+
+See [#19](https://github.com/frno7/linux/issues/19).
