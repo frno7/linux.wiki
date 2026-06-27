@@ -80,8 +80,26 @@ $ mkdir initramfs/etc/dropbear
 $ dropbearmulti dropbearkey -t ed25519 -f initramfs/etc/dropbear/dropbear_ed25519_host_key
 ```
 
+Copy your workstation’s `~/.ssh/id_ed25519.pub` (generate it with `ssh-keygen -t ed25519` if it’s missing) to `initramfs/root/.ssh/authorized_keys`:
+
+```shell
+$ chmod 700 initramfs/root
+$ ls -ld initramfs/root
+drwx------    ....    initramfs/root
+
+$ mkdir initramfs/root/.ssh
+$ chmod 700 initramfs/root/.ssh
+$ ls -ld initramfs/root/.ssh
+drwx------    ....    initramfs/root/.ssh
+
+$ cp ~/.ssh/id_ed25519.pub initramfs/root/.ssh/authorized_keys
+$ chmod 600 initramfs/root/.ssh/authorized_keys
+$ ls -l initramfs/root/.ssh/authorized_keys
+-rw-------    ....    initramfs/root/.ssh/authorized_keys
+```
+
 > [!NOTE]
-> You will need to install SSH keys yourself to make use of Dropbear.
+> Dropbear is sensitive to file and directory permissions, so make sure these are correct.
 
 > [!TIP]
 > Installing your own certificates, in particular, makes it possible to login without password prompts, and automate scripted commands on PlayStation 2 hardware.
