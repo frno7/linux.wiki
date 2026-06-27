@@ -9,7 +9,7 @@ modprobe ax88179_178a
 
 ## Configure IP address
 
-The PlayStation 2 can obtain an IP address in several ways, including [DHCP](https://en.wikipedia.org/wiki/Dynamic_Host_Configuration_Protocol). One of the simplest is to configure a fixed IP address, by editing [`initramfs/etc/init.d/rcS`](https://github.com/frno7/gentoo-mipsr5900el/blob/d84d04b2fd9d47d5cce9c1c0884026cc37d008cf/initramfs/etc/init.d/rcS), adding at the end, assuming your [network prefix](https://en.wikipedia.org/wiki/Subnet) is `10.0.1.0`, and that `10.0.1.201` is a suitable IP address for your PlayStation 2:
+The PlayStation 2 can obtain an IP address in several ways. One of the simplest is to configure a fixed IP address, by editing [`initramfs/etc/init.d/rcS`](https://github.com/frno7/gentoo-mipsr5900el/blob/d84d04b2fd9d47d5cce9c1c0884026cc37d008cf/initramfs/etc/init.d/rcS), adding at the end, assuming your [network prefix](https://en.wikipedia.org/wiki/Subnet) is `10.0.1.0`, and that `10.0.1.201` is a suitable IP address for your PlayStation 2:
 
 ```shell
 ip_set_addr() {
