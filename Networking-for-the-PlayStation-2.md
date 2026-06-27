@@ -115,14 +115,14 @@ Linux (none) 5.4.221+ ... mips GNU/Linux
 > The displayed login message can be removed by editing [`initramfs/etc/profile`](https://github.com/frno7/gentoo-mipsr5900el/blob/d84d04b2fd9d47d5cce9c1c0884026cc37d008cf/initramfs/etc/profile), which is especially useful when running commands via `ssh`.
 
 > [!NOTE]
-> The `User root` directive can be added to your workstation’s `~/.ssh/config` to login with simply `ssh ps2.local` (omitting the `root@`):
+> The `User root` directive can be added to your workstation’s `~/.ssh/config` file, to login with simply `ssh ps2.local` (omitting the `root@`):
 > ```
 > Host ps2.local
 >       User root
 > ```
 
 > [!NOTE]
-> As an alternative to having `10.0.1.201 ps2.local` in your workstation’s `/etc/hosts` file, the `Hostname 10.0.1.201` directive can be added to your workstation’s `~/.ssh/config`:
+> As an alternative to having `10.0.1.201 ps2.local` in your workstation’s `/etc/hosts` file, the `Hostname 10.0.1.201` directive can be added to your workstation’s `~/.ssh/config` file:
 > ```
 > Host ps2.local
 >       Hostname 10.0.1.201
