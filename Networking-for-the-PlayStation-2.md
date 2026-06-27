@@ -106,7 +106,7 @@ Now, try to login:
 
 ```
 $ ssh root@ps2.local
-machine: SCPH-39004
+machine: SCPH-37000 L
 Linux (none) 5.4.221+ ... mips GNU/Linux
 ~ #
 ```
