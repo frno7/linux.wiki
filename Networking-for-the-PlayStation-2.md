@@ -1,6 +1,43 @@
-Although drivers for PlayStation 2 [Ethernet](https://en.wikipedia.org/wiki/Ethernet) hardware have not been implemented yet (see issue [#19](https://github.com/frno7/linux/issues/19)), it’s easy to use a corresponding Ethernet USB adapter, for example a D-Link DUB-1312, having USB id `0b95:1790`, based on Asix Electronics AX88179 gigabit Ethernet hardware. It’s preconfigured as a loadable module with [`CONFIG_USB_NET_AX88179_178A=m`](https://github.com/frno7/linux/blob/77174dd4c8958a91aa5b76fb064a60eb68119e70/arch/mips/configs/ps2_defconfig#L1011) in `arch/mips/configs/ps2_defconfig`, installed as `kernel/drivers/net/usb/ax88179_178a.ko` in the INITRAMFS.
+Although drivers for PlayStation 2 [Ethernet](https://en.wikipedia.org/wiki/Ethernet) hardware have not been implemented yet (see issue [#19](https://github.com/frno7/linux/issues/19)), it’s easy to use a corresponding Ethernet USB adapter, for example a D-Link DUB-1312, having USB id `0b95:1790`, based on Asix Electronics AX88179 gigabit Ethernet hardware. It’s preconfigured as a loadable module with [`CONFIG_USB_NET_AX88179_178A=m`](https://github.com/frno7/linux/blob/77174dd4c8958a91aa5b76fb064a60eb68119e70/arch/mips/configs/ps2_defconfig#L1011) in `arch/mips/configs/ps2_defconfig`, installed as `initramfs/lib/modules/5.4.221+/kernel/drivers/net/usb/ax88179_178a.ko` in the INITRAMFS.
 
-## Secure Shell (SSH)
+## Configure IP address
+
+The PlayStation 2 can obtain an IP address in several ways, including [DHCP](https://en.wikipedia.org/wiki/Dynamic_Host_Configuration_Protocol). One of the simplest is to configure a fixed IP address, by editing [`initramfs/etc/init.d/rcS`](https://github.com/frno7/gentoo-mipsr5900el/blob/d84d04b2fd9d47d5cce9c1c0884026cc37d008cf/initramfs/etc/init.d/rcS), adding at the end, assuming your [network prefix](https://en.wikipedia.org/wiki/Subnet) is `10.0.1.0`, for example:
+
+```shell
+modprobe cdc_mbim
+modprobe ax88179_178a
+
+ip addr add 10.0.1.101/24 dev eth0
+ip link set eth0 up
+ip route add default via 10.0.1.1
+ip route add 10.0.1.0/24 via 10.0.1.1 dev eth0
+```
+
+On your workstation, you should now be able to [`ping`](https://en.wikipedia.org/wiki/Ping_(networking_utility)) the PlayStation 2 with
+
+```shell
+$ ping 10.0.1.101
+PING 10.0.1.101 (10.0.1.101) 56(84) bytes of data.
+64 bytes from 10.0.1.101: icmp_seq=1 ttl=64 time=0.567 ms
+64 bytes from 10.0.1.101: icmp_seq=2 ttl=64 time=0.576 ms
+64 bytes from 10.0.1.101: icmp_seq=3 ttl=64 time=0.569 ms
+...
+```
+
+Adding a line `10.0.1.101 ps2.local` to your workstation’s `/etc/hosts` file allows host names, as in
+
+```shell
+$ ping ps2.local
+PING ps2.local (10.0.1.101) 56(84) bytes of data.
+64 bytes from ps2.local (10.0.1.101): icmp_seq=1 ttl=64 time=0.531 ms
+64 bytes from ps2.local (10.0.1.101): icmp_seq=2 ttl=64 time=0.561 ms
+64 bytes from ps2.local (10.0.1.101): icmp_seq=3 ttl=64 time=0.538 ms
+...
+```
+
+
+## Configure secure shell (SSH)
 
 The INITRAMFS is preinstalled with [Dropbear](https://en.wikipedia.org/wiki/Dropbear_(software)), for [secure shell (SSH)](https://en.wikipedia.org/wiki/Secure_Shell) services, with [`/etc/inetd.conf`](https://github.com/frno7/gentoo-mipsr5900el/blob/d84d04b2fd9d47d5cce9c1c0884026cc37d008cf/initramfs/etc/inetd.conf#L10) and programs [compiled](https://github.com/frno7/gentoo-mipsr5900el/blob/d84d04b2fd9d47d5cce9c1c0884026cc37d008cf/scripts/install-packages#L15-L17) and [installed](https://github.com/frno7/gentoo-mipsr5900el/blob/d84d04b2fd9d47d5cce9c1c0884026cc37d008cf/scripts/install-initramfs#L9-L13) in `/usr/bin`:
 
