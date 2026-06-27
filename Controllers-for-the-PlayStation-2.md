@@ -3,14 +3,18 @@ The PlayStation 2 Linux kernel has a `gamepad.ko` device driver for [DualShock 2
 The [`evtest`](https://cgit.freedesktop.org/evtest/) tool in Linux can test controller input events, as applications would observe them. As an example, after the keyboard devices (not shown here), two gamepad ports are listed:
 
 ```
-/dev/input/event3:	PlayStation 2 gamepad 1
-/dev/input/event4:	PlayStation 2 gamepad 2
+/dev/input/event3:	PlayStation 2 gamepad port 1 DualShock 2
+/dev/input/event4:	PlayStation 2 gamepad port 2 DualShock 2
 Select the device event number [0-4]:
 ```
 
 A list of the possible key code events can be given, where `BTN_SOUTH` corresponds **cross**, `BTN_EAST` to **circle**, and so on:
 
 ```
+# evtest /dev/input/event3
+Input driver version is 1.0.1
+Input device ID: bus 0x0 vendor 0x0 product 0x0 version 0x0
+Input device name: "PlayStation 2 gamepad port 1 DualShock 2"
 Supported events:
   Event type 0 (EV_SYN)
   Event type 1 (EV_KEY)
@@ -24,14 +28,41 @@ Supported events:
     Event code 313 (BTN_TR2)
     Event code 314 (BTN_SELECT)
     Event code 315 (BTN_START)
+    Event code 317 (BTN_THUMBL)
+    Event code 318 (BTN_THUMBR)
     Event code 544 (BTN_DPAD_UP)
     Event code 545 (BTN_DPAD_DOWN)
     Event code 546 (BTN_DPAD_LEFT)
     Event code 547 (BTN_DPAD_RIGHT)
+  Event type 3 (EV_ABS)
+    Event code 0 (ABS_X)
+      Value     22
+      Min     -128
+      Max      127
+    Event code 1 (ABS_Y)
+      Value      3
+      Min     -128
+      Max      127
+    Event code 3 (ABS_RX)
+      Value    -24
+      Min     -128
+      Max      127
+    Event code 4 (ABS_RY)
+      Value      0
+      Min     -128
+      Max      127
+  Event type 21 (EV_FF)
+    Event code 80 (FF_RUMBLE)
+    Event code 81 (FF_PERIODIC)
+    Event code 88 (FF_SQUARE)
+    Event code 89 (FF_TRIANGLE)
+    Event code 90 (FF_SINE)
+    Event code 96 (FF_GAIN)
 Properties:
+Testing ... (interrupt to exit)
 ```
 
-`evtest` can wait for input, and pressing and releasing for example the **cross**, **circle** and **START** buttons prints the following:
+`evtest` waits for controller input, and pressing and releasing for example the **cross**, **circle** and **START** buttons prints the following:
 
 ```
 Testing ... (interrupt to exit)
