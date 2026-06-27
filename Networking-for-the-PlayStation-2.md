@@ -64,13 +64,20 @@ PING ps2.local (10.0.1.101) 56(84) bytes of data.
 
 ## Configure secure shell (SSH)
 
-The INITRAMFS is preinstalled with [Dropbear](https://en.wikipedia.org/wiki/Dropbear_(software)), for [secure shell (SSH)](https://en.wikipedia.org/wiki/Secure_Shell) services, with [`initramfs/etc/inetd.conf`](https://github.com/frno7/gentoo-mipsr5900el/blob/d84d04b2fd9d47d5cce9c1c0884026cc37d008cf/initramfs/etc/inetd.conf#L10) and programs [compiled](https://github.com/frno7/gentoo-mipsr5900el/blob/d84d04b2fd9d47d5cce9c1c0884026cc37d008cf/scripts/install-packages#L15-L17) and [installed](https://github.com/frno7/gentoo-mipsr5900el/blob/d84d04b2fd9d47d5cce9c1c0884026cc37d008cf/scripts/install-initramfs#L9-L13) in `/usr/bin`:
+The INITRAMFS is preinstalled with [Dropbear](https://en.wikipedia.org/wiki/Dropbear_(software)), for [secure shell (SSH)](https://en.wikipedia.org/wiki/Secure_Shell) services, with [`initramfs/etc/inetd.conf`](https://github.com/frno7/gentoo-mipsr5900el/blob/d84d04b2fd9d47d5cce9c1c0884026cc37d008cf/initramfs/etc/inetd.conf#L10) and programs [compiled](https://github.com/frno7/gentoo-mipsr5900el/blob/d84d04b2fd9d47d5cce9c1c0884026cc37d008cf/scripts/install-packages#L15-L17) and [installed](https://github.com/frno7/gentoo-mipsr5900el/blob/d84d04b2fd9d47d5cce9c1c0884026cc37d008cf/scripts/install-initramfs#L9-L13) in `initramfs/usr/bin`:
 
 ```
 dropbear -> dropbearmulti
 dropbearmulti
 scp -> dropbearmulti
 ssh -> dropbearmulti
+```
+
+Generate your PlayStation 2 host key with:
+
+```shell
+$ mkdir initramfs/etc/dropbear
+$ dropbearmulti dropbearkey -t ed25519 -f initramfs/etc/dropbear/dropbear_ed25519_host_key
 ```
 
 > [!NOTE]
