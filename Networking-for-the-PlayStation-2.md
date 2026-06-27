@@ -128,6 +128,7 @@ Linux (none) 5.4.221+ ... mips GNU/Linux
 >       Hostname 10.0.1.201
 >       User root
 > ```
+> Note that for example the `ping` command ignores the `Hostname` directive in the `~/.ssh/config` file, which makes the `/etc/hosts` file more useful.
 
 With the simplifications noted just above, we can now run for example the `cat /proc/cpuinfo` command via `ssh` from the workstation to the PlayStation 2:
 
