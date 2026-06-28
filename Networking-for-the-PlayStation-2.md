@@ -157,7 +157,7 @@ VCED exceptions		: not available
 VCEI exceptions		: not available
 ```
 
-## Copying files with `scp`
+## Copy files with `scp`
 
 Copying files via `scp` on your workstation is a bit involved, due to the fact that Dropbear doesn’t have a built-in `sftp-server`. However, rather than using `scp` on your workstation, `scp` can be used on the PlayStation 2. This requires two additional configuration steps:
 
@@ -180,7 +180,7 @@ $ ssh ps2.local
 ~ # scp USER@WS_IP_ADDR:/tmp/hello.ws /tmp/
 ```
 
-## Copying files with `rsync`
+## Copy files with `rsync`
 
 `rsync` can be cross-compiled for the PlayStation 2, and easily used from your workstation (as opposed to `scp`, described above), in either direction:
 
