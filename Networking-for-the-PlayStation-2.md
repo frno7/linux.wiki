@@ -197,8 +197,8 @@ Note that `rsync` is a fairly large program. When statically cross-compiled with
 > ```
 > # LDFLAGS=-static USE=-xxhash emerge-mipsr5900el-unknown-linux-musl -av net-misc/rsync
 > ```
-> The `rsync` MIPS program file can then be copied to the PlayStation 2. However, due to its large size (about 1 MiB),
-> it probably won’t fit within the INITRAMFS. You can still copy it to a USB memory, which you will have to `mount` on your PlayStation 2. For example:
+> The `rsync` MIPS program file can then be copied to the PlayStation 2. However, due to its large size, about 1 MiB,
+> it probably won’t fit within the INITRAMFS; if the INITRAMFS is too large, booting the Linux kernel fails. You can still copy `rsync` to a USB memory, which you will have to `mount` on your PlayStation 2. For example, assuming you’ve mounted a USB memory on `/mnt/usb` and that you have a `/mnt/usb/usr/bin` directory on it:
 > ```
 > $ file /usr/mipsr5900el-unknown-linux-musl/usr/bin/rsync
 > rsync: ELF 32-bit LSB executable, MIPS, MIPS-III version 1 (SYSV), statically linked, stripped
