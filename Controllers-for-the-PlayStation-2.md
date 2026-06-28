@@ -84,12 +84,12 @@ The `fftest` tool in Linux can test controller force-feedback (rumble).
 
 > [!TIP]
 > If you’ve [installed an R5900 cross compiler with Gentoo](https://github.com/frno7/gentoo-mipsr5900el/wiki/Installing-an-R5900-cross-compiler-with-Gentoo) it’s easy to compile tools to test gamepads for the PlayStation 2. For example, compile [`evtest`](https://packages.gentoo.org/packages/app-misc/evtest) with
-> ```bash
-> $ LDFLAGS="-static" emerge-mipsr5900el-unknown-linux-musl -v app-misc/evtest
+> ```
+> # LDFLAGS="-static" emerge-mipsr5900el-unknown-linux-musl -v app-misc/evtest
 > ```
 > and [`fftest`](https://packages.gentoo.org/packages/games-util/joystick) with
 > ```
-> $ ACCEPT_KEYWORDS='**' LDFLAGS="-static" emerge-mipsr5900el-unknown-linux-musl -v games-util/joystick
+> # ACCEPT_KEYWORDS='**' LDFLAGS="-static" emerge-mipsr5900el-unknown-linux-musl -v games-util/joystick
 > ```
 > These two MIPS program files can then be copied to the INITRAMFS (or some other usable place) for testing on PlayStation 2 hardware:
 > ```
