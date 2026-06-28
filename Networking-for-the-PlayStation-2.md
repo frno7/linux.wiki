@@ -159,7 +159,7 @@ VCEI exceptions		: not available
 
 ## Copy files with `scp`
 
-Copying files via `scp` on your workstation is a bit involved, due to the fact that Dropbear doesn’t have a built-in `sftp-server`. However, rather than using `scp` on your workstation, `scp` can be used on the PlayStation 2. This requires two additional configuration steps:
+Copying files via [`scp`](https://en.wikipedia.org/wiki/Secure_copy_protocol) on your workstation is a bit involved, due to the fact that Dropbear doesn’t have a built-in `sftp-server`. However, rather than using `scp` on your workstation, `scp` can be used on the PlayStation 2. This requires two additional configuration steps:
 
 - make a symlink `dbclient -> dropbearmulti` in `initramfs/usr/bin`;
 - generate a key with `dropbearmulti ssh-keygen -t ed25519 -f initramfs/root/.ssh/id_dropbear`, and then append `initramfs/root/.ssh/id_dropbear.pub` to your workstation’s `~/.ssh/authorized_keys`.
@@ -182,7 +182,7 @@ $ ssh ps2.local
 
 ## Copy files with `rsync`
 
-`rsync` can be cross-compiled for the PlayStation 2, and easily used from your workstation (as opposed to `scp`, described above), in either direction:
+[`rsync`](https://en.wikipedia.org/wiki/Rsync) can be cross-compiled for the PlayStation 2, and easily used from your workstation (as opposed to `scp`, described above), in either direction:
 
 ```
 $ rsync -av /tmp/hello.ws ps2.local:/tmp/
@@ -198,7 +198,7 @@ Note that `rsync` is a fairly large program. When statically cross-compiled with
 > # LDFLAGS=-static USE=-xxhash emerge-mipsr5900el-unknown-linux-musl -av net-misc/rsync
 > ```
 > The `rsync` MIPS program file can then be copied to the PlayStation 2. However, due to its large size, about 1 MiB,
-> it probably won’t fit within the INITRAMFS; if the INITRAMFS is too large, booting the Linux kernel fails. You can still copy `rsync` to a USB memory, which you will have to `mount` on your PlayStation 2. For example, assuming you’ve mounted a USB memory on `/mnt/usb` and that you have a `/mnt/usb/usr/bin` directory on it:
+> it probably won’t fit within the INITRAMFS; if the INITRAMFS is too large, booting the Linux kernel fails. You can still install `rsync` on a USB memory, which you will have to `mount` on your PlayStation 2. For example, assuming you’ve mounted a USB memory on your workstation’s `/mnt/usb` directory, and that you have a `/mnt/usb/usr/bin` directory on it:
 > ```
 > $ file /usr/mipsr5900el-unknown-linux-musl/usr/bin/rsync
 > rsync: ELF 32-bit LSB executable, MIPS, MIPS-III version 1 (SYSV), statically linked, stripped
