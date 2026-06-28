@@ -60,6 +60,9 @@ PING ps2.local (10.0.1.201) 56(84) bytes of data.
 ```
 
 > [!NOTE]
+> A similar script could be made using Busybox’s [`ifplugd`](https://github.com/vda-linux/busybox_mirror/blob/master/networking/ifplugd.c) command instead.
+
+> [!NOTE]
 > To save space, `CONFIG_IPV6` is currently not set in `linux/arch/mips/configs/ps2_defconfig`, so only [IPv4](https://en.wikipedia.org/wiki/IPv4) is available in the Linux kernel.
 
 ## Configure secure shell (SSH)
@@ -152,6 +155,29 @@ package			: 0
 core			: 0
 VCED exceptions		: not available
 VCEI exceptions		: not available
+```
+
+## Copying files
+
+Copying files via `scp` on your workstation is a bit involved, due to the fact that Dropbear doesn’t have a built-in `sftp-server`. However, rather than using `scp` on your workstation, `scp` can be used on the PlayStation 2. This requires two additional configuration steps:
+
+- make a symlink `dbclient -> dropbearmulti` in `initramfs/usr/bin`;
+- generate a key with `dropbearmulti ssh-keygen -t ed25519 -f initramfs/root/.ssh/id_dropbear`, and then append `initramfs/root/.ssh/id_dropbear.pub` to your workstation’s `~/.ssh/authorized_keys`.
+
+Now, try copying on the PlayStation 2:
+
+```
+$ ssh ps2.local
+~ # echo 'Hello, from the PlayStation 2!' >/tmp/hello.ps2
+~ # scp /tmp/hello.ps2 USER@WS_IP_ADDR:/tmp/
+```
+
+where `USER` is the username on your workstation, and `WS_IP_ADDR` is the IP address of your workstation. Copying can be done in the other direction as well:
+
+```
+$ echo 'Hello, from the workstation!' >/tmp/hello.ws
+$ ssh ps2.local
+~ # scp USER@WS_IP_ADDR:/tmp/hello.ws /tmp/
 ```
 
 ## Issues
