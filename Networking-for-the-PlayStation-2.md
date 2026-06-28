@@ -48,7 +48,7 @@ PING 10.0.1.201 (10.0.1.201) 56(84) bytes of data.
 ...
 ```
 
-Adding a line `10.0.1.201 ps2.local` to your workstation’s `/etc/hosts` file allows host names, as in:
+Adding a line `10.0.1.201 ps2.local` to your workstation’s [`/etc/hosts`](https://en.wikipedia.org/wiki/Hosts_(file)) file allows host names, as in:
 
 ```
 $ ping ps2.local
