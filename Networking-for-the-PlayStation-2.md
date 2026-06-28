@@ -157,7 +157,7 @@ VCED exceptions		: not available
 VCEI exceptions		: not available
 ```
 
-## Copying files
+## Copying files with `scp`
 
 Copying files via `scp` on your workstation is a bit involved, due to the fact that Dropbear doesn’t have a built-in `sftp-server`. However, rather than using `scp` on your workstation, `scp` can be used on the PlayStation 2. This requires two additional configuration steps:
 
@@ -179,6 +179,32 @@ $ echo 'Hello, from the workstation!' >/tmp/hello.ws
 $ ssh ps2.local
 ~ # scp USER@WS_IP_ADDR:/tmp/hello.ws /tmp/
 ```
+
+## Copying files with `rsync`
+
+`rsync` can be cross-compiled for the PlayStation 2, and easily used from your workstation (as opposed to `scp`, described above), in either direction:
+
+```
+$ rsync -av /tmp/hello.ws ps2.local:/tmp/
+
+$ rsync -av ps2.local:/tmp/hello.ps2 /tmp/
+```
+
+However, `rsync` is a fairly large program. When statically cross-compiled with [Musl](https://en.wikipedia.org/wiki/Musl), it’s about 1 MiB in size.
+
+> [!TIP]
+> If you’ve [installed an R5900 cross compiler with Gentoo](https://github.com/frno7/gentoo-mipsr5900el/wiki/Installing-an-R5900-cross-compiler-with-Gentoo) it’s easy to cross-compile `rsync` for the PlayStation 2:
+> ```
+> # LDFLAGS=-static USE=-xxhash emerge-mipsr5900el-unknown-linux-musl -av net-misc/rsync
+> ```
+> The `rsync` MIPS program file can then be copied to the PlayStation 2. However, due to its large size (about 1 MiB),
+> it probably won’t fit within the INITRAMFS. You can still copy it to a USB memory, which you will have to `mount` on your PlayStation 2. For example:
+> ```
+> $ file /usr/mipsr5900el-unknown-linux-musl/usr/bin/rsync
+> rsync: ELF 32-bit LSB executable, MIPS, MIPS-III version 1 (SYSV), statically linked, stripped
+>
+> $ cp /usr/mipsr5900el-unknown-linux-musl/usr/bin/rsync /mnt/usb/usr/bin/
+> ```
 
 ## Issues
 
