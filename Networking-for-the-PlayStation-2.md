@@ -190,7 +190,7 @@ $ rsync -av /tmp/hello.ws ps2.local:/tmp/
 $ rsync -av ps2.local:/tmp/hello.ps2 /tmp/
 ```
 
-However, `rsync` is a fairly large program. When statically cross-compiled with [Musl](https://en.wikipedia.org/wiki/Musl), it’s about 1 MiB in size.
+Note that `rsync` is a fairly large program. When statically cross-compiled with [Musl](https://en.wikipedia.org/wiki/Musl), it’s about 1 MiB in size.
 
 > [!TIP]
 > If you’ve [installed an R5900 cross compiler with Gentoo](https://github.com/frno7/gentoo-mipsr5900el/wiki/Installing-an-R5900-cross-compiler-with-Gentoo) it’s easy to cross-compile `rsync` for the PlayStation 2:
