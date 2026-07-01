@@ -283,28 +283,9 @@ network={
 The PlayStation 2 can obtain an IP address in several ways. One of the simplest is to configure a fixed IP address, by editing [`initramfs/etc/init.d/rcS`](https://github.com/frno7/gentoo-mipsr5900el/blob/d84d04b2fd9d47d5cce9c1c0884026cc37d008cf/initramfs/etc/init.d/rcS). Assuming your [network prefix](https://en.wikipedia.org/wiki/Subnet) is `10.0.1.0`, and that `10.0.1.202` is a suitable IP address for your PlayStation 2, add at the end:
 
 ```shell
-iw_set_addr()
-{
-        local addr=10.0.1.202
-        ip addr add "$addr"/24 dev wlan0
-        ip link set wlan0 up
-        wpa_supplicant -B -c/etc/wpa_supplicant.conf -iwlan0
-}
-
-iw_has_addr() { ip addr | grep -q inet; }
-iw_has_link() { ip link | grep -q wlan0; }
-
-iw_daemon()
-{
-        while :
-        do
-                iw_has_link && (iw_has_addr || iw_set_addr)
-                sleep 10
-        done
-}
-
-sleep 1
-iw_daemon &
+sleep 5
+ip addr add 10.0.1.202/24 dev wlan0
+wpa_supplicant -B -c/etc/wpa_supplicant.conf -iwlan0
 ```
 
 On the PlayStation 2, the `wlan0` device should now come up:
@@ -317,8 +298,18 @@ On the PlayStation 2, the `wlan0` device should now come up:
        valid_lft forever preferred_lft forever
 ```
 
-> [!NOTE]
-> A similar script could be made using Busybox’s [`ifplugd`](https://github.com/vda-linux/busybox_mirror/blob/master/networking/ifplugd.c) command instead.
+And the `wlan0` device should be associated:
+
+```
+~ # dmesg | grep wlan0
+wlan0: authenticate with xx:xx:xx:xx:xx:xx
+wlan0: send auth to xx:xx:xx:xx:xx:xx (try 1/3)
+wlan0: authenticated
+wlan0: associate with xx:xx:xx:xx:xx:xx (try 1/3)
+wlan0: RX AssocResp from xx:xx:xx:xx:xx:xx (capab=0x1431 status=0 aid=1)
+wlan0: associated
+wlan0: Limiting TX power to 30 (30 - 0) dBm as advertised by xx:xx:xx:xx:xx:xx
+```
 
 ## Issues
 
