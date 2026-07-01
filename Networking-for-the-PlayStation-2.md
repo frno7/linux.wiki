@@ -248,7 +248,7 @@ Two tools need to be cross-compiled for the PlayStation 2: [`iw`](https://wirele
 > wpa_supplicant: ELF 32-bit LSB executable, MIPS, MIPS-III version 1 (SYSV), statically linked, stripped
 > ```
 
-On the PlayStation 2, you should now be able to see your Wi-Fi device:
+On the PlayStation 2, you should now be able to see your Wi-Fi device, using the `iw` command:
 
 ```
 ~ # iw dev
@@ -259,7 +259,11 @@ phy#0
                 addr xx:xx:xx:xx:xx:xx
                 type managed
                 txpower 0.00 dBm
+```
 
+And using the `ip` command:
+
+```
 ~ # ip link show wlan0
 3: wlan0: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN qlen 1000
     link/ether xx:xx:xx:xx:xx:xx brd ff:ff:ff:ff:ff:ff
@@ -275,6 +279,46 @@ network={
         psk=5235823618236823678213671237923721937213782937981237891237893197
 }
 ```
+
+The PlayStation 2 can obtain an IP address in several ways. One of the simplest is to configure a fixed IP address, by editing [`initramfs/etc/init.d/rcS`](https://github.com/frno7/gentoo-mipsr5900el/blob/d84d04b2fd9d47d5cce9c1c0884026cc37d008cf/initramfs/etc/init.d/rcS). Assuming your [network prefix](https://en.wikipedia.org/wiki/Subnet) is `10.0.1.0`, and that `10.0.1.202` is a suitable IP address for your PlayStation 2, add at the end:
+
+```shell
+iw_set_addr()
+{
+        local addr=10.0.1.202
+        ip addr add "$addr"/24 dev wlan0
+        ip link set wlan0 up
+        wpa_supplicant -B -c/etc/wpa_supplicant.conf -iwlan0
+}
+
+iw_has_addr() { ip addr | grep -q inet; }
+iw_has_link() { ip link | grep -q wlan0; }
+
+iw_daemon()
+{
+        while :
+        do
+                iw_has_link && (iw_has_addr || iw_set_addr)
+                sleep 10
+        done
+}
+
+sleep 1
+iw_daemon &
+```
+
+On the PlayStation 2, the `wlan0` device should now come up:
+
+```
+~ # ip addr show wlan0
+3: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP qlen 1000
+    link/ether xx:xx:xx:xx:xx:xx brd ff:ff:ff:ff:ff:ff
+    inet 10.0.1.202/24 scope global wlan0
+       valid_lft forever preferred_lft forever
+```
+
+> [!NOTE]
+> A similar script could be made using Busybox’s [`ifplugd`](https://github.com/vda-linux/busybox_mirror/blob/master/networking/ifplugd.c) command instead.
 
 ## Issues
 
