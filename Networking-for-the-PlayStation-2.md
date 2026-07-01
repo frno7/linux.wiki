@@ -2,12 +2,12 @@ Although drivers for PlayStation 2 [Ethernet](https://en.wikipedia.org/wiki/Ethe
 
 Enable the AX88179 driver by editing [`initramfs/etc/init.d/rcS`](https://github.com/frno7/gentoo-mipsr5900el/blob/d84d04b2fd9d47d5cce9c1c0884026cc37d008cf/initramfs/etc/init.d/rcS), adding at the end:
 
-```shell
+```
 modprobe cdc_mbim
 modprobe ax88179_178a
 ```
 
-Alternatively, or in addition to Ethernet, it’s possible to [configure Wi-Fi](#configure-wi-fi) for the PlayStation 2 with appropriate USB adapters.
+Alternatively, or in addition to Ethernet, it’s possible to [configure Wi-Fi](#configure-wi-fi) for the PlayStation 2 with an appropriate USB adapter.
 
 ## Configure IP address
 
@@ -211,8 +211,53 @@ Note that `rsync` is a fairly large program. When statically cross-compiled with
 
 Wi-Fi for the PlayStation 2 requires a supported USB Wi-Fi adapter. The USB ID `148f:3070` Ralink Technology RT2870/RT3070 Wireless Adapter has been verified to work. It requires
 
-- a firmware file `rt2870.bin`, and
-- a [patch to reduce its memory requirements](https://github.com/frno7/linux/commit/341b09d3a0411806dbaf79209f9e6550cbb45b99).
+- a firmware file [`rt2870.bin`](https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/tree/rt2870.bin), and
+- a Linux device driver [patch to reduce its memory requirements](https://github.com/frno7/linux/commit/341b09d3a0411806dbaf79209f9e6550cbb45b99).
+
+Enable the RT2870 driver by editing [`initramfs/etc/init.d/rcS`](https://github.com/frno7/gentoo-mipsr5900el/blob/d84d04b2fd9d47d5cce9c1c0884026cc37d008cf/initramfs/etc/init.d/rcS), adding at the end:
+
+```
+modprobe rt2800usb
+```
+
+Two tools need to be cross-compiled for the PlayStation 2: [`iw`](https://wireless.docs.kernel.org/en/latest/en/users/documentation/iw.html) and [`wpa_supplicant`](https://en.wikipedia.org/wiki/Wpa_supplicant).
+
+> [!TIP]
+> If you’ve [installed an R5900 cross compiler with Gentoo](https://github.com/frno7/gentoo-mipsr5900el/wiki/Installing-an-R5900-cross-compiler-with-Gentoo) it’s easy to cross-compile `iw` for the PlayStation 2:
+> ```
+> # LDFLAGS=-static ACCEPT_KEYWORDS='*' emerge-mipsr5900el-unknown-linux-musl -av net-wireless/iw
+> ```
+>
+> The size is fairly large, about 600 KiB. Install the cross-compiled `iw` program for the PlayStation 2:
+>
+> ```
+> $ file /usr/mipsr5900el-unknown-linux-musl/usr/sbin/iw
+> iw: ELF 32-bit LSB executable, MIPS, MIPS-III version 1 (SYSV), statically linked, stripped
+> ```
+
+> [!TIP]
+> If you’ve [installed an R5900 cross compiler with Gentoo](https://github.com/frno7/gentoo-mipsr5900el/wiki/Installing-an-R5900-cross-compiler-with-Gentoo) it’s somewhat easy to cross-compile `iw` for the PlayStation 2:
+> ```
+> # LDFLAGS=-static USE='static-libs -asm -quic -ap -fils -mbo -mesh' emerge-mipsr5900el-unknown-linux-musl -av net-wireless/wpa_supplicant
+> ```
+>
+> The size is _very_ large, for version 2.11, about 7 MiB. Version 2.6 can be compiled to about 800 KiB, which is almost ten times smaller. Install the cross-compiled `wpa_supplicant` program for the PlayStation 2:
+>
+> ```
+> $ file /usr/mipsr5900el-unknown-linux-musl/usr/sbin/wpa_supplicant
+> wpa_supplicant: ELF 32-bit LSB executable, MIPS, MIPS-III version 1 (SYSV), statically linked, stripped
+> ```
+
+Configure the file `initramfs/etc/wpa_supplicant.conf` by filling in the values for `ssid` and `psk`, similar to:
+
+```
+network={
+        ssid="My SSID"
+        proto=WPA2
+        scan_ssid=1
+        psk=5235823618236823678213671237923721937213782937981237891237893197
+}
+```
 
 ## Issues
 
