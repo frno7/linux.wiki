@@ -7,6 +7,8 @@ modprobe cdc_mbim
 modprobe ax88179_178a
 ```
 
+Alternatively, or in addition to Ethernet, it’s possible to [configure Wi-Fi](#configure-wi-fi) for the PlayStation 2 with appropriate USB adapters.
+
 ## Configure IP address
 
 The PlayStation 2 can obtain an IP address in several ways. One of the simplest is to configure a fixed IP address, by editing [`initramfs/etc/init.d/rcS`](https://github.com/frno7/gentoo-mipsr5900el/blob/d84d04b2fd9d47d5cce9c1c0884026cc37d008cf/initramfs/etc/init.d/rcS). Assuming your [network prefix](https://en.wikipedia.org/wiki/Subnet) is `10.0.1.0`, and that `10.0.1.201` is a suitable IP address for your PlayStation 2, add at the end:
@@ -204,6 +206,13 @@ Note that `rsync` is a fairly large program. When statically cross-compiled with
 >
 > $ cp /usr/mipsr5900el-unknown-linux-musl/usr/bin/rsync /mnt/usb/usr/bin/
 > ```
+
+## Configure Wi-Fi
+
+Wi-Fi for the PlayStation 2 requires a supported USB Wi-Fi adapter. The USB ID `148f:3070` Ralink Technology RT2870/RT3070 Wireless Adapter has been verified to work. It requires
+
+- a firmware file `rt2870.bin`, and
+- a [patch to reduce its memory requirements](https://github.com/frno7/linux/commit/341b09d3a0411806dbaf79209f9e6550cbb45b99).
 
 ## Issues
 
