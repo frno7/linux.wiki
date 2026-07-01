@@ -7,7 +7,7 @@ modprobe cdc_mbim
 modprobe ax88179_178a
 ```
 
-Alternatively, or in addition to Ethernet, it’s possible to [configure Wi-Fi](#configure-wi-fi) for the PlayStation 2 with an appropriate USB adapter.
+Alternatively, or in addition to Ethernet, it’s possible to [configure Wi-Fi](#configure-wi-fi) for the PlayStation 2 with an appropriate USB adapter. Note that Wi-Fi is significantly more complex to configure than Ethernet.
 
 ## Configure IP address
 
@@ -236,7 +236,7 @@ Two tools need to be cross-compiled for the PlayStation 2: [`iw`](https://wirele
 > ```
 
 > [!TIP]
-> If you’ve [installed an R5900 cross compiler with Gentoo](https://github.com/frno7/gentoo-mipsr5900el/wiki/Installing-an-R5900-cross-compiler-with-Gentoo) it’s somewhat easy to cross-compile `iw` for the PlayStation 2:
+> If you’ve [installed an R5900 cross compiler with Gentoo](https://github.com/frno7/gentoo-mipsr5900el/wiki/Installing-an-R5900-cross-compiler-with-Gentoo) it’s somewhat easy to cross-compile `wpa_supplicant` for the PlayStation 2:
 > ```
 > # LDFLAGS=-static USE='static-libs -asm -quic -ap -fils -mbo -mesh' emerge-mipsr5900el-unknown-linux-musl -av net-wireless/wpa_supplicant
 > ```
@@ -248,7 +248,24 @@ Two tools need to be cross-compiled for the PlayStation 2: [`iw`](https://wirele
 > wpa_supplicant: ELF 32-bit LSB executable, MIPS, MIPS-III version 1 (SYSV), statically linked, stripped
 > ```
 
-Configure the file `initramfs/etc/wpa_supplicant.conf` by filling in the values for `ssid` and `psk`, similar to:
+On the PlayStation 2, you should now be able to see your Wi-Fi device:
+
+```
+~ # iw dev
+phy#0
+        Interface wlan0
+                ifindex 3
+                wdev 0x1
+                addr xx:xx:xx:xx:xx:xx
+                type managed
+                txpower 0.00 dBm
+
+~ # ip link show wlan0
+3: wlan0: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN qlen 1000
+    link/ether xx:xx:xx:xx:xx:xx brd ff:ff:ff:ff:ff:ff
+```
+
+Configure the file `initramfs/etc/wpa_supplicant.conf` by filling in the values for `ssid` and `psk` (using the [`wpa_passphrase`](https://man.archlinux.org/man/wpa_passphrase.8.en) tool), similar to:
 
 ```
 network={
