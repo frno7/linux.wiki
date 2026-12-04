@@ -4,7 +4,7 @@ Make sure that you have
 
 Proceed by either
 
-- downloading a precompiled ``vmlinuz`` archive from the [[actions|https://github.com/frno7/linux/actions]] menu, for either [[PAL|https://en.wikipedia.org/wiki/PAL]] or [[NTSC|https://en.wikipedia.org/wiki/NTSC]] systems, or
+- downloading a precompiled ``vmlinuz`` archive from the [release assets](https://github.com/frno7/linux/releases), for either [[PAL|https://en.wikipedia.org/wiki/PAL]] or [[NTSC|https://en.wikipedia.org/wiki/NTSC]] systems, or
 - [[building a PlayStation 2 Linux kernel]] to obtain a ``vmlinuz`` Linux kernel file.
 
 The ``vmlinuz`` file should be about 4 MB, or less, depending on its configuration, and the size of the initramfs linked within the file. Now,
