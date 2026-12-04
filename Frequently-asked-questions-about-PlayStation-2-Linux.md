@@ -1,5 +1,3 @@
-.. contents::
-
 What is PlayStation 2 Linux?
 ----------------------------
 
