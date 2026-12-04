@@ -1,9 +1,8 @@
 *See also the frequently asked question [[“What do I need to use PlayStation 2 Linux?”|Frequently-asked-questions-about-PlayStation-2-Linux#what-do-i-need-to-use-playstation-2-linux]]*
 
-Linux for the PlayStation 2 is currently restricted to models that are compatible with [[uLaunchELF|https://github.com/AKuHAK/uLaunchELF]], as it is used as a boot loader for the Linux kernel.
+Linux for the PlayStation 2 is currently restricted to models that are compatible with [wLaunchELF](https://github.com/ps2homebrew/wLaunchELF), as it is used as a boot loader for the Linux kernel.
 
-Compatible models
-"""""""""""""""""
+### Compatible models
 
 The following models are *expected to be compatible:*
 
